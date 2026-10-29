@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "xyz.phanta.tconevo"
-version = "1.1.8"
+version = "1.1.9"
 
 preludeBuild {
     modId = "tconevo"
