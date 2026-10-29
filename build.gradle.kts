@@ -58,7 +58,7 @@ dependencies { // THE BEAST
     @Suppress("UNCHECKED_CAST")
     fun <T> deobf(depSpec: T): T = rfg.deobf(depSpec) as T
 
-    api("io.github.phantamanta44.libnine:libnine-1.12.2:1.2.1")
+    api("io.github.phantamanta44.libnine:libnine-1.12.2:1.2.2")
     api(deobf("mezz.jei:jei_1.12.2:4.15.0.293"))
     api(deobf("slimeknights.mantle:Mantle:1.12-1.3.3.56"))
     api(deobf("slimeknights:TConstruct:1.12.2-2.13.0.184"))
