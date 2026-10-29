@@ -31,6 +31,7 @@ import xyz.phanta.tconevo.material.MaterialDefinition;
 import xyz.phanta.tconevo.network.CPacketGaiaWrath;
 import xyz.phanta.tconevo.network.SPacketEntitySpecialEffect;
 import xyz.phanta.tconevo.network.SPacketLightningEffect;
+import xyz.phanta.tconevo.network.SPacketMagicMissileExplosion;
 import xyz.phanta.tconevo.network.SPacketOwnedEntitySpecialEffect;
 import xyz.phanta.tconevo.network.SPacketUpdateAppliedFlightSpeed;
 import xyz.phanta.tconevo.recipe.MasterRecipes;
@@ -74,6 +75,7 @@ public class CommonProxy {
         netHandler.registerMessage(SPacketLightningEffect.Handler.class, SPacketLightningEffect.class, 2, Side.CLIENT);
         netHandler.registerMessage(SPacketUpdateAppliedFlightSpeed.Handler.class, SPacketUpdateAppliedFlightSpeed.class, 3, Side.CLIENT);
         netHandler.registerMessage(SPacketOwnedEntitySpecialEffect.Handler.class, SPacketOwnedEntitySpecialEffect.class, 4, Side.CLIENT);
+        netHandler.registerMessage(SPacketMagicMissileExplosion.Handler.class, SPacketMagicMissileExplosion.class, 5, Side.CLIENT);
         IntegrationManager.dispatchPreInit(event);
         // handle config dir generation
         TconEvoMod.LOGGER.info("Current config version: {}", CONFIG_VERSION);

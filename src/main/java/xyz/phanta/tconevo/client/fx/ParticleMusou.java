@@ -10,8 +10,9 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import xyz.phanta.tconevo.TconEvoMod;
+import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 
-public class ParticleMusou extends Particle {
+public class ParticleMusou extends Particle implements DelayedRenderHandler.Renderer {
 
     private static final ResourceLocation SLASH_TEXTURE = TconEvoMod.INSTANCE.newResourceLocation("textures/fx/slash.png");
     private static final int MAX_AGE = 12;
@@ -49,9 +50,13 @@ public class ParticleMusou extends Particle {
     public void renderParticle(final BufferBuilder buffer, final Entity entityIn, final float partialTicks,
                                final float rotationX, final float rotationZ, final float rotationYZ,
                                final float rotationXY, final float rotationXZ) {
+        DelayedRenderHandler.INSTANCE.enqueueDelayedRender(this);
+    }
+
+    @Override
+    public void doDelayedRender(final float partialTicks) {
         final float a = 1F - (particleAge + partialTicks) / MAX_AGE;
         if (a <= 0F) return;
-        GlStateManager.enableBlend();
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
         GlStateManager.color(particleRed * a, particleGreen * a, particleBlue * a, 1F);
         RenderUtils.enableFullBrightness();
@@ -74,7 +79,6 @@ public class ParticleMusou extends Particle {
 
         RenderUtils.restoreLightmap();
         GlStateManager.color(1F, 1F, 1F, 1F);
-        GlStateManager.disableBlend();
     }
 
 }

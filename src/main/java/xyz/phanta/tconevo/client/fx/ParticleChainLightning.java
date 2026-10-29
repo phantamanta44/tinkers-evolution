@@ -10,11 +10,12 @@ import net.minecraft.entity.Entity;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.lwjgl.opengl.GL11;
+import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ParticleChainLightning extends Particle {
+public class ParticleChainLightning extends Particle implements DelayedRenderHandler.Renderer {
 
     private final List<Vec3d> vertices = new ArrayList<>();
 
@@ -73,8 +74,12 @@ public class ParticleChainLightning extends Particle {
     @Override
     public void renderParticle(BufferBuilder buffer, Entity entity, float partialTicks,
                                float rotationX, float rotationZ, float rotationYZ, float rotationXY, float rotationXZ) {
+        DelayedRenderHandler.INSTANCE.enqueueDelayedRender(this);
+    }
+
+    @Override
+    public void doDelayedRender(final float partialTicks) {
         GlStateManager.disableTexture2D();
-        GlStateManager.enableBlend();
         RenderUtils.enableFullBrightness();
         GlStateManager.pushMatrix();
         GlStateManager.translate(-interpPosX, -interpPosY, -interpPosZ);
@@ -90,7 +95,6 @@ public class ParticleChainLightning extends Particle {
 
         GlStateManager.popMatrix();
         RenderUtils.restoreLightmap();
-        GlStateManager.disableBlend();
         GlStateManager.enableTexture2D();
         GlStateManager.color(1F, 1F, 1F, 1F);
     }

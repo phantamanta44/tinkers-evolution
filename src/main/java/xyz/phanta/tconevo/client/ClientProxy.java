@@ -25,6 +25,7 @@ import xyz.phanta.tconevo.client.fx.ParticleChainLightning;
 import xyz.phanta.tconevo.client.fx.ParticleGlimmer;
 import xyz.phanta.tconevo.client.fx.ParticleMusou;
 import xyz.phanta.tconevo.client.handler.ConfigGuiHandler;
+import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 import xyz.phanta.tconevo.client.handler.EnergyShieldHudHandler;
 import xyz.phanta.tconevo.client.handler.EnergyTooltipHandler;
 import xyz.phanta.tconevo.client.handler.ModelRegistrationHandler;
@@ -49,6 +50,7 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(new ConfigGuiHandler());
         MinecraftForge.EVENT_BUS.register(new ModelRegistrationHandler());
         MinecraftForge.EVENT_BUS.register(TextureMapHandler.INSTANCE);
+        MinecraftForge.EVENT_BUS.register(DelayedRenderHandler.INSTANCE);
         MinecraftForge.EVENT_BUS.register(new EnergyTooltipHandler());
         if (!DraconicHooks.isLoaded()) {
             MinecraftForge.EVENT_BUS.register(new EnergyShieldHudHandler());
