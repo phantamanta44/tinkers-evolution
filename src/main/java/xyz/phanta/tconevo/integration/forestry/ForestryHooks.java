@@ -2,7 +2,6 @@ package xyz.phanta.tconevo.integration.forestry;
 
 import net.minecraft.item.ItemStack;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
-import xyz.phanta.tconevo.integration.draconicevolution.DraconicHooks;
 import xyz.phanta.tconevo.util.CapInstanceConsumer;
 
 import java.util.Optional;
@@ -12,17 +11,21 @@ public abstract class ForestryHooks implements IntegrationHooks {
     public static final String MOD_ID = "forestry";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static ForestryHooks INSTANCE = new Noop();
 
-    static boolean isLoaded() {
-        return !(INSTANCE instanceof DraconicHooks.Noop);
-    }
+    public abstract boolean isLoaded();
 
-    Optional<ItemStack> getItemWovenSilk();
+    public abstract Optional<ItemStack> getItemWovenSilk();
 
-    void registerApiaristArmourCap(CapInstanceConsumer register);
+    public abstract void registerApiaristArmourCap(CapInstanceConsumer register);
 
     public static class Noop extends ForestryHooks {
+
+        @Override
+        public boolean isLoaded() {
+            return false;
+        }
 
         @Override
         public Optional<ItemStack> getItemWovenSilk() {

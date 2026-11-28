@@ -10,9 +10,10 @@ public abstract class MekanismHooks implements IntegrationHooks {
     public static final String MOD_ID = "mekanism";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static MekanismHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemEnergyTablet();
+    public abstract Optional<ItemStack> getItemEnergyTablet();
 
     public static class Noop extends MekanismHooks {
 

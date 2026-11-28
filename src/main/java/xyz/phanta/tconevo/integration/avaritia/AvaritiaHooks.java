@@ -25,11 +25,12 @@ public abstract class AvaritiaHooks implements IntegrationHooks {
     public static final String MOD_ID = "avaritia";
 
     @Inject(value = MOD_ID, sided = true)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static AvaritiaHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemNeutronPile();
+    public abstract Optional<ItemStack> getItemNeutronPile();
 
-    String formatRainbowText(String text);
+    public abstract String formatRainbowText(String text);
 
     @SideOnly(Side.CLIENT)
     @Nullable

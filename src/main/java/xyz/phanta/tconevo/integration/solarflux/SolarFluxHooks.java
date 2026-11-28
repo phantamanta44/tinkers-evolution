@@ -9,9 +9,10 @@ public abstract class SolarFluxHooks implements IntegrationHooks {
     public static final String MOD_ID = "solarflux";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static SolarFluxHooks INSTANCE = new Noop();
 
-    Stream<SolarCellData> getSolarTypes();
+    public abstract Stream<SolarCellData> getSolarTypes();
 
     public static class Noop extends SolarFluxHooks {
 

@@ -12,17 +12,18 @@ public abstract class EnderIoHooks implements IntegrationHooks {
     public static final String MOD_ID = "enderio";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static EnderIoHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemInvChargerSimple();
+    public abstract Optional<ItemStack> getItemInvChargerSimple();
 
-    Optional<ItemStack> getItemInvChargerBasic();
+    public abstract Optional<ItemStack> getItemInvChargerBasic();
 
-    Optional<ItemStack> getItemInvChargerNormal();
+    public abstract Optional<ItemStack> getItemInvChargerNormal();
 
-    Optional<ItemStack> getItemInvChargerVibrant();
+    public abstract Optional<ItemStack> getItemInvChargerVibrant();
 
-    Collection<ItemStack> getSolarItems();
+    public abstract Collection<ItemStack> getSolarItems();
 
     public static class Noop extends EnderIoHooks {
 

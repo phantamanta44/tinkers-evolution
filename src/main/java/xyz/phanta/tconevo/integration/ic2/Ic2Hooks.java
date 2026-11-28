@@ -15,13 +15,14 @@ public abstract class Ic2Hooks implements IntegrationHooks {
     public static final String MOD_ID = "ic2";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static Ic2Hooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemSolarPanel();
+    public abstract Optional<ItemStack> getItemSolarPanel();
 
-    float getSunlight(World world, BlockPos pos);
+    public abstract float getSunlight(World world, BlockPos pos);
 
-    boolean consumeEu(ItemStack stack, double amount, EntityLivingBase entity, boolean commit);
+    public abstract boolean consumeEu(ItemStack stack, double amount, EntityLivingBase entity, boolean commit);
 
     public static class Noop extends Ic2Hooks {
 

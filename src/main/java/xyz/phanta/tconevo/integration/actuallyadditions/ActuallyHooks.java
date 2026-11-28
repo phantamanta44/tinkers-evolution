@@ -10,19 +10,20 @@ public abstract class ActuallyHooks implements IntegrationHooks {
     public static final String MOD_ID = "actuallyadditions";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static ActuallyHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemBatterySingle();
+    public abstract Optional<ItemStack> getItemBatterySingle();
 
-    Optional<ItemStack> getItemBatteryDouble();
+    public abstract Optional<ItemStack> getItemBatteryDouble();
 
-    Optional<ItemStack> getItemBatteryTriple();
+    public abstract Optional<ItemStack> getItemBatteryTriple();
 
-    Optional<ItemStack> getItemBatteryQuadra();
+    public abstract Optional<ItemStack> getItemBatteryQuadra();
 
-    Optional<ItemStack> getItemBatteryPenta();
+    public abstract Optional<ItemStack> getItemBatteryPenta();
 
-    Optional<ItemStack> getItemSolarPanel();
+    public abstract Optional<ItemStack> getItemSolarPanel();
 
     public static class Noop extends ActuallyHooks {
 

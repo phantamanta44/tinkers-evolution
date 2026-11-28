@@ -22,47 +22,44 @@ public abstract class DraconicHooks implements IntegrationHooks {
     public static final String MOD_ID = "draconicevolution";
 
     @Inject(value = MOD_ID, sided = true)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static DraconicHooks INSTANCE = new Noop();
 
-    static boolean isLoaded() {
-        return !(INSTANCE instanceof Noop);
-    }
+    public abstract Optional<ItemStack> getItemEnderEnergyManipulator();
 
-    Optional<ItemStack> getItemEnderEnergyManipulator();
+    public abstract Optional<ItemStack> getItemWyvernEnergyCore();
 
-    Optional<ItemStack> getItemWyvernEnergyCore();
+    public abstract Optional<ItemStack> getItemDraconicEnergyCore();
 
-    Optional<ItemStack> getItemDraconicEnergyCore();
+    public abstract Optional<ItemStack> getItemChaosShard();
 
-    Optional<ItemStack> getItemChaosShard();
+    public abstract Optional<ItemStack> getItemDragonHeart();
 
-    Optional<ItemStack> getItemDragonHeart();
+    public abstract Optional<ItemStack> getItemReactorStabilizer();
 
-    Optional<ItemStack> getItemReactorStabilizer();
+    public abstract Optional<ItemStack> getItemWyvernCapacitor();
 
-    Optional<ItemStack> getItemWyvernCapacitor();
+    public abstract Optional<ItemStack> getItemDraconicCapacitor();
 
-    Optional<ItemStack> getItemDraconicCapacitor();
+    public abstract void addUpgradeRecipes(Modifier upgradeMod, String upgradeKey);
 
-    void addUpgradeRecipes(Modifier upgradeMod, String upgradeKey);
+    public abstract boolean isReaperEnchantment(Enchantment ench);
 
-    boolean isReaperEnchantment(Enchantment ench);
+    public abstract void playShieldHitEffect(EntityPlayer player, float shieldPower);
 
-    void playShieldHitEffect(EntityPlayer player, float shieldPower);
-
-    boolean isShieldEnabled(EntityPlayer player);
+    public abstract boolean isShieldEnabled(EntityPlayer player);
 
     @Nullable
-    IPair<Float, Float> applyShieldDamageModifiers(EntityPlayer victim, EntityPlayer attacker,
+    public abstract IPair<Float, Float> applyShieldDamageModifiers(EntityPlayer victim, EntityPlayer attacker,
                                                    float shieldPoints, float damage);
 
-    boolean inflictEntropy(ItemStack stack, float amount);
+    public abstract boolean inflictEntropy(ItemStack stack, float amount);
 
-    int burnArmourEnergy(ItemStack stack, float fraction, int minBurn, int maxBurn);
+    public abstract int burnArmourEnergy(ItemStack stack, float fraction, int minBurn, int maxBurn);
 
-    DamageSource getChaosDamage(EntityLivingBase attacker);
+    public abstract DamageSource getChaosDamage(EntityLivingBase attacker);
 
-    boolean isChaosDamage(DamageSource dmgSrc);
+    public abstract boolean isChaosDamage(DamageSource dmgSrc);
 
     public void playChaosEffect(World world, double x, double y, double z) {
         // only on the client

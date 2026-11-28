@@ -11,9 +11,10 @@ public abstract class NaturalPledgeHooks {
     public static final String MOD_ID = "naturalpledge";
 
     @IntegrationHooks.Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static NaturalPledgeHooks INSTANCE = new Noop();
 
-    void applyRooted(EntityLivingBase entity, int duration);
+    public abstract void applyRooted(EntityLivingBase entity, int duration);
 
     public static class Noop extends NaturalPledgeHooks {
 

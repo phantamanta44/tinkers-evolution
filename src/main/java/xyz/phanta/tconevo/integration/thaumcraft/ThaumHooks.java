@@ -8,9 +8,10 @@ public abstract class ThaumHooks implements IntegrationHooks {
     public static final String MOD_ID = "thaumcraft";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static ThaumHooks INSTANCE = new Noop();
 
-    void applyWarp(EntityPlayer player, int amount);
+    public abstract void applyWarp(EntityPlayer player, int amount);
 
     public static class Noop extends ThaumHooks {
 

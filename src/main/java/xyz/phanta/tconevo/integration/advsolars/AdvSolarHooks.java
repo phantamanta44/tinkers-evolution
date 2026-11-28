@@ -10,15 +10,16 @@ public abstract class AdvSolarHooks implements IntegrationHooks {
     public static final String MOD_ID = "advanced_solar_panels";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static AdvSolarHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemAdvancedSolar();
+    public abstract Optional<ItemStack> getItemAdvancedSolar();
 
-    Optional<ItemStack> getItemHybridSolar();
+    public abstract Optional<ItemStack> getItemHybridSolar();
 
-    Optional<ItemStack> getItemUltimateSolar();
+    public abstract Optional<ItemStack> getItemUltimateSolar();
 
-    Optional<ItemStack> getItemQuantumSolar();
+    public abstract Optional<ItemStack> getItemQuantumSolar();
 
     public static class Noop extends AdvSolarHooks {
 

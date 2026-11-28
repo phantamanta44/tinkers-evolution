@@ -10,19 +10,20 @@ public abstract class EnvTechHooks implements IntegrationHooks {
     public static final String MOD_ID = "environmentaltech";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static EnvTechHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemSolarLitherite();
+    public abstract Optional<ItemStack> getItemSolarLitherite();
 
-    Optional<ItemStack> getItemSolarErodium();
+    public abstract Optional<ItemStack> getItemSolarErodium();
 
-    Optional<ItemStack> getItemSolarKyronite();
+    public abstract Optional<ItemStack> getItemSolarKyronite();
 
-    Optional<ItemStack> getItemSolarPladium();
+    public abstract Optional<ItemStack> getItemSolarPladium();
 
-    Optional<ItemStack> getItemSolarIonite();
+    public abstract Optional<ItemStack> getItemSolarIonite();
 
-    Optional<ItemStack> getItemSolarAethium();
+    public abstract Optional<ItemStack> getItemSolarAethium();
 
     public static class Noop extends EnvTechHooks {
 

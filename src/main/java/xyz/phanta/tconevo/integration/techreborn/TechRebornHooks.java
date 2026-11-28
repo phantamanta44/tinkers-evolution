@@ -12,9 +12,10 @@ public abstract class TechRebornHooks implements IntegrationHooks {
     public static final String MOD_ID = "techreborn";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static TechRebornHooks INSTANCE = new Noop();
 
-    List<IPair<ItemStack, Integer>> getSolarPanels();
+    public abstract List<IPair<ItemStack, Integer>> getSolarPanels();
 
     public static class Noop extends TechRebornHooks {
 

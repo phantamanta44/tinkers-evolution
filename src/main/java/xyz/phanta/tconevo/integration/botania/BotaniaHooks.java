@@ -13,6 +13,7 @@ public abstract class BotaniaHooks implements IntegrationHooks {
     public static final String MOD_ID = "botania";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static BotaniaHooks INSTANCE = new Noop();
 
     public abstract Optional<ItemStack> getItemAncientWillAhrim();

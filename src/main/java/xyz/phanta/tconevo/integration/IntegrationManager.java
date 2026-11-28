@@ -11,7 +11,6 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
-import xyz.phanta.tconevo.util.ReflectionHackUtils;
 
 import java.lang.reflect.Field;
 import java.util.ArrayList;

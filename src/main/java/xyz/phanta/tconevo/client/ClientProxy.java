@@ -26,7 +26,6 @@ import xyz.phanta.tconevo.client.fx.ParticleGlimmer;
 import xyz.phanta.tconevo.client.fx.ParticleMusou;
 import xyz.phanta.tconevo.client.handler.ConfigGuiHandler;
 import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
-import xyz.phanta.tconevo.client.handler.EnergyShieldHudHandler;
 import xyz.phanta.tconevo.client.handler.EnergyTooltipHandler;
 import xyz.phanta.tconevo.client.handler.ModelRegistrationHandler;
 import xyz.phanta.tconevo.client.handler.TextureMapHandler;
@@ -52,9 +51,6 @@ public class ClientProxy extends CommonProxy {
         MinecraftForge.EVENT_BUS.register(TextureMapHandler.INSTANCE);
         MinecraftForge.EVENT_BUS.register(DelayedRenderHandler.INSTANCE);
         MinecraftForge.EVENT_BUS.register(new EnergyTooltipHandler());
-        if (!DraconicHooks.isLoaded()) {
-            MinecraftForge.EVENT_BUS.register(new EnergyShieldHudHandler());
-        }
         MaterialRenderInfoLoader.addRenderInfo(TconEvoConsts.MOD_ID + ".edge_colour", EdgeColourMaterialRenderInfo.Deserializer.class);
         MaterialRenderInfoLoader.addRenderInfo(TconEvoConsts.MOD_ID + ".maybe_block", MaybeBlockMaterialRenderInfo.Deserializer.class);
         MaterialRenderInfoLoader.addRenderInfo(TconEvoConsts.MOD_ID + ".cosmic", CosmicMaterialRenderInfo.Deserializer.class);

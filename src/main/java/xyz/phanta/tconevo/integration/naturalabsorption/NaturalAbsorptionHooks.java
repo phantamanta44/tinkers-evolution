@@ -12,12 +12,13 @@ public abstract class NaturalAbsorptionHooks {
     public static final String MOD_ID = "naturalabsorption";
 
     @IntegrationHooks.Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static NaturalAbsorptionHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemAbsorptionBook();
+    public abstract Optional<ItemStack> getItemAbsorptionBook();
 
     @Nullable
-    Enchantment getEnchAbsorption();
+    public abstract Enchantment getEnchAbsorption();
 
     public static class Noop extends NaturalAbsorptionHooks {
 

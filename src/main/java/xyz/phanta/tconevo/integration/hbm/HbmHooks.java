@@ -8,6 +8,7 @@ public abstract class HbmHooks implements IntegrationHooks {
     public static final String MOD_ID = "hbm";
 
     @Inject(value = MOD_ID, sided = true, customCheck = true)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static HbmHooks INSTANCE = new Noop();
 
     @Reflected

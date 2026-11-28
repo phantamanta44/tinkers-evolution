@@ -20,6 +20,11 @@ public class ForestryHooksImpl extends ForestryHooks {
     }
 
     @Override
+    public boolean isLoaded() {
+        return true;
+    }
+
+    @Override
     public Optional<ItemStack> getItemWovenSilk() {
         return Optional.of(ModuleCore.getItems().craftingMaterial.getWovenSilk());
     }

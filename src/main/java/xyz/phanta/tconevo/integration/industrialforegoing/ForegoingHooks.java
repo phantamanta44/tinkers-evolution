@@ -13,12 +13,13 @@ public abstract class ForegoingHooks implements IntegrationHooks {
     public static final String MOD_ID = "industrialforegoing";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static ForegoingHooks INSTANCE = new Noop();
 
-    void addFluidSieveRecipe(FluidStack fluidInput, ItemStack itemInput, ItemStack output);
+    public abstract void addFluidSieveRecipe(FluidStack fluidInput, ItemStack itemInput, ItemStack output);
 
     @Nullable
-    EntitySlime createPinkSlime(World world);
+    public abstract EntitySlime createPinkSlime(World world);
 
     public static class Noop extends ForegoingHooks {
 

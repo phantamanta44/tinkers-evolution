@@ -10,11 +10,12 @@ public abstract class MekanismGensHooks implements IntegrationHooks {
     public static final String MOD_ID = "mekanismgenerators";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static MekanismGensHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemSolarGen();
+    public abstract Optional<ItemStack> getItemSolarGen();
 
-    Optional<ItemStack> getItemSolarGenAdv();
+    public abstract Optional<ItemStack> getItemSolarGenAdv();
 
     public static class Noop extends MekanismGensHooks {
 

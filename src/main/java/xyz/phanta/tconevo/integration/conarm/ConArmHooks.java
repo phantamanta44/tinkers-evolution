@@ -21,6 +21,7 @@ public abstract class ConArmHooks implements IntegrationHooks {
     public static final String MOD_ID = "conarm";
 
     @Inject(value = MOD_ID, sided = true)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static ConArmHooks INSTANCE = new Noop();
 
     public abstract void registerModifiers();

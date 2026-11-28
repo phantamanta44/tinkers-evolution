@@ -9,6 +9,7 @@ public abstract class ToolLevelingHooks {
     public static final String MOD_ID = "tinkertoolleveling";
 
     @IntegrationHooks.Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static ToolLevelingHooks INSTANCE = new Noop();
 
     public abstract void addXp(ItemStack tool, int amount, EntityPlayer player);

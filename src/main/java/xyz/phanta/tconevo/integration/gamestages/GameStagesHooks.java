@@ -7,11 +7,12 @@ public abstract class GameStagesHooks implements IntegrationHooks {
     public static final String MOD_ID = "gamestages";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static GameStagesHooks INSTANCE = new Noop();
 
-    void startBypass();
+    public abstract void startBypass();
 
-    void endBypass();
+    public abstract void endBypass();
 
     public static class Noop extends GameStagesHooks {
 

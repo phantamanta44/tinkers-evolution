@@ -11,6 +11,7 @@ public abstract class BaublesHooks {
     public static final String MOD_ID = "baubles";
 
     @IntegrationHooks.Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static BaublesHooks INSTANCE = new Noop();
 
     @Nullable

@@ -13,25 +13,26 @@ public abstract class BloodMagicHooks implements IntegrationHooks {
     public static final String MOD_ID = "bloodmagic";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static BloodMagicHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemWeakBloodShard();
+    public abstract Optional<ItemStack> getItemWeakBloodShard();
 
-    int extractLifePoints(EntityPlayer player, int amount, ItemStack consumer);
+    public abstract int extractLifePoints(EntityPlayer player, int amount, ItemStack consumer);
 
-    boolean isSoulDamage(DamageSource dmgSrc);
+    public abstract boolean isSoulDamage(DamageSource dmgSrc);
 
-    void handleDemonWillDrops(EntityLivingBase attacker, EntityLivingBase target, ItemStack weapon);
+    public abstract void handleDemonWillDrops(EntityLivingBase attacker, EntityLivingBase target, ItemStack weapon);
 
-    DemonWillType getLargestWillType(EntityPlayer player);
+    public abstract DemonWillType getLargestWillType(EntityPlayer player);
 
-    double getTotalDemonWill(EntityPlayer player, DemonWillType type);
+    public abstract double getTotalDemonWill(EntityPlayer player, DemonWillType type);
 
-    double extractDemonWill(EntityPlayer player, DemonWillType type, double amount);
+    public abstract double extractDemonWill(EntityPlayer player, DemonWillType type, double amount);
 
-    void applySoulSnare(EntityLivingBase entity, int duration);
+    public abstract void applySoulSnare(EntityLivingBase entity, int duration);
 
-    int getSoulFrayLevel(EntityLivingBase entity);
+    public abstract int getSoulFrayLevel(EntityLivingBase entity);
 
     public static class Noop extends BloodMagicHooks {
 

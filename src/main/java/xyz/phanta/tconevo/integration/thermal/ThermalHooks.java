@@ -11,11 +11,12 @@ public abstract class ThermalHooks implements IntegrationHooks {
     public static final String MOD_ID = "thermalexpansion";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static ThermalHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemFluxCapacitor(int tier);
+    public abstract Optional<ItemStack> getItemFluxCapacitor(int tier);
 
-    void addCrucibleRecipe(int energy, ItemStack input, FluidStack output);
+    public abstract void addCrucibleRecipe(int energy, ItemStack input, FluidStack output);
 
     public static class Noop extends ThermalHooks {
 

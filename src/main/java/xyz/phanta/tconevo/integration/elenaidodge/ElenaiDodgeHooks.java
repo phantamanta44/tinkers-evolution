@@ -13,17 +13,18 @@ public abstract class ElenaiDodgeHooks {
     public static final String MOD_ID = "elenaidodge2";
 
     @IntegrationHooks.Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static final ElenaiDodgeHooks INSTANCE = new ElenaiDodgeHooks.Noop();
 
-    Optional<ItemStack> getItemFeatheryIron();
+    public abstract Optional<ItemStack> getItemFeatheryIron();
 
-    Optional<ItemStack> getItemFeatheryGold();
-
-    @Nullable
-    Enchantment getEnchLightweight();
+    public abstract Optional<ItemStack> getItemFeatheryGold();
 
     @Nullable
-    Potion getPotionWeight();
+    public abstract Enchantment getEnchLightweight();
+
+    @Nullable
+    public abstract Potion getPotionWeight();
 
     public static class Noop extends ElenaiDodgeHooks {
 

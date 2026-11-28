@@ -31,7 +31,7 @@ public class AstralHooksImpl extends AstralHooks {
     @SuppressWarnings("unchecked")
     @Override
     public void onInit(FMLInitializationEvent event) {
-        try {
+        try { // FIXME this will not work on java 17+; fix this whenever we get around to migrating to mixins
             Field fCrystalAcceptor = TileAttunementAltar.class.getDeclaredField("crystalAcceptor");
             ReflectionHackUtils.forceWritable(fCrystalAcceptor);
             Function<ItemStack, Boolean> oldPred = (Function<ItemStack, Boolean>)fCrystalAcceptor.get(null);

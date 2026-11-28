@@ -10,9 +10,10 @@ public abstract class RedstoneRepositoryHooks {
     public static final String MOD_ID = "redstonerepository";
 
     @IntegrationHooks.Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static RedstoneRepositoryHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemGelidCapacitor();
+    public abstract Optional<ItemStack> getItemGelidCapacitor();
 
     public static class Noop extends RedstoneRepositoryHooks {
 

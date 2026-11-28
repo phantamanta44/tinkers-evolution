@@ -16,16 +16,17 @@ public abstract class AstralHooks implements IntegrationHooks {
     public static final String MOD_ID = "astralsorcery";
 
     @Inject(value = MOD_ID, sided = true)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static AstralHooks INSTANCE = new Noop();
 
-    boolean isConstellationInSky(World world, AstralConstellation constellation);
+    public abstract boolean isConstellationInSky(World world, AstralConstellation constellation);
 
     @Nullable
-    AstralConstellation resolveConstellation(Object constellation);
+    public abstract AstralConstellation resolveConstellation(Object constellation);
 
-    void freezeTime(World world, BlockPos pos, Entity attacker, float range, int duration, boolean reducedParticles);
+    public abstract void freezeTime(World world, BlockPos pos, Entity attacker, float range, int duration, boolean reducedParticles);
 
-    void spawnFlare(EntityPlayer owner, EntityLivingBase aggro);
+    public abstract void spawnFlare(EntityPlayer owner, EntityLivingBase aggro);
 
     public void drawMineralisArmourEffect(EntityPlayer player) {
         // clientside
@@ -48,7 +49,7 @@ public abstract class AstralHooks implements IntegrationHooks {
         public void freezeTime(World world, BlockPos pos, Entity attacker, float range, int duration, boolean reducedParticles) {
             for (Entity entity : world.getEntitiesInAABBexcluding(attacker, new AxisAlignedBB(pos).grow(range), null)) {
                 if (entity instanceof EntityLivingBase) {
-                    NaturalPledgeHooks.INSTANCE.applyRooted((EntityLivingBase)entity, duration);
+                    NaturalPledgeHooks.INSTANCE.applyRooted((EntityLivingBase) entity, duration);
                 }
             }
         }

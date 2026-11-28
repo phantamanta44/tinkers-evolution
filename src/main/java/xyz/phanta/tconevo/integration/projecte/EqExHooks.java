@@ -9,16 +9,17 @@ public abstract class EqExHooks implements IntegrationHooks {
     public static final String MOD_ID = "projecte";
 
     @Inject(MOD_ID)
+    @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static EqExHooks INSTANCE = new Noop();
 
-    long getEmcCapacity(ItemStack stack);
+    public abstract long getEmcCapacity(ItemStack stack);
 
-    long getEmcStored(ItemStack stack);
+    public abstract long getEmcStored(ItemStack stack);
 
-    long injectEmc(ItemStack stack, long amount);
+    public abstract long injectEmc(ItemStack stack, long amount);
 
     // 0 -> normal; 1 -> dark matter; 2 -> red matter
-    int getDenseBlockTier(IBlockState state);
+    public abstract int getDenseBlockTier(IBlockState state);
 
     public static class Noop extends EqExHooks {
 

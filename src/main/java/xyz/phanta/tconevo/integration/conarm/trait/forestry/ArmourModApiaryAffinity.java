@@ -10,7 +10,7 @@ public class ArmourModApiaryAffinity extends ArmorModifierTrait {
 
     public ArmourModApiaryAffinity() {
         super(NameConst.MOD_APIARY_AFFINITY, 0xf4e8a6);
-        if (ForestryHooks.isLoaded()) {
+        if (ForestryHooks.INSTANCE.isLoaded()) {
             TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, s -> {
                 CapabilityBroker broker = new CapabilityBroker();
                 ForestryHooks.INSTANCE.registerApiaristArmourCap(broker::with);
