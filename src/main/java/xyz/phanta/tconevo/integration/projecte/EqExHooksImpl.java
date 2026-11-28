@@ -11,7 +11,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 @Reflected
-public class EqExHooksImpl implements EqExHooks {
+public class EqExHooksImpl extends EqExHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

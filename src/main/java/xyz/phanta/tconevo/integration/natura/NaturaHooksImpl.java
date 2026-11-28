@@ -9,7 +9,7 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
 @Reflected
-public class NaturaHooksImpl implements NaturaHooks {
+public class NaturaHooksImpl extends NaturaHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

@@ -30,7 +30,7 @@ import xyz.phanta.tconevo.util.ToolUtils;
 import java.util.Optional;
 
 @Reflected
-public class BotaniaHooksImpl implements BotaniaHooks {
+public class BotaniaHooksImpl extends BotaniaHooks {
 
     private static final MirrorUtils.IField<Potion[]> fPixieHandler_potions
             = MirrorUtils.reflectField(PixieHandler.class, "potions");

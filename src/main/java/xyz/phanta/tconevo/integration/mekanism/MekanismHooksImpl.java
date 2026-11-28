@@ -9,7 +9,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import java.util.Optional;
 
 @Reflected
-public class MekanismHooksImpl implements MekanismHooks {
+public class MekanismHooksImpl extends MekanismHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

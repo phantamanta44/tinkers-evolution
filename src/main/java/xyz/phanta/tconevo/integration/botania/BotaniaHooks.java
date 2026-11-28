@@ -8,36 +8,36 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface BotaniaHooks extends IntegrationHooks {
+public abstract class BotaniaHooks implements IntegrationHooks {
 
-    String MOD_ID = "botania";
+    public static final String MOD_ID = "botania";
 
     @Inject(MOD_ID)
-    BotaniaHooks INSTANCE = new Noop();
+    public static BotaniaHooks INSTANCE = new Noop();
 
-    Optional<ItemStack> getItemAncientWillAhrim();
+    public abstract Optional<ItemStack> getItemAncientWillAhrim();
 
-    Optional<ItemStack> getItemAncientWillDharok();
+    public abstract Optional<ItemStack> getItemAncientWillDharok();
 
-    Optional<ItemStack> getItemAncientWillGuthan();
+    public abstract Optional<ItemStack> getItemAncientWillGuthan();
 
-    Optional<ItemStack> getItemAncientWillKaril();
+    public abstract Optional<ItemStack> getItemAncientWillKaril();
 
-    Optional<ItemStack> getItemAncientWillTorag();
+    public abstract Optional<ItemStack> getItemAncientWillTorag();
 
-    Optional<ItemStack> getItemAncientWillVerac();
+    public abstract Optional<ItemStack> getItemAncientWillVerac();
 
-    boolean requestManaExactDiscounted(ItemStack stack, EntityPlayer player, int amount, boolean commit);
+    public abstract boolean requestManaExactDiscounted(ItemStack stack, EntityPlayer player, int amount, boolean commit);
 
-    int dispatchMana(ItemStack stack, EntityPlayer player, int amount, boolean commit);
+    public abstract int dispatchMana(ItemStack stack, EntityPlayer player, int amount, boolean commit);
 
-    boolean dispatchManaExact(ItemStack stack, EntityPlayer player, int amount, boolean commit);
+    public abstract boolean dispatchManaExact(ItemStack stack, EntityPlayer player, int amount, boolean commit);
 
-    void spawnPixie(EntityPlayer player, EntityLivingBase target);
+    public abstract void spawnPixie(EntityPlayer player, EntityLivingBase target);
 
-    void spawnGaiaWrathBeam(EntityPlayer player, EnumHand hand);
+    public abstract void spawnGaiaWrathBeam(EntityPlayer player, EnumHand hand);
 
-    class Noop implements BotaniaHooks {
+    public static class Noop extends BotaniaHooks {
 
         @Override
         public void doRegistration() {

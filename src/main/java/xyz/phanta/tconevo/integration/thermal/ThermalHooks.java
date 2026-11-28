@@ -6,18 +6,18 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface ThermalHooks extends IntegrationHooks {
+public abstract class ThermalHooks implements IntegrationHooks {
 
-    String MOD_ID = "thermalexpansion";
+    public static final String MOD_ID = "thermalexpansion";
 
     @Inject(MOD_ID)
-    ThermalHooks INSTANCE = new Noop();
+    public static ThermalHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemFluxCapacitor(int tier);
 
     void addCrucibleRecipe(int energy, ItemStack input, FluidStack output);
 
-    class Noop implements ThermalHooks {
+    public static class Noop extends ThermalHooks {
 
         @Override
         public Optional<ItemStack> getItemFluxCapacitor(int tier) {

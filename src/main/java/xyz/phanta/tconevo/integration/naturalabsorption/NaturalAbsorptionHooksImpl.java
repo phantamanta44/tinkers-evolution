@@ -9,7 +9,7 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 @Reflected
-public class NaturalAbsorptionHooksImpl implements NaturalAbsorptionHooks {
+public class NaturalAbsorptionHooksImpl extends NaturalAbsorptionHooks {
 
     @Override
     public Optional<ItemStack> getItemAbsorptionBook() {

@@ -3,16 +3,16 @@ package xyz.phanta.tconevo.integration.thaumcraft;
 import net.minecraft.entity.player.EntityPlayer;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface ThaumHooks extends IntegrationHooks {
+public abstract class ThaumHooks implements IntegrationHooks {
 
-    String MOD_ID = "thaumcraft";
+    public static final String MOD_ID = "thaumcraft";
 
     @Inject(MOD_ID)
-    ThaumHooks INSTANCE = new Noop();
+    public static ThaumHooks INSTANCE = new Noop();
 
     void applyWarp(EntityPlayer player, int amount);
 
-    class Noop implements ThaumHooks {
+    public static class Noop extends ThaumHooks {
 
         @Override
         public void applyWarp(EntityPlayer player, int amount) {

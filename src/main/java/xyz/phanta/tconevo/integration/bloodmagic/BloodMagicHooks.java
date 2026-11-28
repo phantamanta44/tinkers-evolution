@@ -8,12 +8,12 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface BloodMagicHooks extends IntegrationHooks {
+public abstract class BloodMagicHooks implements IntegrationHooks {
 
-    String MOD_ID = "bloodmagic";
+    public static final String MOD_ID = "bloodmagic";
 
     @Inject(MOD_ID)
-    BloodMagicHooks INSTANCE = new Noop();
+    public static BloodMagicHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemWeakBloodShard();
 
@@ -33,7 +33,7 @@ public interface BloodMagicHooks extends IntegrationHooks {
 
     int getSoulFrayLevel(EntityLivingBase entity);
 
-    class Noop implements BloodMagicHooks {
+    public static class Noop extends BloodMagicHooks {
 
         @Override
         public Optional<ItemStack> getItemWeakBloodShard() {

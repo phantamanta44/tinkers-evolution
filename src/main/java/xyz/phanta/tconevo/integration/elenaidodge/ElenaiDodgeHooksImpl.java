@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 @Reflected
-public class ElenaiDodgeHooksImpl implements ElenaiDodgeHooks {
+public class ElenaiDodgeHooksImpl extends ElenaiDodgeHooks {
 
     @Override
     public Optional<ItemStack> getItemFeatheryIron() {

@@ -2,18 +2,18 @@ package xyz.phanta.tconevo.integration.gamestages;
 
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface GameStagesHooks extends IntegrationHooks {
+public abstract class GameStagesHooks implements IntegrationHooks {
 
-    String MOD_ID = "gamestages";
+    public static final String MOD_ID = "gamestages";
 
     @Inject(MOD_ID)
-    GameStagesHooks INSTANCE = new Noop();
+    public static GameStagesHooks INSTANCE = new Noop();
 
     void startBypass();
 
     void endBypass();
 
-    class Noop implements GameStagesHooks {
+    public static class Noop extends GameStagesHooks {
 
         @Override
         public void startBypass() {

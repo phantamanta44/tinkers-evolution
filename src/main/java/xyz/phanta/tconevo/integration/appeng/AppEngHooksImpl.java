@@ -7,7 +7,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 @Reflected
-public class AppEngHooksImpl implements AppEngHooks {
+public class AppEngHooksImpl extends AppEngHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

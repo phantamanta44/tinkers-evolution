@@ -35,7 +35,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Reflected
-public class BloodMagicHooksImpl implements BloodMagicHooks {
+public class BloodMagicHooksImpl extends BloodMagicHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

@@ -5,16 +5,16 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface RedstoneRepositoryHooks {
+public abstract class RedstoneRepositoryHooks {
 
-    String MOD_ID = "redstonerepository";
+    public static final String MOD_ID = "redstonerepository";
 
     @IntegrationHooks.Inject(MOD_ID)
-    RedstoneRepositoryHooks INSTANCE = new Noop();
+    public static RedstoneRepositoryHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemGelidCapacitor();
 
-    class Noop implements RedstoneRepositoryHooks {
+    public static class Noop extends RedstoneRepositoryHooks {
 
         @Override
         public Optional<ItemStack> getItemGelidCapacitor() {

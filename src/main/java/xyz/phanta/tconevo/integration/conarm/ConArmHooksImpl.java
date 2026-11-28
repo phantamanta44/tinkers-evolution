@@ -48,7 +48,7 @@ import java.util.List;
 import java.util.Set;
 
 @Reflected
-public class ConArmHooksImpl implements ConArmHooks {
+public class ConArmHooksImpl extends ConArmHooks {
 
     private static final String TAG_EQ_SLOT = "ConArmEquipmentSlot";
     private static final EntityEquipmentSlot[] EQ_SLOTS = EntityEquipmentSlot.values();

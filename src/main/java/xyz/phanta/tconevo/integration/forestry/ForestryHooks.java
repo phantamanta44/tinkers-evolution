@@ -7,12 +7,12 @@ import xyz.phanta.tconevo.util.CapInstanceConsumer;
 
 import java.util.Optional;
 
-public interface ForestryHooks extends IntegrationHooks {
+public abstract class ForestryHooks implements IntegrationHooks {
 
-    String MOD_ID = "forestry";
+    public static final String MOD_ID = "forestry";
 
     @Inject(MOD_ID)
-    ForestryHooks INSTANCE = new Noop();
+    public static ForestryHooks INSTANCE = new Noop();
 
     static boolean isLoaded() {
         return !(INSTANCE instanceof DraconicHooks.Noop);
@@ -22,7 +22,7 @@ public interface ForestryHooks extends IntegrationHooks {
 
     void registerApiaristArmourCap(CapInstanceConsumer register);
 
-    class Noop implements ForestryHooks {
+    public static class Noop extends ForestryHooks {
 
         @Override
         public Optional<ItemStack> getItemWovenSilk() {

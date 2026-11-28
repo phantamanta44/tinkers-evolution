@@ -8,19 +8,19 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import javax.annotation.Nullable;
 
-public interface ForegoingHooks extends IntegrationHooks {
+public abstract class ForegoingHooks implements IntegrationHooks {
 
-    String MOD_ID = "industrialforegoing";
+    public static final String MOD_ID = "industrialforegoing";
 
     @Inject(MOD_ID)
-    ForegoingHooks INSTANCE = new Noop();
+    public static ForegoingHooks INSTANCE = new Noop();
 
     void addFluidSieveRecipe(FluidStack fluidInput, ItemStack itemInput, ItemStack output);
 
     @Nullable
     EntitySlime createPinkSlime(World world);
 
-    class Noop implements ForegoingHooks {
+    public static class Noop extends ForegoingHooks {
 
         @Override
         public void addFluidSieveRecipe(FluidStack fluidInput, ItemStack itemInput, ItemStack output) {

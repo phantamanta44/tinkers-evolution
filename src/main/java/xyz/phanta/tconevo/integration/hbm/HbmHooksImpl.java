@@ -14,7 +14,7 @@ import xyz.phanta.tconevo.init.TconEvoMaterials;
 import xyz.phanta.tconevo.item.ItemMaterial;
 
 @Reflected
-public class HbmHooksImpl implements HbmHooks {
+public class HbmHooksImpl extends HbmHooks {
 
     public static final int CHEMPLANT_RECIPE_ID_UU_METAL = 1540;
 

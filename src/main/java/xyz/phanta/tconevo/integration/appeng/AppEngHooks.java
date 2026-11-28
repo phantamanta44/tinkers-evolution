@@ -2,14 +2,14 @@ package xyz.phanta.tconevo.integration.appeng;
 
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface AppEngHooks extends IntegrationHooks {
+public abstract class AppEngHooks implements IntegrationHooks {
 
-    String MOD_ID = "appliedenergistics2";
+    public static final String MOD_ID = "appliedenergistics2";
 
     @Inject(MOD_ID)
-    AppEngHooks INSTANCE = new Noop();
+    public static AppEngHooks INSTANCE = new Noop();
 
-    class Noop implements AppEngHooks {
+    public static class Noop extends AppEngHooks {
         // NO-OP
     }
 

@@ -8,7 +8,7 @@ import net.minecraftforge.fml.common.eventhandler.EventPriority;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 
 @Reflected
-public class GameStagesHooksImpl implements GameStagesHooks {
+public class GameStagesHooksImpl extends GameStagesHooks {
 
     private boolean bypass = false;
 

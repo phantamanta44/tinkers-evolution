@@ -7,12 +7,12 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Optional;
 
-public interface EnderIoHooks extends IntegrationHooks {
+public abstract class EnderIoHooks implements IntegrationHooks {
 
-    String MOD_ID = "enderio";
+    public static final String MOD_ID = "enderio";
 
     @Inject(MOD_ID)
-    EnderIoHooks INSTANCE = new Noop();
+    public static EnderIoHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemInvChargerSimple();
 
@@ -24,7 +24,7 @@ public interface EnderIoHooks extends IntegrationHooks {
 
     Collection<ItemStack> getSolarItems();
 
-    class Noop implements EnderIoHooks {
+    public static class Noop extends EnderIoHooks {
 
         @Override
         public Optional<ItemStack> getItemInvChargerSimple() {

@@ -8,7 +8,7 @@ import slimeknights.tconstruct.library.TinkerRegistry;
 import xyz.phanta.tconevo.TconEvoConfig;
 
 @Reflected
-public class ThermalFoundationHooksImpl implements ThermalFoundationHooks {
+public class ThermalFoundationHooksImpl extends ThermalFoundationHooks {
 
     @Override
     public void onPostInit(FMLPostInitializationEvent event) {

@@ -17,12 +17,12 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 import javax.annotation.Nullable;
 import java.util.Optional;
 
-public interface DraconicHooks extends IntegrationHooks {
+public abstract class DraconicHooks implements IntegrationHooks {
 
-    String MOD_ID = "draconicevolution";
+    public static final String MOD_ID = "draconicevolution";
 
     @Inject(value = MOD_ID, sided = true)
-    DraconicHooks INSTANCE = new Noop();
+    public static DraconicHooks INSTANCE = new Noop();
 
     static boolean isLoaded() {
         return !(INSTANCE instanceof Noop);
@@ -64,11 +64,11 @@ public interface DraconicHooks extends IntegrationHooks {
 
     boolean isChaosDamage(DamageSource dmgSrc);
 
-    default void playChaosEffect(World world, double x, double y, double z) {
+    public void playChaosEffect(World world, double x, double y, double z) {
         // only on the client
     }
 
-    class Noop implements DraconicHooks {
+    public static class Noop extends DraconicHooks {
 
         @Override
         public Optional<ItemStack> getItemEnderEnergyManipulator() {

@@ -21,7 +21,7 @@ import java.util.Collections;
 import java.util.List;
 
 @Reflected
-public class TechRebornHooksImpl implements TechRebornHooks {
+public class TechRebornHooksImpl extends TechRebornHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

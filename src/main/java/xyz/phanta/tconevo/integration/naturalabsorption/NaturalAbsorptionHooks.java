@@ -7,19 +7,19 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 import javax.annotation.Nullable;
 import java.util.Optional;
 
-public interface NaturalAbsorptionHooks {
+public abstract class NaturalAbsorptionHooks {
 
-    String MOD_ID = "naturalabsorption";
+    public static final String MOD_ID = "naturalabsorption";
 
     @IntegrationHooks.Inject(MOD_ID)
-    NaturalAbsorptionHooks INSTANCE = new Noop();
+    public static NaturalAbsorptionHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemAbsorptionBook();
 
     @Nullable
     Enchantment getEnchAbsorption();
 
-    class Noop implements NaturalAbsorptionHooks {
+    public static class Noop extends NaturalAbsorptionHooks {
 
         @Override
         public Optional<ItemStack> getItemAbsorptionBook() {

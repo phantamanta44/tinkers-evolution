@@ -5,16 +5,16 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface MekanismHooks extends IntegrationHooks {
+public abstract class MekanismHooks implements IntegrationHooks {
 
-    String MOD_ID = "mekanism";
+    public static final String MOD_ID = "mekanism";
 
     @Inject(MOD_ID)
-    MekanismHooks INSTANCE = new Noop();
+    public static MekanismHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemEnergyTablet();
 
-    class Noop implements MekanismHooks {
+    public static class Noop extends MekanismHooks {
 
         @Override
         public Optional<ItemStack> getItemEnergyTablet() {

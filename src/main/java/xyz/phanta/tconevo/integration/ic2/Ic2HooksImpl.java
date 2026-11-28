@@ -29,7 +29,7 @@ import xyz.phanta.tconevo.trait.ModifierPhotovoltaic;
 import java.util.Optional;
 
 @Reflected
-public class Ic2HooksImpl implements Ic2Hooks {
+public class Ic2HooksImpl extends Ic2Hooks {
 
     private static final Ic2Hooks NOOP = new Ic2Hooks.Noop();
 

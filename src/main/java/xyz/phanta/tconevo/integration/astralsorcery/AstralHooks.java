@@ -11,12 +11,12 @@ import xyz.phanta.tconevo.integration.naturalpledge.NaturalPledgeHooks;
 
 import javax.annotation.Nullable;
 
-public interface AstralHooks extends IntegrationHooks {
+public abstract class AstralHooks implements IntegrationHooks {
 
-    String MOD_ID = "astralsorcery";
+    public static final String MOD_ID = "astralsorcery";
 
     @Inject(value = MOD_ID, sided = true)
-    AstralHooks INSTANCE = new Noop();
+    public static AstralHooks INSTANCE = new Noop();
 
     boolean isConstellationInSky(World world, AstralConstellation constellation);
 
@@ -27,11 +27,11 @@ public interface AstralHooks extends IntegrationHooks {
 
     void spawnFlare(EntityPlayer owner, EntityLivingBase aggro);
 
-    default void drawMineralisArmourEffect(EntityPlayer player) {
+    public void drawMineralisArmourEffect(EntityPlayer player) {
         // clientside
     }
 
-    class Noop implements AstralHooks {
+    public static class Noop extends AstralHooks {
 
         @Override
         public boolean isConstellationInSky(World world, AstralConstellation constellation) {
