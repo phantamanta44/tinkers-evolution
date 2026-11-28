@@ -17,7 +17,7 @@ public abstract class ThermalHooks implements IntegrationHooks {
 
     void addCrucibleRecipe(int energy, ItemStack input, FluidStack output);
 
-    static class Noop extends ThermalHooks {
+    public static class Noop extends ThermalHooks {
 
         @Override
         public Optional<ItemStack> getItemFluxCapacitor(int tier) {

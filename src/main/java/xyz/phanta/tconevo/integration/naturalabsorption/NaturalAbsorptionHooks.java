@@ -19,7 +19,7 @@ public abstract class NaturalAbsorptionHooks {
     @Nullable
     Enchantment getEnchAbsorption();
 
-    static class Noop extends NaturalAbsorptionHooks {
+    public static class Noop extends NaturalAbsorptionHooks {
 
         @Override
         public Optional<ItemStack> getItemAbsorptionBook() {

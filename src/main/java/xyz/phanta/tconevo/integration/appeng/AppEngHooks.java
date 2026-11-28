@@ -9,7 +9,7 @@ public abstract class AppEngHooks implements IntegrationHooks {
     @Inject(MOD_ID)
     public static AppEngHooks INSTANCE = new Noop();
 
-    static class Noop extends AppEngHooks {
+    public static class Noop extends AppEngHooks {
         // NO-OP
     }
 

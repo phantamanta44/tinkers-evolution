@@ -14,7 +14,7 @@ public abstract class RedstoneRepositoryHooks {
 
     Optional<ItemStack> getItemGelidCapacitor();
 
-    static class Noop extends RedstoneRepositoryHooks {
+    public static class Noop extends RedstoneRepositoryHooks {
 
         @Override
         public Optional<ItemStack> getItemGelidCapacitor() {

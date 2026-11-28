@@ -44,7 +44,7 @@ public abstract class ConArmHooks implements IntegrationHooks {
 
     public abstract Collection<? extends Item> getArmourItems();
 
-    static class Noop extends ConArmHooks {
+    public static class Noop extends ConArmHooks {
 
         @Override
         public void registerModifiers() {

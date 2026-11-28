@@ -68,7 +68,7 @@ public abstract class DraconicHooks implements IntegrationHooks {
         // only on the client
     }
 
-    static class Noop extends DraconicHooks {
+    public static class Noop extends DraconicHooks {
 
         @Override
         public Optional<ItemStack> getItemEnderEnergyManipulator() {

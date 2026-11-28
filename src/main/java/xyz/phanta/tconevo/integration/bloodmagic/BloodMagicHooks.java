@@ -33,7 +33,7 @@ public abstract class BloodMagicHooks implements IntegrationHooks {
 
     int getSoulFrayLevel(EntityLivingBase entity);
 
-    static class Noop extends BloodMagicHooks {
+    public static class Noop extends BloodMagicHooks {
 
         @Override
         public Optional<ItemStack> getItemWeakBloodShard() {

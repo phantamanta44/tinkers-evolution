@@ -20,7 +20,7 @@ public abstract class EqExHooks implements IntegrationHooks {
     // 0 -> normal; 1 -> dark matter; 2 -> red matter
     int getDenseBlockTier(IBlockState state);
 
-    static class Noop extends EqExHooks {
+    public static class Noop extends EqExHooks {
 
         @Override
         public long getEmcCapacity(ItemStack stack) {

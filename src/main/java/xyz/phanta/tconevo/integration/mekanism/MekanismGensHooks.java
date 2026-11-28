@@ -16,7 +16,7 @@ public abstract class MekanismGensHooks implements IntegrationHooks {
 
     Optional<ItemStack> getItemSolarGenAdv();
 
-    static class Noop extends MekanismGensHooks {
+    public static class Noop extends MekanismGensHooks {
 
         @Override
         public Optional<ItemStack> getItemSolarGen() {

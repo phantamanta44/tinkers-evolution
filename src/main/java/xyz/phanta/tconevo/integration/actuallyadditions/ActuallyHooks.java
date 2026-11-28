@@ -24,7 +24,7 @@ public abstract class ActuallyHooks implements IntegrationHooks {
 
     Optional<ItemStack> getItemSolarPanel();
 
-    static class Noop extends ActuallyHooks {
+    public static class Noop extends ActuallyHooks {
 
         @Override
         public Optional<ItemStack> getItemBatterySingle() {

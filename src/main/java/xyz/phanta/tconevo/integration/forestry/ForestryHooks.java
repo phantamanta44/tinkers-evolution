@@ -22,7 +22,7 @@ public abstract class ForestryHooks implements IntegrationHooks {
 
     void registerApiaristArmourCap(CapInstanceConsumer register);
 
-    static class Noop extends ForestryHooks {
+    public static class Noop extends ForestryHooks {
 
         @Override
         public Optional<ItemStack> getItemWovenSilk() {

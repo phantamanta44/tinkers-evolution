@@ -24,7 +24,7 @@ public abstract class EnderIoHooks implements IntegrationHooks {
 
     Collection<ItemStack> getSolarItems();
 
-    static class Noop extends EnderIoHooks {
+    public static class Noop extends EnderIoHooks {
 
         @Override
         public Optional<ItemStack> getItemInvChargerSimple() {

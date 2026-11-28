@@ -15,7 +15,7 @@ public abstract class NaturalPledgeHooks {
 
     void applyRooted(EntityLivingBase entity, int duration);
 
-    static class Noop extends NaturalPledgeHooks {
+    public static class Noop extends NaturalPledgeHooks {
 
         @Override
         public void applyRooted(EntityLivingBase entity, int duration) {

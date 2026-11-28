@@ -20,7 +20,7 @@ public abstract class ForegoingHooks implements IntegrationHooks {
     @Nullable
     EntitySlime createPinkSlime(World world);
 
-    static class Noop extends ForegoingHooks {
+    public static class Noop extends ForegoingHooks {
 
         @Override
         public void addFluidSieveRecipe(FluidStack fluidInput, ItemStack itemInput, ItemStack output) {

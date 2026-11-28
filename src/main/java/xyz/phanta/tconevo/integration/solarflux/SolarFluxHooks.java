@@ -13,7 +13,7 @@ public abstract class SolarFluxHooks implements IntegrationHooks {
 
     Stream<SolarCellData> getSolarTypes();
 
-    static class Noop extends SolarFluxHooks {
+    public static class Noop extends SolarFluxHooks {
 
         @Override
         public Stream<SolarCellData> getSolarTypes() {

@@ -31,7 +31,7 @@ public abstract class AstralHooks implements IntegrationHooks {
         // clientside
     }
 
-    static class Noop extends AstralHooks {
+    public static class Noop extends AstralHooks {
 
         @Override
         public boolean isConstellationInSky(World world, AstralConstellation constellation) {

@@ -47,7 +47,7 @@ public abstract class AvaritiaHooks implements IntegrationHooks {
         return null;
     }
 
-    static class Noop extends AvaritiaHooks {
+    public static class Noop extends AvaritiaHooks {
 
         @Override
         public Optional<ItemStack> getItemNeutronPile() {

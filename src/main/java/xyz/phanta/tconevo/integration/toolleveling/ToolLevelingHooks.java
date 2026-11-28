@@ -13,7 +13,7 @@ public abstract class ToolLevelingHooks {
 
     public abstract void addXp(ItemStack tool, int amount, EntityPlayer player);
 
-    static class Noop extends ToolLevelingHooks {
+    public static class Noop extends ToolLevelingHooks {
 
         @Override
         public void addXp(ItemStack tool, int amount, EntityPlayer player) {

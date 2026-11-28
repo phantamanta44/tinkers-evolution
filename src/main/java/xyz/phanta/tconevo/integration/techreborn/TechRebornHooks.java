@@ -16,7 +16,7 @@ public abstract class TechRebornHooks implements IntegrationHooks {
 
     List<IPair<ItemStack, Integer>> getSolarPanels();
 
-    static class Noop extends TechRebornHooks {
+    public static class Noop extends TechRebornHooks {
 
         @Override
         public List<IPair<ItemStack, Integer>> getSolarPanels() {

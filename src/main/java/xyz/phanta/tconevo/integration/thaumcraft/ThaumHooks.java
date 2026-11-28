@@ -12,7 +12,7 @@ public abstract class ThaumHooks implements IntegrationHooks {
 
     void applyWarp(EntityPlayer player, int amount);
 
-    static class Noop extends ThaumHooks {
+    public static class Noop extends ThaumHooks {
 
         @Override
         public void applyWarp(EntityPlayer player, int amount) {

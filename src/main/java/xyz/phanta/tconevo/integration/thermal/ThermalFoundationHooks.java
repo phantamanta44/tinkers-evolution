@@ -9,7 +9,7 @@ public abstract class ThermalFoundationHooks implements IntegrationHooks {
     @Inject(MOD_ID)
     public static ThermalFoundationHooks INSTANCE = new Noop();
 
-    static class Noop extends ThermalFoundationHooks {
+    public static class Noop extends ThermalFoundationHooks {
         // NO-OP
     }
 

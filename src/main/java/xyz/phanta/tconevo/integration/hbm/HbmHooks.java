@@ -21,7 +21,7 @@ public abstract class HbmHooks implements IntegrationHooks {
         return true;
     }
 
-    static class Noop extends HbmHooks {
+    public static class Noop extends HbmHooks {
         // NO-OP
     }
 

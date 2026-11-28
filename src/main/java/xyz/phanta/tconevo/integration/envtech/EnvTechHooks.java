@@ -24,7 +24,7 @@ public abstract class EnvTechHooks implements IntegrationHooks {
 
     Optional<ItemStack> getItemSolarAethium();
 
-    static class Noop extends EnvTechHooks {
+    public static class Noop extends EnvTechHooks {
 
         @Override
         public Optional<ItemStack> getItemSolarLitherite() {

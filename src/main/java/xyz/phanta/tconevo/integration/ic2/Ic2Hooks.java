@@ -23,7 +23,7 @@ public abstract class Ic2Hooks implements IntegrationHooks {
 
     boolean consumeEu(ItemStack stack, double amount, EntityLivingBase entity, boolean commit);
 
-    static class Noop extends Ic2Hooks {
+    public static class Noop extends Ic2Hooks {
 
         @Override
         public Optional<ItemStack> getItemSolarPanel() {

@@ -9,7 +9,7 @@ public abstract class NaturaHooks implements IntegrationHooks {
     @Inject(MOD_ID)
     public static NaturaHooks INSTANCE = new Noop();
 
-    static class Noop extends NaturaHooks {
+    public static class Noop extends NaturaHooks {
         // NO-OP
     }
 

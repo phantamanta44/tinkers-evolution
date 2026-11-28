@@ -25,7 +25,7 @@ public abstract class ElenaiDodgeHooks {
     @Nullable
     Potion getPotionWeight();
 
-    static class Noop extends ElenaiDodgeHooks {
+    public static class Noop extends ElenaiDodgeHooks {
 
         @Override
         public Optional<ItemStack> getItemFeatheryIron() {

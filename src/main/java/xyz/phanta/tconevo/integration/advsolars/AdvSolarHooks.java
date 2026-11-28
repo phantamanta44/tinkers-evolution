@@ -20,7 +20,7 @@ public abstract class AdvSolarHooks implements IntegrationHooks {
 
     Optional<ItemStack> getItemQuantumSolar();
 
-    static class Noop extends AdvSolarHooks {
+    public static class Noop extends AdvSolarHooks {
 
         @Override
         public Optional<ItemStack> getItemAdvancedSolar() {

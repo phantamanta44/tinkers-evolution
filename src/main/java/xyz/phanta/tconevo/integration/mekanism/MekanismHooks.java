@@ -14,7 +14,7 @@ public abstract class MekanismHooks implements IntegrationHooks {
 
     Optional<ItemStack> getItemEnergyTablet();
 
-    static class Noop extends MekanismHooks {
+    public static class Noop extends MekanismHooks {
 
         @Override
         public Optional<ItemStack> getItemEnergyTablet() {

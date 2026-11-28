@@ -13,7 +13,7 @@ public abstract class GameStagesHooks implements IntegrationHooks {
 
     void endBypass();
 
-    static class Noop extends GameStagesHooks {
+    public static class Noop extends GameStagesHooks {
 
         @Override
         public void startBypass() {

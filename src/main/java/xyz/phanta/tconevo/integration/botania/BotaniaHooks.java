@@ -37,7 +37,7 @@ public abstract class BotaniaHooks implements IntegrationHooks {
 
     public abstract void spawnGaiaWrathBeam(EntityPlayer player, EnumHand hand);
 
-    static class Noop extends BotaniaHooks {
+    public static class Noop extends BotaniaHooks {
 
         @Override
         public void doRegistration() {

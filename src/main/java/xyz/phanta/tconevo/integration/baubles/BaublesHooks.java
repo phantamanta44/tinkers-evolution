@@ -16,7 +16,7 @@ public abstract class BaublesHooks {
     @Nullable
     public abstract IItemHandler getBaublesInventory(EntityPlayer player);
 
-    static class Noop extends BaublesHooks {
+    public static class Noop extends BaublesHooks {
 
         @Nullable
         @Override
