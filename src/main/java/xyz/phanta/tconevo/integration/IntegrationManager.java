@@ -46,7 +46,7 @@ public class IntegrationManager {
 
                 TconEvoMod.LOGGER.info("Loading integration for mod: {}", modId);
                 Field fHooksImpl = intClass.getField(annot.getObjectName());
-                ReflectionHackUtils.forceWritable(fHooksImpl);
+                fHooksImpl.setAccessible(true);
                 Object hooksImpl = Class.forName(getImplClass(annot)).newInstance();
                 fHooksImpl.set(null, hooksImpl);
                 if (hooksImpl instanceof IntegrationHooks) {

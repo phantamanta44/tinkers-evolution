@@ -4,7 +4,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import slimeknights.toolleveling.TinkerToolLeveling;
 
-public class ToolLevelingHooksImpl implements ToolLevelingHooks {
+public class ToolLevelingHooksImpl extends ToolLevelingHooks {
 
     @Override
     public void addXp(ItemStack tool, int amount, EntityPlayer player) {

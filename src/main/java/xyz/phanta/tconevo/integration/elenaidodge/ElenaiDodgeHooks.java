@@ -8,12 +8,12 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 import javax.annotation.Nullable;
 import java.util.Optional;
 
-public interface ElenaiDodgeHooks {
+public abstract class ElenaiDodgeHooks {
 
-    String MOD_ID = "elenaidodge2";
+    public static final String MOD_ID = "elenaidodge2";
 
     @IntegrationHooks.Inject(MOD_ID)
-    ElenaiDodgeHooks INSTANCE = new ElenaiDodgeHooks.Noop();
+    public static final ElenaiDodgeHooks INSTANCE = new ElenaiDodgeHooks.Noop();
 
     Optional<ItemStack> getItemFeatheryIron();
 
@@ -25,7 +25,7 @@ public interface ElenaiDodgeHooks {
     @Nullable
     Potion getPotionWeight();
 
-    class Noop implements ElenaiDodgeHooks {
+    static class Noop extends ElenaiDodgeHooks {
 
         @Override
         public Optional<ItemStack> getItemFeatheryIron() {

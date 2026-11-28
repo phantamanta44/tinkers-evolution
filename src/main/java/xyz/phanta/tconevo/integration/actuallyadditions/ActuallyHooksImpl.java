@@ -17,7 +17,7 @@ import xyz.phanta.tconevo.trait.ModifierPhotovoltaic;
 import java.util.Optional;
 
 @Reflected
-public class ActuallyHooksImpl implements ActuallyHooks {
+public class ActuallyHooksImpl extends ActuallyHooks {
 
     private static final String ACT_BAUBLES_MOD_ID = "actuallybaubles";
 

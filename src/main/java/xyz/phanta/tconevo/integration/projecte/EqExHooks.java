@@ -4,12 +4,12 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.ItemStack;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface EqExHooks extends IntegrationHooks {
+public abstract class EqExHooks implements IntegrationHooks {
 
-    String MOD_ID = "projecte";
+    public static final String MOD_ID = "projecte";
 
     @Inject(MOD_ID)
-    EqExHooks INSTANCE = new Noop();
+    public static EqExHooks INSTANCE = new Noop();
 
     long getEmcCapacity(ItemStack stack);
 
@@ -20,7 +20,7 @@ public interface EqExHooks extends IntegrationHooks {
     // 0 -> normal; 1 -> dark matter; 2 -> red matter
     int getDenseBlockTier(IBlockState state);
 
-    class Noop implements EqExHooks {
+    static class Noop extends EqExHooks {
 
         @Override
         public long getEmcCapacity(ItemStack stack) {

@@ -10,12 +10,12 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface Ic2Hooks extends IntegrationHooks {
+public abstract class Ic2Hooks implements IntegrationHooks {
 
-    String MOD_ID = "ic2";
+    public static final String MOD_ID = "ic2";
 
     @Inject(MOD_ID)
-    Ic2Hooks INSTANCE = new Noop();
+    public static Ic2Hooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemSolarPanel();
 
@@ -23,7 +23,7 @@ public interface Ic2Hooks extends IntegrationHooks {
 
     boolean consumeEu(ItemStack stack, double amount, EntityLivingBase entity, boolean commit);
 
-    class Noop implements Ic2Hooks {
+    static class Noop extends Ic2Hooks {
 
         @Override
         public Optional<ItemStack> getItemSolarPanel() {

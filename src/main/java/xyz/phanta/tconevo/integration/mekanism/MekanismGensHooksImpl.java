@@ -10,7 +10,7 @@ import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import java.util.Optional;
 
 @Reflected
-public class MekanismGensHooksImpl implements MekanismGensHooks {
+public class MekanismGensHooksImpl extends MekanismGensHooks {
 
     @Override
     public void onPostInit(FMLPostInitializationEvent event) {

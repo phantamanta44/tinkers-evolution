@@ -5,12 +5,12 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface AdvSolarHooks extends IntegrationHooks {
+public abstract class AdvSolarHooks implements IntegrationHooks {
 
-    String MOD_ID = "advanced_solar_panels";
+    public static final String MOD_ID = "advanced_solar_panels";
 
     @Inject(MOD_ID)
-    AdvSolarHooks INSTANCE = new Noop();
+    public static AdvSolarHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemAdvancedSolar();
 
@@ -20,7 +20,7 @@ public interface AdvSolarHooks extends IntegrationHooks {
 
     Optional<ItemStack> getItemQuantumSolar();
 
-    class Noop implements AdvSolarHooks {
+    static class Noop extends AdvSolarHooks {
 
         @Override
         public Optional<ItemStack> getItemAdvancedSolar() {

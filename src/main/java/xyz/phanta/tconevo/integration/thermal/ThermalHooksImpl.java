@@ -14,7 +14,7 @@ import xyz.phanta.tconevo.TconEvoMod;
 import java.util.Optional;
 
 @Reflected
-public class ThermalHooksImpl implements ThermalHooks {
+public class ThermalHooksImpl extends ThermalHooks {
 
     @Override
     public void onPostInit(FMLPostInitializationEvent event) {

@@ -7,7 +7,7 @@ import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import java.util.Optional;
 
 @Reflected
-public class RedstoneRepositoryHooksImpl implements RedstoneRepositoryHooks {
+public class RedstoneRepositoryHooksImpl extends RedstoneRepositoryHooks {
 
     @Override
     public Optional<ItemStack> getItemGelidCapacitor() {

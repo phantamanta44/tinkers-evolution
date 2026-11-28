@@ -4,16 +4,16 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.stream.Stream;
 
-public interface SolarFluxHooks extends IntegrationHooks {
+public abstract class SolarFluxHooks implements IntegrationHooks {
 
-    String MOD_ID = "solarflux";
+    public static final String MOD_ID = "solarflux";
 
     @Inject(MOD_ID)
-    SolarFluxHooks INSTANCE = new Noop();
+    public static SolarFluxHooks INSTANCE = new Noop();
 
     Stream<SolarCellData> getSolarTypes();
 
-    class Noop implements SolarFluxHooks {
+    static class Noop extends SolarFluxHooks {
 
         @Override
         public Stream<SolarCellData> getSolarTypes() {

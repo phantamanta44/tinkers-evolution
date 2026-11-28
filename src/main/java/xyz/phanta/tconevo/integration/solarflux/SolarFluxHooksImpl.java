@@ -10,7 +10,7 @@ import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import java.util.stream.Stream;
 
 @Reflected
-public class SolarFluxHooksImpl implements SolarFluxHooks {
+public class SolarFluxHooksImpl extends SolarFluxHooks {
 
     @Override
     public void onPostInit(FMLPostInitializationEvent event) {

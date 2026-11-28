@@ -2,14 +2,14 @@ package xyz.phanta.tconevo.integration.thermal;
 
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface ThermalFoundationHooks extends IntegrationHooks {
+public abstract class ThermalFoundationHooks implements IntegrationHooks {
 
-    String MOD_ID = "thermalfoundation";
+    public static final String MOD_ID = "thermalfoundation";
 
     @Inject(MOD_ID)
-    ThermalFoundationHooks INSTANCE = new Noop();
+    public static ThermalFoundationHooks INSTANCE = new Noop();
 
-    class Noop implements ThermalFoundationHooks {
+    static class Noop extends ThermalFoundationHooks {
         // NO-OP
     }
 

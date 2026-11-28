@@ -3,12 +3,12 @@ package xyz.phanta.tconevo.integration.hbm;
 import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface HbmHooks extends IntegrationHooks {
+public abstract class HbmHooks implements IntegrationHooks {
 
-    String MOD_ID = "hbm";
+    public static final String MOD_ID = "hbm";
 
     @Inject(value = MOD_ID, sided = true, customCheck = true)
-    HbmHooks INSTANCE = new Noop();
+    public static HbmHooks INSTANCE = new Noop();
 
     @Reflected
     static boolean shouldLoadIntegration() {
@@ -21,7 +21,7 @@ public interface HbmHooks extends IntegrationHooks {
         return true;
     }
 
-    class Noop implements HbmHooks {
+    static class Noop extends HbmHooks {
         // NO-OP
     }
 

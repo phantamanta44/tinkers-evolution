@@ -5,12 +5,12 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface EnvTechHooks extends IntegrationHooks {
+public abstract class EnvTechHooks implements IntegrationHooks {
 
-    String MOD_ID = "environmentaltech";
+    public static final String MOD_ID = "environmentaltech";
 
     @Inject(MOD_ID)
-    EnvTechHooks INSTANCE = new Noop();
+    public static EnvTechHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemSolarLitherite();
 
@@ -24,7 +24,7 @@ public interface EnvTechHooks extends IntegrationHooks {
 
     Optional<ItemStack> getItemSolarAethium();
 
-    class Noop implements EnvTechHooks {
+    static class Noop extends EnvTechHooks {
 
         @Override
         public Optional<ItemStack> getItemSolarLitherite() {

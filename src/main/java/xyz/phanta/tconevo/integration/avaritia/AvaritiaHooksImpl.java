@@ -9,7 +9,7 @@ import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import java.util.Optional;
 
 @Reflected
-public class AvaritiaHooksImpl implements AvaritiaHooks {
+public class AvaritiaHooksImpl extends AvaritiaHooks {
 
     @Override
     public Optional<ItemStack> getItemNeutronPile() {

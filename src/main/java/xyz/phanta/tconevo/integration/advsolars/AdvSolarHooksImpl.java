@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
 import java.util.Optional;
 
 @Reflected
-public class AdvSolarHooksImpl implements AdvSolarHooks {
+public class AdvSolarHooksImpl extends AdvSolarHooks {
 
     @Nullable
     private Block machineBlock;

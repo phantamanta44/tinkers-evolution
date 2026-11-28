@@ -16,35 +16,35 @@ import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.Collections;
 
-public interface ConArmHooks extends IntegrationHooks {
+public abstract class ConArmHooks implements IntegrationHooks {
 
-    String MOD_ID = "conarm";
+    public static final String MOD_ID = "conarm";
 
     @Inject(value = MOD_ID, sided = true)
-    ConArmHooks INSTANCE = new Noop();
+    public static ConArmHooks INSTANCE = new Noop();
 
-    void registerModifiers();
+    public abstract void registerModifiers();
 
-    boolean isArmourModifierTrait(IModifier mod);
+    public abstract boolean isArmourModifierTrait(IModifier mod);
 
     @Nullable
-    EntityEquipmentSlot getArmourType(NBTTagCompound rootTag);
+    public abstract EntityEquipmentSlot getArmourType(NBTTagCompound rootTag);
 
-    void rebuildArmour(NBTTagCompound rootTag, Item item) throws TinkerGuiException;
+    public abstract void rebuildArmour(NBTTagCompound rootTag, Item item) throws TinkerGuiException;
 
-    boolean hasArmourModMatches(IModifier mod);
+    public abstract boolean hasArmourModMatches(IModifier mod);
 
-    boolean isTinkerArmour(ItemStack stack);
+    public abstract boolean isTinkerArmour(ItemStack stack);
 
-    void damageArmour(ItemStack stack, int amount, EntityLivingBase wearer);
+    public abstract void damageArmour(ItemStack stack, int amount, EntityLivingBase wearer);
 
-    ItemStack buildArmourArtifact(ArtifactTypeArmour.Spec spec) throws ArtifactType.BuildingException;
+    public abstract ItemStack buildArmourArtifact(ArtifactTypeArmour.Spec spec) throws ArtifactType.BuildingException;
 
-    void addArmourXpFromDamage(ItemStack stack, float damage, EntityPlayer player);
+    public abstract void addArmourXpFromDamage(ItemStack stack, float damage, EntityPlayer player);
 
-    Collection<? extends Item> getArmourItems();
+    public abstract Collection<? extends Item> getArmourItems();
 
-    class Noop implements ConArmHooks {
+    static class Noop extends ConArmHooks {
 
         @Override
         public void registerModifiers() {

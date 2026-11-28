@@ -2,14 +2,14 @@ package xyz.phanta.tconevo.integration.natura;
 
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface NaturaHooks extends IntegrationHooks {
+public abstract class NaturaHooks implements IntegrationHooks {
 
-    String MOD_ID = "natura";
+    public static final String MOD_ID = "natura";
 
     @Inject(MOD_ID)
-    NaturaHooks INSTANCE = new Noop();
+    public static NaturaHooks INSTANCE = new Noop();
 
-    class Noop implements NaturaHooks {
+    static class Noop extends NaturaHooks {
         // NO-OP
     }
 

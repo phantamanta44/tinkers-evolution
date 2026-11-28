@@ -6,17 +6,17 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import javax.annotation.Nullable;
 
-public interface BaublesHooks {
+public abstract class BaublesHooks {
 
-    String MOD_ID = "baubles";
+    public static final String MOD_ID = "baubles";
 
     @IntegrationHooks.Inject(MOD_ID)
-    BaublesHooks INSTANCE = new Noop();
+    public static BaublesHooks INSTANCE = new Noop();
 
     @Nullable
-    IItemHandler getBaublesInventory(EntityPlayer player);
+    public abstract IItemHandler getBaublesInventory(EntityPlayer player);
 
-    class Noop implements BaublesHooks {
+    static class Noop extends BaublesHooks {
 
         @Nullable
         @Override

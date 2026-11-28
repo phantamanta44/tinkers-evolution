@@ -21,7 +21,7 @@ import xyz.phanta.tconevo.item.ItemMetal;
 import javax.annotation.Nullable;
 
 @Reflected
-public class ForegoingHooksImpl implements ForegoingHooks {
+public class ForegoingHooksImpl extends ForegoingHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

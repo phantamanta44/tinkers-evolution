@@ -6,7 +6,7 @@ import net.minecraft.potion.PotionEffect;
 import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 @Reflected
-public class NaturalPledgeHooksImpl implements NaturalPledgeHooks {
+public class NaturalPledgeHooksImpl extends NaturalPledgeHooks {
 
     @Override
     public void applyRooted(EntityLivingBase entity, int duration) {

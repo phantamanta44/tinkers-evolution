@@ -17,7 +17,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Reflected
-public class EnderIoHooksImpl implements EnderIoHooks {
+public class EnderIoHooksImpl extends EnderIoHooks {
 
     @Override
     public void onPostInit(FMLPostInitializationEvent event) {

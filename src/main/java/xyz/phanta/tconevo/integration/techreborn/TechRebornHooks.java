@@ -7,16 +7,16 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 import java.util.Collections;
 import java.util.List;
 
-public interface TechRebornHooks extends IntegrationHooks {
+public abstract class TechRebornHooks implements IntegrationHooks {
 
-    String MOD_ID = "techreborn";
+    public static final String MOD_ID = "techreborn";
 
     @Inject(MOD_ID)
-    TechRebornHooks INSTANCE = new Noop();
+    public static TechRebornHooks INSTANCE = new Noop();
 
     List<IPair<ItemStack, Integer>> getSolarPanels();
 
-    class Noop implements TechRebornHooks {
+    static class Noop extends TechRebornHooks {
 
         @Override
         public List<IPair<ItemStack, Integer>> getSolarPanels() {

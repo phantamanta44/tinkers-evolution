@@ -6,16 +6,16 @@ import net.minecraft.init.MobEffects;
 import net.minecraft.potion.PotionEffect;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface NaturalPledgeHooks {
+public abstract class NaturalPledgeHooks {
 
-    String MOD_ID = "naturalpledge";
+    public static final String MOD_ID = "naturalpledge";
 
     @IntegrationHooks.Inject(MOD_ID)
-    NaturalPledgeHooks INSTANCE = new Noop();
+    public static NaturalPledgeHooks INSTANCE = new Noop();
 
     void applyRooted(EntityLivingBase entity, int duration);
 
-    class Noop implements NaturalPledgeHooks {
+    static class Noop extends NaturalPledgeHooks {
 
         @Override
         public void applyRooted(EntityLivingBase entity, int duration) {

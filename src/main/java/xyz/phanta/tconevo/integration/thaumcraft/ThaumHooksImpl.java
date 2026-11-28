@@ -25,7 +25,7 @@ import xyz.phanta.tconevo.item.ItemMaterial;
 import xyz.phanta.tconevo.item.ItemMetal;
 
 @Reflected
-public class ThaumHooksImpl implements ThaumHooks {
+public class ThaumHooksImpl extends ThaumHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

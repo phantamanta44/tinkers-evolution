@@ -26,7 +26,7 @@ import java.lang.reflect.Field;
 import java.util.function.Function;
 
 @Reflected
-public class AstralHooksImpl implements AstralHooks {
+public class AstralHooksImpl extends AstralHooks {
 
     @SuppressWarnings("unchecked")
     @Override

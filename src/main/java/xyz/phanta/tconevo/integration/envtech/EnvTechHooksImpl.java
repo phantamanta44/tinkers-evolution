@@ -15,7 +15,7 @@ import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import java.util.Optional;
 
 @Reflected
-public class EnvTechHooksImpl implements EnvTechHooks {
+public class EnvTechHooksImpl extends EnvTechHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

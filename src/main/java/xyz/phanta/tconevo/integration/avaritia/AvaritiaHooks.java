@@ -20,12 +20,12 @@ import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
 
-public interface AvaritiaHooks extends IntegrationHooks {
+public abstract class AvaritiaHooks implements IntegrationHooks {
 
-    String MOD_ID = "avaritia";
+    public static final String MOD_ID = "avaritia";
 
     @Inject(value = MOD_ID, sided = true)
-    AvaritiaHooks INSTANCE = new Noop();
+    public static AvaritiaHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemNeutronPile();
 
@@ -33,13 +33,13 @@ public interface AvaritiaHooks extends IntegrationHooks {
 
     @SideOnly(Side.CLIENT)
     @Nullable
-    default MaterialModel createCustomMaterialModel(ImmutableList<ResourceLocation> textures, int offsetX, int offsetY, boolean renderHalo) {
+    public MaterialModel createCustomMaterialModel(ImmutableList<ResourceLocation> textures, int offsetX, int offsetY, boolean renderHalo) {
         return null;
     }
 
     @SideOnly(Side.CLIENT)
     @Nullable
-    default ToolModel createCustomToolModel(ImmutableList<ResourceLocation> defaultTextures,
+    public ToolModel createCustomToolModel(ImmutableList<ResourceLocation> defaultTextures,
                                             List<MaterialModel> parts, List<MaterialModel> brokenParts,
                                             Float[] layerRotations, ModifierModel modifiers,
                                             ImmutableMap<ItemCameraTransforms.TransformType, TRSRTransformation> transforms,
@@ -47,7 +47,7 @@ public interface AvaritiaHooks extends IntegrationHooks {
         return null;
     }
 
-    class Noop implements AvaritiaHooks {
+    static class Noop extends AvaritiaHooks {
 
         @Override
         public Optional<ItemStack> getItemNeutronPile() {

@@ -51,7 +51,7 @@ import java.util.Optional;
 import java.util.Set;
 
 @Reflected
-public class DraconicHooksImpl implements DraconicHooks {
+public class DraconicHooksImpl extends DraconicHooks {
 
     // borrowed from astral sorcery's ModIntegrationDraconicEvolution
     private static final Set<String> CHAOS_DAMAGE_NAMES = Sets.newHashSet(

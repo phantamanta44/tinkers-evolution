@@ -8,7 +8,7 @@ import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import javax.annotation.Nullable;
 
 @Reflected
-public class BaublesHooksImpl implements BaublesHooks {
+public class BaublesHooksImpl extends BaublesHooks {
 
     @Nullable
     @Override

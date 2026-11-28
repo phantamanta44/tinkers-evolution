@@ -12,7 +12,7 @@ import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import java.util.Optional;
 
 @Reflected
-public class ForestryHooksImpl implements ForestryHooks {
+public class ForestryHooksImpl extends ForestryHooks {
 
     @Override
     public void onInit(FMLInitializationEvent event) {

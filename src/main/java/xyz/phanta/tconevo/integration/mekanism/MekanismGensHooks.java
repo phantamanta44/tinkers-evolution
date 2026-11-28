@@ -5,18 +5,18 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface MekanismGensHooks extends IntegrationHooks {
+public abstract class MekanismGensHooks implements IntegrationHooks {
 
-    String MOD_ID = "mekanismgenerators";
+    public static final String MOD_ID = "mekanismgenerators";
 
     @Inject(MOD_ID)
-    MekanismGensHooks INSTANCE = new Noop();
+    public static MekanismGensHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemSolarGen();
 
     Optional<ItemStack> getItemSolarGenAdv();
 
-    class Noop implements MekanismGensHooks {
+    static class Noop extends MekanismGensHooks {
 
         @Override
         public Optional<ItemStack> getItemSolarGen() {

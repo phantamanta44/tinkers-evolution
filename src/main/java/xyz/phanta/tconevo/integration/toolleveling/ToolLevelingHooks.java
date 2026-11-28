@@ -4,16 +4,16 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-public interface ToolLevelingHooks {
+public abstract class ToolLevelingHooks {
 
-    String MOD_ID = "tinkertoolleveling";
+    public static final String MOD_ID = "tinkertoolleveling";
 
     @IntegrationHooks.Inject(MOD_ID)
-    ToolLevelingHooks INSTANCE = new Noop();
+    public static ToolLevelingHooks INSTANCE = new Noop();
 
-    void addXp(ItemStack tool, int amount, EntityPlayer player);
+    public abstract void addXp(ItemStack tool, int amount, EntityPlayer player);
 
-    class Noop implements ToolLevelingHooks {
+    static class Noop extends ToolLevelingHooks {
 
         @Override
         public void addXp(ItemStack tool, int amount, EntityPlayer player) {

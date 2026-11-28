@@ -5,12 +5,12 @@ import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
 
-public interface ActuallyHooks extends IntegrationHooks {
+public abstract class ActuallyHooks implements IntegrationHooks {
 
-    String MOD_ID = "actuallyadditions";
+    public static final String MOD_ID = "actuallyadditions";
 
     @Inject(MOD_ID)
-    ActuallyHooks INSTANCE = new Noop();
+    public static ActuallyHooks INSTANCE = new Noop();
 
     Optional<ItemStack> getItemBatterySingle();
 
@@ -24,7 +24,7 @@ public interface ActuallyHooks extends IntegrationHooks {
 
     Optional<ItemStack> getItemSolarPanel();
 
-    class Noop implements ActuallyHooks {
+    static class Noop extends ActuallyHooks {
 
         @Override
         public Optional<ItemStack> getItemBatterySingle() {
