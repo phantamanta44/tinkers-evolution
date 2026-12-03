@@ -1,8 +1,8 @@
 package xyz.phanta.tconevo.material;
 
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.materials.Material;
 
-import javax.annotation.Nullable;
 import java.util.Arrays;
 import java.util.List;
 

@@ -3,10 +3,10 @@ package xyz.phanta.tconevo.artifact.type;
 import com.google.gson.JsonObject;
 import net.minecraft.util.JsonUtils;
 import net.minecraft.util.ResourceLocation;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.TconEvoConsts;
 import xyz.phanta.tconevo.artifact.Artifact;
 
-import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -15,7 +15,6 @@ public class ArtifactTypeRegistry {
     private final Map<ResourceLocation, ArtifactType<?>> typeRegistry = new HashMap<>();
 
     public ArtifactTypeRegistry() {
-        // can't use newResourceLocation() because the mod isn't fully-initialized yet
         registerArtifactType(new ResourceLocation(TconEvoConsts.MOD_ID, "tool"), new ArtifactTypeTool());
         registerArtifactType(new ResourceLocation(TconEvoConsts.MOD_ID, "armour"), new ArtifactTypeArmour());
     }

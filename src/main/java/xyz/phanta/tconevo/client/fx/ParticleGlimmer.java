@@ -1,20 +1,21 @@
 package xyz.phanta.tconevo.client.fx;
 
-import io.github.phantamanta44.libnine.util.math.MathUtils;
-import io.github.phantamanta44.libnine.util.render.RenderUtils;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
-import xyz.phanta.tconevo.TconEvoMod;
+import st.evening.mc.prelude.api.util.math.MathsHelper;
+import st.evening.mc.prelude.api.util.render.RenderingHelper;
+import xyz.phanta.tconevo.TconEvoConsts;
 import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 
 public class ParticleGlimmer extends Particle implements DelayedRenderHandler.Renderer {
 
-    private static final ResourceLocation GLIMMER_TEXTURE = TconEvoMod.INSTANCE.newResourceLocation("textures/fx/glimmer.png");
+    private static final ResourceLocation GLIMMER_TEXTURE = new ResourceLocation(TconEvoConsts.MOD_ID, "textures/fx/glimmer.png");
     private static final float SCALE = 0.1F;
 
     private final double motionModifier;
@@ -30,7 +31,7 @@ public class ParticleGlimmer extends Particle implements DelayedRenderHandler.Re
         this.particleGreen = green;
         this.particleBlue = blue;
         this.particleMaxAge = ttl;
-        this.particleAngle = rand.nextFloat() * (2F * MathUtils.PI_F);
+        this.particleAngle = rand.nextFloat() * (2F * MathsHelper.PI_F);
         this.motionModifier = Math.pow(0.01D, 1D / particleMaxAge);
     }
 
@@ -71,14 +72,16 @@ public class ParticleGlimmer extends Particle implements DelayedRenderHandler.Re
         if (a <= 0F) return;
         GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
         GlStateManager.color(particleRed, particleGreen, particleBlue, a);
-        RenderUtils.setLightmapCoords(0F, 240F * a);
+        final float prevLightmapX = OpenGlHelper.lastBrightnessX;
+        final float prevLightmapY = OpenGlHelper.lastBrightnessY;
+        RenderingHelper.INSTANCE.setLightmapCoords(0F, 240F * a);
         Minecraft.getMinecraft().renderEngine.bindTexture(GLIMMER_TEXTURE);
-        RenderUtils.renderWorldOrtho(
-                prevPosX + partialTicks * (posX - prevPosX) - interpPosX,
-                prevPosY + partialTicks * (posY - prevPosY) - interpPosY,
-                prevPosZ + partialTicks * (posZ - prevPosZ) - interpPosZ,
-                SCALE, SCALE, particleAngle);
-        RenderUtils.restoreLightmap();
+//        RenderUtils.renderWorldOrtho( // FIXME
+//                prevPosX + partialTicks * (posX - prevPosX) - interpPosX,
+//                prevPosY + partialTicks * (posY - prevPosY) - interpPosY,
+//                prevPosZ + partialTicks * (posZ - prevPosZ) - interpPosZ,
+//                SCALE, SCALE, particleAngle);
+        RenderingHelper.INSTANCE.setLightmapCoords(prevLightmapX, prevLightmapY);
         GlStateManager.color(1F, 1F, 1F, 1F);
     }
 

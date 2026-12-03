@@ -1,7 +1,5 @@
 package xyz.phanta.tconevo.item;
 
-import io.github.phantamanta44.libnine.client.model.ParameterizedItemModel;
-import io.github.phantamanta44.libnine.item.L9ItemSubs;
 import net.minecraft.advancements.CriteriaTriggers;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -10,24 +8,22 @@ import net.minecraft.init.SoundEvents;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemStack;
 import net.minecraft.stats.StatList;
-import net.minecraft.util.*;
+import net.minecraft.util.ActionResult;
+import net.minecraft.util.DamageSource;
+import net.minecraft.util.EnumActionResult;
+import net.minecraft.util.EnumHand;
 import net.minecraft.world.World;
-import xyz.phanta.tconevo.constant.NameConst;
+import st.evening.mc.prelude.api.item.prefab.PrefabItemEnum;
 import xyz.phanta.tconevo.init.TconEvoItems;
 import xyz.phanta.tconevo.init.TconEvoSounds;
 
-public class ItemEdible extends L9ItemSubs implements ParameterizedItemModel.IParamaterized {
+public class ItemEdible extends PrefabItemEnum<ItemEdible.Type> {
 
     public static final DamageSource DMG_MEAT_INGOT = new DamageSource("meat_ingot")
             .setDamageBypassesArmor().setDamageIsAbsolute();
 
     public ItemEdible() {
-        super(NameConst.ITEM_EDIBLE, Type.VALUES.length);
-    }
-
-    @Override
-    public void getModelMutations(ItemStack stack, ParameterizedItemModel.Mutation m) {
-        m.mutate("type", Type.getForStack(stack).name());
+        super(Type.class);
     }
 
     @Override

@@ -1,6 +1,5 @@
 package xyz.phanta.tconevo.trait.avaritia;
 
-import io.github.phantamanta44.libnine.util.world.WorldUtils;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
@@ -8,6 +7,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
+import st.evening.mc.prelude.api.util.game.InvHelper;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.integration.avaritia.AvaritiaHooks;
@@ -50,7 +50,7 @@ public class TraitCondensing extends StackableTrait {
         Optional<ItemStack> neutronPile = AvaritiaHooks.INSTANCE.getItemNeutronPile();
         if (neutronPile.isPresent() && ToolUtils.bernoulli(random,
                 getNeutronDropProbability(ToolUtils.getTraitLevel(tool, NameConst.TRAIT_CONDENSING)))) {
-            WorldUtils.dropItem(world, new Vec3d(x, y, z), neutronPile.get());
+            InvHelper.INSTANCE.dropItem(neutronPile.get(), world, new Vec3d(x, y, z));
         }
     }
 

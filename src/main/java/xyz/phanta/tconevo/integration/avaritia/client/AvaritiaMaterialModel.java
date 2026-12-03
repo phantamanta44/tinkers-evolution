@@ -17,6 +17,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.client.model.PerspectiveMapWrapper;
 import net.minecraftforge.client.model.SimpleModelState;
 import net.minecraftforge.common.model.IModelState;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.client.model.BakedMaterialModel;
 import slimeknights.tconstruct.library.client.model.MaterialModel;
 import slimeknights.tconstruct.library.materials.Material;
@@ -28,7 +29,6 @@ import xyz.phanta.tconevo.client.util.DelegatingModel;
 import xyz.phanta.tconevo.client.util.TconReflectClient;
 import xyz.phanta.tconevo.init.TconEvoMaterials;
 
-import javax.annotation.Nullable;
 import java.util.function.Function;
 
 class AvaritiaMaterialModel extends MaterialModel {

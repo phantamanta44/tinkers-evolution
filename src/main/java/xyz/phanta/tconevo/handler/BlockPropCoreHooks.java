@@ -9,14 +9,10 @@ import net.minecraftforge.common.ForgeHooks;
 import slimeknights.tconstruct.library.tools.ToolCore;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import xyz.phanta.tconevo.util.ToolUtils;
 
-// no reflection occurs here; these methods are called from code injected by coremods
-// see TransformBreakUnbreakable
 public class BlockPropCoreHooks {
 
-    @Reflected
     public static float getBlockStrength(float baseStrength, IBlockState state, EntityPlayer player, World world, BlockPos pos) {
         if (baseStrength < 0F && TconEvoConfig.moduleAvaritia.omnipotenceBreaksUnbreakable) {
             ItemStack stack = player.getHeldItemMainhand();

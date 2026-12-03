@@ -1,6 +1,5 @@
 package xyz.phanta.tconevo.integration.hbm;
 
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 public abstract class HbmHooks implements IntegrationHooks {
@@ -11,7 +10,6 @@ public abstract class HbmHooks implements IntegrationHooks {
     @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static HbmHooks INSTANCE = new Noop();
 
-    @Reflected
     static boolean shouldLoadIntegration() {
         try {
             // disable integration for HBM-CE, which is more or less an entirely different mod from HBM-Extended

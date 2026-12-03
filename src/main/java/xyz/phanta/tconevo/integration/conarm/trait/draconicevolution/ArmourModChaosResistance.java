@@ -2,13 +2,13 @@ package xyz.phanta.tconevo.integration.conarm.trait.draconicevolution;
 
 import c4.conarm.lib.modifiers.ArmorModifierTrait;
 import c4.conarm.lib.modifiers.IArmorModifyable;
-import io.github.phantamanta44.libnine.util.format.FormatUtils;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import slimeknights.tconstruct.library.modifiers.ModifierAspect;
+import st.evening.mc.prelude.api.util.text.NumberFormatHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.integration.draconicevolution.DraconicHooks;
@@ -58,7 +58,7 @@ public class ArmourModChaosResistance extends ArmorModifierTrait {
     @Override
     public List<String> getExtraInfo(ItemStack tool, NBTTagCompound modifierTag) {
         return ToolUtils.formatExtraInfo(identifier,
-                FormatUtils.formatPercentage(getDamageReduction(ToolUtils.getTraitLevel(modifierTag))));
+                NumberFormatHelperKt.toStringPercentage(getDamageReduction(ToolUtils.getTraitLevel(modifierTag))));
     }
 
 }

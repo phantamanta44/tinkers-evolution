@@ -4,7 +4,6 @@ import ic2.api.item.ElectricItem;
 import ic2.api.item.IC2Items;
 import ic2.api.recipe.ICannerEnrichRecipeManager;
 import ic2.api.recipe.Recipes;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
@@ -28,7 +27,6 @@ import xyz.phanta.tconevo.trait.ModifierPhotovoltaic;
 
 import java.util.Optional;
 
-@Reflected
 public class Ic2HooksImpl extends Ic2Hooks {
 
     private static final Ic2Hooks NOOP = new Ic2Hooks.Noop();

@@ -1,32 +1,38 @@
 package xyz.phanta.tconevo.integration.ic2;
 
-import io.github.phantamanta44.libnine.util.helper.MirrorUtils;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 
 public class Ic2Reflect {
 
     @Nullable
-    private static final MirrorUtils.IField<Double> fTileEntitySolarGenerator_energyMultiplier;
+    private static final Field fTileEntitySolarGenerator_energyMultiplier;
     @Nullable
-    private static final MirrorUtils.IMethod<Float> mTileEntitySolarGenerator_getSkyLight;
+    private static final Method mTileEntitySolarGenerator_getSkyLight;
 
     static {
-        Class<?> tTileEntitySolarGenerator = null;
         try {
-            tTileEntitySolarGenerator = Class.forName("ic2.core.block.generator.tileentity.TileEntitySolarGenerator");
-        } catch (ClassNotFoundException e) {
-            // NO-OP
-        }
-        if (tTileEntitySolarGenerator != null) {
-            fTileEntitySolarGenerator_energyMultiplier = MirrorUtils.reflectField(tTileEntitySolarGenerator, "energyMultiplier");
-            mTileEntitySolarGenerator_getSkyLight = MirrorUtils.reflectMethod(
-                    tTileEntitySolarGenerator, "getSkyLight", World.class, BlockPos.class);
-        } else {
-            fTileEntitySolarGenerator_energyMultiplier = null;
-            mTileEntitySolarGenerator_getSkyLight = null;
+            Class<?> tTileEntitySolarGenerator = null;
+            try { // this may fail for ic2 classic
+                tTileEntitySolarGenerator = Class.forName("ic2.core.block.generator.tileentity.TileEntitySolarGenerator");
+            } catch (ClassNotFoundException e) {
+                // NO-OP
+            }
+            if (tTileEntitySolarGenerator != null) {
+                fTileEntitySolarGenerator_energyMultiplier = tTileEntitySolarGenerator.getDeclaredField("energyMultiplier");
+                fTileEntitySolarGenerator_energyMultiplier.setAccessible(true);
+                mTileEntitySolarGenerator_getSkyLight = tTileEntitySolarGenerator.getDeclaredMethod("getSkyLight", World.class, BlockPos.class);
+                mTileEntitySolarGenerator_getSkyLight.setAccessible(true);
+            } else {
+                fTileEntitySolarGenerator_energyMultiplier = null;
+                mTileEntitySolarGenerator_getSkyLight = null;
+            }
+        } catch (final Exception e) {
+            throw new IllegalStateException("Failed to initialize IC2 reflection hacks!", e);
         }
     }
 
@@ -35,8 +41,12 @@ public class Ic2Reflect {
     }
 
     public static double getSolarMultiplier() {
-        return fTileEntitySolarGenerator_energyMultiplier == null ? 0D
-                : fTileEntitySolarGenerator_energyMultiplier.get(null);
+        if (fTileEntitySolarGenerator_energyMultiplier == null) return 0D;
+        try {
+            return fTileEntitySolarGenerator_energyMultiplier.getDouble(null);
+        } catch (final Exception e) {
+            return 0D;
+        }
     }
 
     public static boolean canGetSkyLight() {
@@ -44,8 +54,12 @@ public class Ic2Reflect {
     }
 
     public static float getSkyLight(World world, BlockPos pos) {
-        return mTileEntitySolarGenerator_getSkyLight == null ? 0F
-                : mTileEntitySolarGenerator_getSkyLight.invoke(null, world, pos);
+        if (mTileEntitySolarGenerator_getSkyLight == null) return 0F;
+        try {
+            return (float) mTileEntitySolarGenerator_getSkyLight.invoke(null, world, pos);
+        } catch (final Exception e) {
+            return 0F;
+        }
     }
 
 }

@@ -1,20 +1,13 @@
 package xyz.phanta.tconevo.item;
 
-import io.github.phantamanta44.libnine.client.model.ParameterizedItemModel;
-import io.github.phantamanta44.libnine.item.L9ItemSubs;
 import net.minecraft.item.ItemStack;
-import xyz.phanta.tconevo.constant.NameConst;
+import st.evening.mc.prelude.api.item.prefab.PrefabItemEnum;
 import xyz.phanta.tconevo.init.TconEvoItems;
 
-public class ItemMaterial extends L9ItemSubs implements ParameterizedItemModel.IParamaterized {
+public class ItemMaterial extends PrefabItemEnum<ItemMaterial.Type> {
 
     public ItemMaterial() {
-        super(NameConst.ITEM_MATERIAL, Type.VALUES.length);
-    }
-
-    @Override
-    public void getModelMutations(ItemStack stack, ParameterizedItemModel.Mutation m) {
-        m.mutate("type", Type.getForStack(stack).name());
+        super(Type.class);
     }
 
     public enum Type {

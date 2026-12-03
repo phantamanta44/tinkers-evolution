@@ -6,9 +6,8 @@ import net.minecraft.util.SoundCategory;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.entity.EntityMagicMissile;
-
-import javax.annotation.Nullable;
 
 @SuppressWarnings("NotNullFieldNotInitialized")
 public class SPacketMagicMissileExplosion implements IMessage {

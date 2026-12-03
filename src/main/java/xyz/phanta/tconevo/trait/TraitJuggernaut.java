@@ -2,11 +2,10 @@ package xyz.phanta.tconevo.trait;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.traits.AbstractTrait;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
-
-import javax.annotation.Nullable;
 
 public class TraitJuggernaut extends AbstractTrait {
 

@@ -3,8 +3,8 @@ package xyz.phanta.tconevo.client.util;
 import net.minecraft.client.renderer.block.model.IBakedModel;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.Objects;
 
 // adapted from tinkers' construct's BakedToolModel$CacheKey, which is under MIT

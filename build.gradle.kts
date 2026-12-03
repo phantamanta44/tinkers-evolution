@@ -1,5 +1,5 @@
 plugins {
-    id("st.evening.mc.prelude.build") version "1.0.0"
+    id("st.evening.mc.prelude.build") version "1.0.3"
     id("maven-publish")
 }
 
@@ -18,6 +18,15 @@ preludeBuild {
         deobf {
             mappingsChannel = "stable"
             mappingsVersion = "39"
+        }
+    }
+    presets {
+        prelude {
+            enable = true
+        }
+        mixin {
+            enable = true
+            mixinConfigs.add("tconevo.mixin.json")
         }
     }
 }
@@ -58,10 +67,10 @@ dependencies { // THE BEAST
     @Suppress("UNCHECKED_CAST")
     fun <T> deobf(depSpec: T): T = rfg.deobf(depSpec) as T
 
-    api("io.github.phantamanta44.libnine:libnine-1.12.2:1.2.2")
     api(deobf("mezz.jei:jei_1.12.2:4.15.0.293"))
     api(deobf("slimeknights.mantle:Mantle:1.12-1.3.3.56"))
     api(deobf("slimeknights:TConstruct:1.12.2-2.13.0.184"))
+    implementation(deobf("st.evening.mc.overture.attributes:overtureattributes-1.12.2:1.0.0"))
     compileOnly(deobf("curse.maven:constructs-armory-287683:2882794")) // 1.2.5.4
     compileOnly("CraftTweaker2:ZenScript:4.1.9.491")
     compileOnly("CraftTweaker2:CraftTweaker2-API:4.1.14.519")

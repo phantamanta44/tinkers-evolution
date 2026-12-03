@@ -2,8 +2,7 @@ package xyz.phanta.tconevo.integration.mekanism;
 
 import net.minecraft.item.Item;
 import net.minecraftforge.fml.common.registry.GameRegistry;
-
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public class MekanismIntItems {
 

@@ -6,13 +6,17 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.text.TextFormatting;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierAspect;
 import xyz.phanta.tconevo.trait.draconicevolution.DraconicTieredModifier;
 import xyz.phanta.tconevo.trait.draconicevolution.ModifierDraconic;
 import xyz.phanta.tconevo.util.ToolUtils;
 
-import javax.annotation.Nullable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.EnumSet;
+import java.util.List;
+import java.util.Set;
 
 public class ArmourModDraconic extends ArmorModifierTrait implements DraconicTieredModifier {
 

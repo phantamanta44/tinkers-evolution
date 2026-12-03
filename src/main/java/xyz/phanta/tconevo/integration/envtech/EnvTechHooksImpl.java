@@ -2,7 +2,12 @@ package xyz.phanta.tconevo.integration.envtech;
 
 import com.valkyrieofnight.et.m_multiblocks.m_solar.features.SABlocks;
 import com.valkyrieofnight.et.m_multiblocks.m_solar.tile.TileContSolarBase;
-import com.valkyrieofnight.et.m_multiblocks.m_solar.tile.cell.et.*;
+import com.valkyrieofnight.et.m_multiblocks.m_solar.tile.cell.et.TileSolarCell1Litherite;
+import com.valkyrieofnight.et.m_multiblocks.m_solar.tile.cell.et.TileSolarCell2Erodium;
+import com.valkyrieofnight.et.m_multiblocks.m_solar.tile.cell.et.TileSolarCell3Kyronite;
+import com.valkyrieofnight.et.m_multiblocks.m_solar.tile.cell.et.TileSolarCell4Pladium;
+import com.valkyrieofnight.et.m_multiblocks.m_solar.tile.cell.et.TileSolarCell5Ionite;
+import com.valkyrieofnight.et.m_multiblocks.m_solar.tile.cell.et.TileSolarCell6Aethium;
 import com.valkyrieofnight.et.m_resources.features.ETRBlocks;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -10,11 +15,9 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.oredict.OreDictionary;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.trait.ModifierPhotovoltaic;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 import java.util.Optional;
 
-@Reflected
 public class EnvTechHooksImpl extends EnvTechHooks {
 
     @Override

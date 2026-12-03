@@ -2,9 +2,9 @@ package xyz.phanta.tconevo.integration.naturalabsorption;
 
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
 
 public abstract class NaturalAbsorptionHooks {

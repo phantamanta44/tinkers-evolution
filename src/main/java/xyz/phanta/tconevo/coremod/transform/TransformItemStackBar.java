@@ -1,10 +1,14 @@
 package xyz.phanta.tconevo.coremod.transform;
 
 import net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper;
-import org.objectweb.asm.*;
+import org.jspecify.annotations.Nullable;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.Label;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
+import org.objectweb.asm.Type;
 import xyz.phanta.tconevo.coremod.TconEvoClassTransformer;
 
-import javax.annotation.Nullable;
 import java.util.function.Consumer;
 
 // adapted from Tinkers' MEMES MemeClassTransformer

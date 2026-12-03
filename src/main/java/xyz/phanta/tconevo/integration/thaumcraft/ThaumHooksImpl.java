@@ -1,6 +1,5 @@
 package xyz.phanta.tconevo.integration.thaumcraft;
 
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.Ingredient;
@@ -19,12 +18,11 @@ import thaumcraft.api.items.ItemsTC;
 import thaumcraft.api.research.ResearchCategories;
 import thaumcraft.api.research.ScanBlock;
 import thaumcraft.api.research.ScanningManager;
-import xyz.phanta.tconevo.TconEvoMod;
+import xyz.phanta.tconevo.TconEvoConsts;
 import xyz.phanta.tconevo.init.TconEvoItems;
 import xyz.phanta.tconevo.item.ItemMaterial;
 import xyz.phanta.tconevo.item.ItemMetal;
 
-@Reflected
 public class ThaumHooksImpl extends ThaumHooks {
 
     @Override
@@ -40,11 +38,11 @@ public class ThaumHooksImpl extends ThaumHooks {
                 new ResourceLocation(MOD_ID, "textures/items/thaumium_pick.png"),
                 new ResourceLocation(TConstruct.modID, "textures/blocks/smeltery/seared_brick.png"));
         ScanningManager.addScannableThing(new ScanBlock("f_tconevo.tool_table", TinkerTools.toolTables));
-        ThaumcraftApi.registerResearchLocation(TconEvoMod.INSTANCE.newResourceLocation("research/tconevo.json"));
+        ThaumcraftApi.registerResearchLocation(new ResourceLocation(TconEvoConsts.MOD_ID, "research/tconevo.json"));
 
         // recipes
         ThaumcraftApi.addInfusionCraftingRecipe(
-                TconEvoMod.INSTANCE.newResourceLocation("primal_metal"), new InfusionRecipe("TCONEVO_PRIMALMETAL@1",
+                new ResourceLocation(TconEvoConsts.MOD_ID, "primal_metal"), new InfusionRecipe("TCONEVO_PRIMALMETAL@1",
                         TconEvoItems.METAL.newStack(ItemMetal.Type.PRIMAL_METAL, ItemMetal.Form.INGOT, 1), 5,
                         new AspectList().add(Aspect.METAL, 30).add(Aspect.AIR, 15).add(Aspect.EARTH, 15)
                                 .add(Aspect.FIRE, 15).add(Aspect.WATER, 15).add(Aspect.ORDER, 15).add(Aspect.ENTROPY, 15),

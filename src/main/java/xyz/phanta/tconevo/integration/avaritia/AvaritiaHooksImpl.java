@@ -4,11 +4,9 @@ import morph.avaritia.init.ModItems;
 import morph.avaritia.util.TextUtils;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.items.ItemHandlerHelper;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 import java.util.Optional;
 
-@Reflected
 public class AvaritiaHooksImpl extends AvaritiaHooks {
 
     @Override

@@ -2,13 +2,18 @@ package xyz.phanta.tconevo.artifact;
 
 import net.minecraft.world.storage.loot.LootContext;
 import net.minecraft.world.storage.loot.conditions.LootCondition;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.artifact.type.ArtifactType;
 import xyz.phanta.tconevo.artifact.type.ArtifactTypeRegistry;
 
-import javax.annotation.Nullable;
-import java.util.*;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Random;
+import java.util.Set;
 
 public class ArtifactRegistry {
 

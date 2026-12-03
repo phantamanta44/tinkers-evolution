@@ -2,7 +2,6 @@ package xyz.phanta.tconevo.integration.thermal;
 
 import cofh.thermalexpansion.init.TEItems;
 import cofh.thermalexpansion.util.managers.machine.CrucibleManager;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
@@ -13,7 +12,6 @@ import xyz.phanta.tconevo.TconEvoMod;
 
 import java.util.Optional;
 
-@Reflected
 public class ThermalHooksImpl extends ThermalHooks {
 
     @Override

@@ -1,7 +1,6 @@
 package xyz.phanta.tconevo.trait.astralsorcery;
 
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -12,8 +11,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.ModifierAspect;
 import slimeknights.tconstruct.library.modifiers.ModifierTrait;
 import slimeknights.tconstruct.library.tools.ToolNBT;
@@ -21,13 +20,13 @@ import slimeknights.tconstruct.library.utils.TagUtil;
 import slimeknights.tconstruct.library.utils.ToolBuilder;
 import slimeknights.tconstruct.library.utils.ToolHelper;
 import slimeknights.tconstruct.tools.TinkerTraits;
+import st.evening.mc.prelude.api.util.data.NbtHelperKt;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.integration.astralsorcery.AstralConstellation;
 import xyz.phanta.tconevo.integration.astralsorcery.AstralHooks;
 import xyz.phanta.tconevo.util.ToolUtils;
-
-import javax.annotation.Nullable;
 
 public abstract class ModifierAttuned extends ModifierTrait {
 
@@ -73,10 +72,10 @@ public abstract class ModifierAttuned extends ModifierTrait {
 
     @Nullable
     public static AstralConstellation getAttunement(ItemStack stack) {
-        return OptUtils.stackTag(stack)
-                .filter(t -> t.hasKey(TAG_ATTUNEMENT, Constants.NBT.TAG_INT))
-                .map(t -> AstralConstellation.VALUES[t.getInteger(TAG_ATTUNEMENT)])
-                .orElse(null);
+        final NBTTagCompound tag = ItemHelperKt.getDataTagOrNull(stack);
+        if (tag == null) return null;
+        final Integer att = NbtHelperKt.getIntOrNull(tag, TAG_ATTUNEMENT);
+        return att != null ? AstralConstellation.VALUES[att % AstralConstellation.VALUES.length] : null;
     }
 
     private static abstract class EffectToolData extends ModifierAttuned {
@@ -126,13 +125,13 @@ public abstract class ModifierAttuned extends ModifierTrait {
         @Override
         public void applyEffect(NBTTagCompound rootCompound, NBTTagCompound modifierTag) {
             super.applyEffect(rootCompound, modifierTag);
-            IPair<Enchantment, Integer> ench = getAttunedEnchantment();
-            while (ToolBuilder.getEnchantmentLevel(rootCompound, ench.getA()) < ench.getB()) {
-                ToolBuilder.addEnchantment(rootCompound, ench.getA());
+            Pair<Enchantment, Integer> ench = getAttunedEnchantment();
+            while (ToolBuilder.getEnchantmentLevel(rootCompound, ench.getFirst()) < ench.getSecond()) {
+                ToolBuilder.addEnchantment(rootCompound, ench.getFirst());
             }
         }
 
-        protected abstract IPair<Enchantment, Integer> getAttunedEnchantment();
+        protected abstract Pair<Enchantment, Integer> getAttunedEnchantment();
 
     }
 
@@ -211,8 +210,8 @@ public abstract class ModifierAttuned extends ModifierTrait {
         }
 
         @Override
-        protected IPair<Enchantment, Integer> getAttunedEnchantment() {
-            return IPair.of(Enchantments.SILK_TOUCH, 1);
+        protected Pair<Enchantment, Integer> getAttunedEnchantment() {
+            return new Pair<>(Enchantments.SILK_TOUCH, 1);
         }
 
     }
@@ -265,8 +264,8 @@ public abstract class ModifierAttuned extends ModifierTrait {
         }
 
         @Override
-        protected IPair<Enchantment, Integer> getAttunedEnchantment() {
-            return IPair.of(Enchantments.FORTUNE, TconEvoConfig.moduleAstralSorcery.toolMineralisFortuneLevel);
+        protected Pair<Enchantment, Integer> getAttunedEnchantment() {
+            return new Pair<>(Enchantments.FORTUNE, TconEvoConfig.moduleAstralSorcery.toolMineralisFortuneLevel);
         }
 
     }

@@ -285,7 +285,7 @@ public class TconEvoTraits {
         SolarFluxHooks.INSTANCE.getSolarTypes().forEach(s -> addModItem(MOD_PHOTOVOLTAIC, s.newStack(1)));
 
         // tech reborn
-        TechRebornHooks.INSTANCE.getSolarPanels().forEach(e -> addModItem(MOD_PHOTOVOLTAIC, e.getA()));
+        TechRebornHooks.INSTANCE.getSolarPanels().forEach(e -> addModItem(MOD_PHOTOVOLTAIC, e.getFirst()));
 
         // thermal series
         for (int i = 0; i < 5; i++) { // basic, hardened, redstone, signalum, resonant

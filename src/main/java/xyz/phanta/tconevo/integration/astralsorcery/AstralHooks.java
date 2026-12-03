@@ -6,10 +6,9 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.math.AxisAlignedBB;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 import xyz.phanta.tconevo.integration.naturalpledge.NaturalPledgeHooks;
-
-import javax.annotation.Nullable;
 
 public abstract class AstralHooks implements IntegrationHooks {
 

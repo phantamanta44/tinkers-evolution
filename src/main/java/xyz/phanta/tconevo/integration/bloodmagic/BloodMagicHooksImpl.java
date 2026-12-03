@@ -12,8 +12,6 @@ import WayofTime.bloodmagic.soul.PlayerDemonWillHandler;
 import WayofTime.bloodmagic.util.BooleanResult;
 import WayofTime.bloodmagic.util.DamageSourceBloodMagic;
 import WayofTime.bloodmagic.util.helper.NetworkHelper;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
-import io.github.phantamanta44.libnine.util.world.WorldUtils;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
@@ -23,6 +21,7 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.math.Vec3d;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
+import st.evening.mc.prelude.api.util.game.InvHelper;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.init.TconEvoItems;
@@ -34,7 +33,6 @@ import xyz.phanta.tconevo.util.ToolUtils;
 import java.util.List;
 import java.util.Optional;
 
-@Reflected
 public class BloodMagicHooksImpl extends BloodMagicHooks {
 
     @Override
@@ -100,7 +98,7 @@ public class BloodMagicHooksImpl extends BloodMagicHooks {
             if (!stack.isEmpty()) {
                 IDemonWill willItem = (IDemonWill)stack.getItem();
                 if (willItem.getWill(willItem.getType(stack), stack) >= 0.0001D) {
-                    WorldUtils.dropItem(target.world, targetPos, stack);
+                    InvHelper.INSTANCE.dropItem(stack, target.world, targetPos);
                 }
             }
         }

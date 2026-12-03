@@ -1,10 +1,15 @@
 package xyz.phanta.tconevo.coremod.util;
 
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper;
-import org.objectweb.asm.tree.*;
+import org.jspecify.annotations.Nullable;
+import org.objectweb.asm.tree.AbstractInsnNode;
+import org.objectweb.asm.tree.FieldInsnNode;
+import org.objectweb.asm.tree.IntInsnNode;
+import org.objectweb.asm.tree.MethodInsnNode;
+import org.objectweb.asm.tree.TypeInsnNode;
+import org.objectweb.asm.tree.VarInsnNode;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
@@ -14,13 +19,13 @@ import java.util.function.Predicate;
 // not truly regular expressions because the Kleene closure operator is missing
 // we would need to make everything lazy to implement it, which is annoying... but we probably don't need it anyways
 @FunctionalInterface
-public interface InsnMatcher {
+public interface InsnMatcher { // FIXME safe delete
 
-    Collection<InsnMatcher> step(AbstractInsnNode insn);
+    Collection<@Nullable InsnMatcher> step(AbstractInsnNode insn);
 
     static InsnMatcher oneOf(InsnMatcher a, InsnMatcher b) {
         return insn -> {
-            List<InsnMatcher> newStates = new ArrayList<>();
+            List<@Nullable InsnMatcher> newStates = new ArrayList<>();
             newStates.addAll(a.step(insn));
             newStates.addAll(b.step(insn));
             return newStates;
@@ -29,7 +34,7 @@ public interface InsnMatcher {
 
     static InsnMatcher oneOf(InsnMatcher... matchers) {
         return insn -> {
-            List<InsnMatcher> newStates = new ArrayList<>();
+            List<@Nullable InsnMatcher> newStates = new ArrayList<>();
             for (InsnMatcher matcher : matchers) {
                 newStates.addAll(matcher.step(insn));
             }
@@ -39,7 +44,7 @@ public interface InsnMatcher {
 
     static InsnMatcher oneOf(Iterable<InsnMatcher> matchers) {
         return insn -> {
-            List<InsnMatcher> newStates = new ArrayList<>();
+            List<@Nullable InsnMatcher> newStates = new ArrayList<>();
             for (InsnMatcher matcher : matchers) {
                 newStates.addAll(matcher.step(insn));
             }
@@ -97,18 +102,19 @@ public interface InsnMatcher {
         return null;
     }
 
+    @SuppressWarnings("NullableProblems")
     @Nullable
     default Match find(@Nullable AbstractInsnNode insns) {
-        Collection<IPair<AbstractInsnNode, InsnMatcher>> state = new ArrayList<>();
+        Collection<Pair<AbstractInsnNode, InsnMatcher>> state = new ArrayList<>();
         while (insns != null) {
-            state.add(IPair.of(insns, this));
-            Collection<IPair<AbstractInsnNode, InsnMatcher>> nextState = new ArrayList<>();
-            for (IPair<AbstractInsnNode, InsnMatcher> partial : state) {
-                for (InsnMatcher nextMatcher : partial.getB().step(insns)) {
+            state.add(new Pair<>(insns, this));
+            Collection<Pair<AbstractInsnNode, InsnMatcher>> nextState = new ArrayList<>();
+            for (Pair<AbstractInsnNode, InsnMatcher> partial : state) {
+                for (InsnMatcher nextMatcher : partial.getSecond().step(insns)) {
                     if (nextMatcher == null) {
-                        return new Match(partial.getA(), insns.getNext());
+                        return new Match(partial.getFirst(), insns.getNext());
                     }
-                    nextState.add(IPair.of(partial.getA(), nextMatcher));
+                    nextState.add(new Pair<>(partial.getFirst(), nextMatcher));
                 }
             }
             state = nextState;

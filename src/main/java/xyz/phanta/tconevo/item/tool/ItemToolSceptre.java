@@ -2,8 +2,6 @@ package xyz.phanta.tconevo.item.tool;
 
 import com.google.common.collect.HashMultimap;
 import com.google.common.collect.Multimap;
-import io.github.phantamanta44.libnine.util.math.LinAlUtils;
-import io.github.phantamanta44.libnine.util.math.MathUtils;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
@@ -15,6 +13,7 @@ import net.minecraft.util.ActionResult;
 import net.minecraft.util.EnumActionResult;
 import net.minecraft.util.EnumHand;
 import net.minecraft.util.NonNullList;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
@@ -35,6 +34,8 @@ import slimeknights.tconstruct.library.utils.TinkerUtil;
 import slimeknights.tconstruct.library.utils.ToolHelper;
 import slimeknights.tconstruct.library.utils.TooltipBuilder;
 import slimeknights.tconstruct.tools.TinkerTools;
+import st.evening.mc.prelude.api.util.math.MathsHelper;
+import st.evening.mc.prelude.api.util.math.VectorsKt;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.entity.EntityMagicMissile;
 import xyz.phanta.tconevo.init.TconEvoItems;
@@ -50,7 +51,7 @@ import java.util.Optional;
 public class ItemToolSceptre extends TinkerToolCore implements IProjectile {
 
     private static final float DURABILITY_MOD = 1.3F;
-    private static final int[] REPAIR_PARTS = { 1, 2 };
+    private static final int[] REPAIR_PARTS = {1, 2};
 
     public ItemToolSceptre() {
         super(PartMaterialType.handle(TinkerTools.toughToolRod),
@@ -80,7 +81,7 @@ public class ItemToolSceptre extends TinkerToolCore implements IProjectile {
         ItemStack stack = player.getHeldItem(hand);
         if (!ToolHelper.isBroken(stack)) {
             ProjectileLauncherNBT data = ProjectileLauncherNBT.from(stack);
-            player.getCooldownTracker().setCooldown(this, MathUtils.clamp((int)Math.round(16D / data.drawSpeed), 1, 100));
+            player.getCooldownTracker().setCooldown(this, MathHelper.clamp((int) Math.round(16D / data.drawSpeed), 1, 100));
             player.swingArm(hand);
             if (!world.isRemote) {
                 if (!player.capabilities.isCreativeMode) {
@@ -90,8 +91,8 @@ public class ItemToolSceptre extends TinkerToolCore implements IProjectile {
                 Vec3d up = player.getVectorForRotation(player.rotationPitch - 90F, player.rotationYaw);
                 int colour = ToolUtils.getToolMaterials(stack).get(1).materialTextColor;
                 emitProjectile(world, player, look, data.range, stack, colour);
-                emitProjectile(world, player, LinAlUtils.rotate(look, up, -MathUtils.PI_F / 12F), data.range, stack, colour);
-                emitProjectile(world, player, LinAlUtils.rotate(look, up, MathUtils.PI_F / 12F), data.range, stack, colour);
+                emitProjectile(world, player, VectorsKt.rotate(look, up, -MathsHelper.PI_F / 12F), data.range, stack, colour);
+                emitProjectile(world, player, VectorsKt.rotate(look, up, MathsHelper.PI_F / 12F), data.range, stack, colour);
                 world.playSound(null, player.posX, player.posY, player.posZ, TconEvoSounds.TOOL_SCEPTRE_FIRE,
                         player.getSoundCategory(), 1.5F, 1F + itemRand.nextFloat() * 0.2F);
             }
@@ -166,7 +167,7 @@ public class ItemToolSceptre extends TinkerToolCore implements IProjectile {
                     baseDurability = headStats.durability;
                 }
             }
-            return (int)(baseDurability * (match.amount / (float)Material.VALUE_Ingot));
+            return (int) (baseDurability * (match.amount / (float) Material.VALUE_Ingot));
         }).orElse(0);
     }
 
@@ -183,7 +184,7 @@ public class ItemToolSceptre extends TinkerToolCore implements IProjectile {
         data.handle(handle);
         data.limb(magic.asBow(0F));
 
-        data.durability *= DURABILITY_MOD;
+        data.durability = MathHelper.ceil(data.durability * DURABILITY_MOD);
         return data;
     }
 

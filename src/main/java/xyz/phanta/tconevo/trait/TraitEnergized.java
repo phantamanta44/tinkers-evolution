@@ -1,10 +1,8 @@
 package xyz.phanta.tconevo.trait;
 
-import io.github.phantamanta44.libnine.capability.provider.CapabilityBroker;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -26,8 +24,7 @@ public class TraitEnergized extends StackableTrait implements EnergeticModifier 
     public TraitEnergized(int level) {
         super(NameConst.TRAIT_ENERGIZED, COLOUR, 2, level);
         if (level == 1) {
-            TconEvoMod.PROXY.getToolCapHandler().addModifierCap(NameConst.TRAIT_ENERGIZED,
-                    s -> new CapabilityBroker().with(CapabilityEnergy.ENERGY, new EnergizedEnergyStore(s)));
+            TconEvoMod.PROXY.getToolCapHandler().addModifierCap(NameConst.TRAIT_ENERGIZED, EnergizedEnergyStore::new);
         }
         MinecraftForge.EVENT_BUS.register(this);
     }

@@ -1,7 +1,6 @@
 package xyz.phanta.tconevo.integration.techreborn;
 
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
@@ -20,7 +19,6 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-@Reflected
 public class TechRebornHooksImpl extends TechRebornHooks {
 
     @Override
@@ -35,24 +33,24 @@ public class TechRebornHooksImpl extends TechRebornHooks {
 
     @Override
     public void onPostInit(FMLPostInitializationEvent event) {
-        for (IPair<ItemStack, Integer> entry : getSolarPanels()) {
-            ModifierPhotovoltaic.registerSolarItem(entry.getA(), entry.getB());
+        for (Pair<ItemStack, Integer> entry : getSolarPanels()) {
+            ModifierPhotovoltaic.registerSolarItem(entry.getFirst(), entry.getSecond());
         }
     }
 
     @Override
-    public List<IPair<ItemStack, Integer>> getSolarPanels() {
+    public List<Pair<ItemStack, Integer>> getSolarPanels() {
         if (!RebornCoreConfig.enableFE) {
             return Collections.emptyList();
         }
         int fePerEu = RebornCoreConfig.euPerFU; // note that "euPerFU" is named incorrectly
         return Arrays.asList(
-                IPair.of(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 0), EnumPanelType.Basic.generationRateD * fePerEu),
-                IPair.of(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 1), EnumPanelType.Hybrid.generationRateD * fePerEu),
-                IPair.of(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 2), EnumPanelType.Advanced.generationRateD * fePerEu),
-                IPair.of(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 3), EnumPanelType.Ultimate.generationRateD * fePerEu),
-                IPair.of(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 4), EnumPanelType.Quantum.generationRateD * fePerEu),
-                IPair.of(new ItemStack(ModBlocks.CREATIVE_SOLAR_PANEL), 1000000));
+                new Pair<>(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 0), EnumPanelType.Basic.generationRateD * fePerEu),
+                new Pair<>(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 1), EnumPanelType.Hybrid.generationRateD * fePerEu),
+                new Pair<>(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 2), EnumPanelType.Advanced.generationRateD * fePerEu),
+                new Pair<>(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 3), EnumPanelType.Ultimate.generationRateD * fePerEu),
+                new Pair<>(new ItemStack(ModBlocks.SOLAR_PANEL, 1, 4), EnumPanelType.Quantum.generationRateD * fePerEu),
+                new Pair<>(new ItemStack(ModBlocks.CREATIVE_SOLAR_PANEL), 1000000));
     }
 
 }

@@ -11,8 +11,8 @@
   "logoFile": "",
   "screenshots": [],
   "useDependencyInformation": true,
-  "dependencies": ["libnine", "baubles", "mantle", "tconstruct", "conarm", "draconicevolution", "hbm"],
+  "dependencies": ["prelude", "overtureattributes", "baubles", "mantle", "tconstruct", "conarm", "draconicevolution", "hbm"],
   "dependants": ["integrationforegoing"],
-  "requiredMods": ["libnine@[1.1.9,)", "tconstruct"]
+  "requiredMods": ["prelude", "overtureattributes", "tconstruct"]
 }
 ]

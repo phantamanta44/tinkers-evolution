@@ -8,9 +8,9 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.Constants;
+import st.evening.mc.overture.attributes.OvertureAttributes;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
-import xyz.phanta.tconevo.init.TconEvoEntityAttrs;
 import xyz.phanta.tconevo.util.ArmourAttributeId;
 import xyz.phanta.tconevo.util.ToolUtils;
 
@@ -29,7 +29,7 @@ public class ArmourTraitSpectral extends AbstractArmorTrait {
     @Override
     public void getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack, Multimap<String, AttributeModifier> attributeMap) {
         if (slot == EntityLiving.getSlotForItemStack(stack)) {
-            attributeMap.put(TconEvoEntityAttrs.EVASION_CHANCE.getName(), new AttributeModifier(
+            attributeMap.put(OvertureAttributes.INSTANCE.getDefns().getEvasionChance().getName(), new AttributeModifier(
                     ATTR_EVASION_CHANCE.getId(slot), "Spectral Evasion Chance",
                     TconEvoConfig.general.traitSpectralEvasionChance, Constants.AttributeModifierOperation.ADD_MULTIPLE));
         }
@@ -37,7 +37,7 @@ public class ArmourTraitSpectral extends AbstractArmorTrait {
 
     @Override
     public List<String> getExtraInfo(ItemStack tool, NBTTagCompound modifierTag) {
-        return ToolUtils.formatExtraInfoPercent(identifier, (float)TconEvoConfig.general.traitSpectralEvasionChance);
+        return ToolUtils.formatExtraInfoPercent(identifier, (float) TconEvoConfig.general.traitSpectralEvasionChance);
     }
 
 }

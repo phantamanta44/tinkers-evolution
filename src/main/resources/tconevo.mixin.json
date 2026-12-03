@@ -1,0 +1,9 @@
+{
+  "package": "xyz.phanta.tconevo.mixin",
+  "refmap": "mixins.tconevo.refmap.json",
+  "mixins": [
+    "ASTileAttunementAltarMixin"
+  ],
+  "client": [
+  ]
+}

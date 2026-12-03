@@ -3,15 +3,13 @@ package xyz.phanta.tconevo.integration.elenaidodge;
 import com.elenai.elenaidodge2.init.EnchantmentInit;
 import com.elenai.elenaidodge2.init.ItemInit;
 import com.elenai.elenaidodge2.init.PotionInit;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.Potion;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
 
-@Reflected
 public class ElenaiDodgeHooksImpl extends ElenaiDodgeHooks {
 
     @Override

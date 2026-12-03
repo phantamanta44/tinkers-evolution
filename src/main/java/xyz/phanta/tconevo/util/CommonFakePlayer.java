@@ -11,8 +11,8 @@ import net.minecraft.util.text.ITextComponent;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ITeleporter;
 import net.minecraftforge.fml.common.FMLCommonHandler;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.lang.ref.WeakReference;
 import java.util.UUID;
 
@@ -20,7 +20,7 @@ public class CommonFakePlayer extends EntityPlayer {
     private static final GameProfile PROFILE = new GameProfile(
             UUID.fromString("47bcba90-aa39-4191-92e3-aa3e93e82971"), "[tconevo]");
 
-    private static final ThreadLocal<WeakReference<CommonFakePlayer>> instance = new ThreadLocal<>();
+    private static final ThreadLocal<@Nullable WeakReference<CommonFakePlayer>> instance = new ThreadLocal<>();
 
     @Nullable
     public static CommonFakePlayer getInstance() {

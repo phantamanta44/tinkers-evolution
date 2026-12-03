@@ -1,15 +1,18 @@
 package xyz.phanta.tconevo.trait.ic2;
 
-import io.github.phantamanta44.libnine.capability.provider.CapabilityBroker;
-import io.github.phantamanta44.libnine.util.helper.ItemUtils;
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumFacing;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.traits.AbstractTrait;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.capability.EuStore;
@@ -27,8 +30,7 @@ public class TraitElectric extends AbstractTrait implements EnergeticModifier {
 
     public TraitElectric() {
         super(NameConst.TRAIT_ELECTRIC, COLOUR);
-        TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, s -> new CapabilityBroker()
-                .with(TconEvoCaps.EU_STORE, new ElectricToolBuffer(s)));
+        TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, ElectricToolBuffer::new);
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -44,9 +46,10 @@ public class TraitElectric extends AbstractTrait implements EnergeticModifier {
 
     public static int doDamageReduction(ItemStack tool, EntityLivingBase user, int damage, double unitCost) {
         if (damage > 0) {
-            return OptUtils.capability(tool, TconEvoCaps.EU_STORE)
-                    .map(e -> e.consumeEu(damage * unitCost, user, true) ? 0 : damage)
-                    .orElse(damage);
+            final EuStore store = tool.getCapability(TconEvoCaps.EU_STORE, null);
+            if (store != null && store.consumeEu(damage * unitCost, user, true)) {
+                return 0;
+            }
         }
         return damage;
     }
@@ -64,7 +67,7 @@ public class TraitElectric extends AbstractTrait implements EnergeticModifier {
         }
     }
 
-    public static class ElectricToolBuffer implements EuStore {
+    public static class ElectricToolBuffer implements EuStore, ICapabilityProvider {
 
         private final ItemStack stack;
 
@@ -105,11 +108,12 @@ public class TraitElectric extends AbstractTrait implements EnergeticModifier {
 
         @Override
         public double getEuStored() {
-            return OptUtils.stackTag(stack).map(t -> t.getDouble(TAG_ENERGY)).orElse(0D);
+            final NBTTagCompound tag = ItemHelperKt.getDataTagOrNull(stack);
+            return tag != null ? tag.getDouble(TAG_ENERGY) : 0D;
         }
 
         private void setEuStored(double amount) {
-            ItemUtils.getOrCreateTag(stack).setDouble(TAG_ENERGY, amount);
+            ItemHelperKt.getOrCreateDataTag(stack).setDouble(TAG_ENERGY, amount);
         }
 
         @Override
@@ -125,6 +129,16 @@ public class TraitElectric extends AbstractTrait implements EnergeticModifier {
         @Override
         public boolean canExtractEu() {
             return false;
+        }
+
+        @Override
+        public boolean hasCapability(final Capability<?> capability, @Nullable final EnumFacing facing) {
+            return capability == TconEvoCaps.EU_STORE;
+        }
+
+        @Override
+        public @Nullable <T> T getCapability(final Capability<T> capability, @Nullable final EnumFacing facing) {
+            return capability == TconEvoCaps.EU_STORE ? TconEvoCaps.EU_STORE.cast(this) : null;
         }
 
     }

@@ -1,23 +1,23 @@
 package xyz.phanta.tconevo.client.render.entity;
 
-import io.github.phantamanta44.libnine.util.format.TextFormatUtils;
-import io.github.phantamanta44.libnine.util.render.RenderUtils;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
+import org.jspecify.annotations.Nullable;
+import st.evening.mc.prelude.api.util.render.RenderingHelper;
+import xyz.phanta.tconevo.TconEvoConsts;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 import xyz.phanta.tconevo.entity.EntityMagicMissile;
-
-import javax.annotation.Nullable;
 
 // adapted from ALGANE's RenderShockOrb, under the JSON license
 // https://github.com/phantamanta44/algane/blob/1.12/src/main/java/xyz/phanta/algane/client/renderer/RenderShockOrb.java
 public class RenderMagicMissile extends Render<EntityMagicMissile> {
 
-    private static final ResourceLocation TEX_MAGIC_MISSILE = TconEvoMod.INSTANCE
-            .newResourceLocation("textures/entity/magic_missile.png");
+    private static final ResourceLocation TEX_MAGIC_MISSILE =
+            new ResourceLocation(TconEvoConsts.MOD_ID, "textures/entity/magic_missile.png");
 
     public RenderMagicMissile(RenderManager renderManager) {
         super(renderManager);
@@ -48,14 +48,16 @@ public class RenderMagicMissile extends Render<EntityMagicMissile> {
         @Override
         public void doDelayedRender(final float partialTicks) {
             bindTexture(TEX_MAGIC_MISSILE);
-            RenderUtils.enableFullBrightness();
+            final float prevLightmapX = OpenGlHelper.lastBrightnessX;
+            final float prevLightmapY = OpenGlHelper.lastBrightnessY;
+            RenderingHelper.INSTANCE.setLightmapCoords(240F, 240F);
             GlStateManager.blendFunc(
                     GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
-            TextFormatUtils.setGlColour(entity.getColour(), 1F);
-            RenderUtils.renderWorldOrtho(x, y + 0.25D, z, 0.5F, 0.5F, (entity.ticksExisted + partialTicks) / 4F);
+            RenderingHelper.INSTANCE.setColourRgb(entity.getColour(), 1F);
+//            RenderUtils.renderWorldOrtho(x, y + 0.25D, z, 0.5F, 0.5F, (entity.ticksExisted + partialTicks) / 4F); // FIXME
             GlStateManager.color(1F, 1F, 1F, 1F);
             GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
-            RenderUtils.restoreLightmap();
+            RenderingHelper.INSTANCE.setLightmapCoords(prevLightmapX, prevLightmapY);
         }
     }
 

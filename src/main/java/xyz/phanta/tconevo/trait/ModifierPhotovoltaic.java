@@ -2,7 +2,6 @@ package xyz.phanta.tconevo.trait;
 
 import gnu.trove.map.TIntIntMap;
 import gnu.trove.map.hash.TIntIntHashMap;
-import io.github.phantamanta44.libnine.util.format.FormatUtils;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.Item;
@@ -14,6 +13,7 @@ import slimeknights.mantle.util.RecipeMatch;
 import slimeknights.tconstruct.library.modifiers.ModifierAspect;
 import slimeknights.tconstruct.library.modifiers.ModifierTrait;
 import slimeknights.tconstruct.library.utils.TagUtil;
+import st.evening.mc.prelude.api.util.text.NumberFormatHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.capability.PowerWrapper;
@@ -113,7 +113,7 @@ public class ModifierPhotovoltaic extends ModifierTrait implements MatchSensitiv
     public List<String> getExtraInfo(ItemStack tool, NBTTagCompound modifierTag) {
         int genRate = getToolGenRateMax(tool);
         return genRate > 0
-                ? ToolUtils.formatExtraInfo(identifier, FormatUtils.formatSI(genRate, "RF/s"))
+                ? ToolUtils.formatExtraInfo(identifier, NumberFormatHelperKt.toStringSI(genRate, "RF/s"))
                 : Collections.emptyList();
     }
 

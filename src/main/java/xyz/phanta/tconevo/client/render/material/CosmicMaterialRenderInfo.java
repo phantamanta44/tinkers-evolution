@@ -2,14 +2,12 @@ package xyz.phanta.tconevo.client.render.material;
 
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.util.ResourceLocation;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.client.MaterialRenderInfo;
 import slimeknights.tconstruct.library.client.material.deserializers.AbstractRenderInfoDeserializer;
 import xyz.phanta.tconevo.client.handler.TextureMapHandler;
 import xyz.phanta.tconevo.client.render.texture.EdgeFindingTexture;
 import xyz.phanta.tconevo.client.render.texture.MaybeTextureColouredTexture;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
-
-import javax.annotation.Nullable;
 
 public class CosmicMaterialRenderInfo extends MaterialRenderInfo.AbstractMaterialRenderInfo {
 
@@ -64,7 +62,6 @@ public class CosmicMaterialRenderInfo extends MaterialRenderInfo.AbstractMateria
 
     public static class Deserializer extends AbstractRenderInfoDeserializer {
 
-        @Reflected
         private String texture;
 
         @Override

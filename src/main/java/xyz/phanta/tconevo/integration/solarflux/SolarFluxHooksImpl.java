@@ -5,11 +5,9 @@ import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import tk.zeitheron.solarflux.api.SolarFluxAPI;
 import tk.zeitheron.solarflux.api.SolarInfo;
 import xyz.phanta.tconevo.trait.ModifierPhotovoltaic;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 import java.util.stream.Stream;
 
-@Reflected
 public class SolarFluxHooksImpl extends SolarFluxHooks {
 
     @Override

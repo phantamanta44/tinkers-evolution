@@ -1,10 +1,9 @@
 package xyz.phanta.tconevo.coremod.util;
 
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.MethodVisitor;
 import org.objectweb.asm.tree.AbstractInsnNode;
 import org.objectweb.asm.tree.MethodNode;
-
-import javax.annotation.Nullable;
 
 public abstract class MethodRewriter extends MethodVisitor {
 

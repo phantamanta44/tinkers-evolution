@@ -8,13 +8,12 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.traits.AbstractTrait;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.network.SPacketOwnedEntitySpecialEffect;
-
-import javax.annotation.Nullable;
 
 // super block breaking effect is handled in BlockPropCoreHooks
 public class TraitOmnipotence extends AbstractTrait {

@@ -1,4 +1,4 @@
-@NothingIsNullByDefault
+@NullMarked
 package xyz.phanta.tconevo.trait;
 
-import io.github.phantamanta44.libnine.util.nullity.NothingIsNullByDefault;
+import org.jspecify.annotations.NullMarked;

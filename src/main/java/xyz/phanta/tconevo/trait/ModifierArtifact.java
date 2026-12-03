@@ -4,6 +4,7 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import org.jspecify.annotations.Nullable;
 import slimeknights.mantle.util.RecipeMatch;
 import slimeknights.tconstruct.library.Util;
 import slimeknights.tconstruct.library.events.TinkerCraftingEvent;
@@ -14,8 +15,6 @@ import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.item.ItemMaterial;
 import xyz.phanta.tconevo.trait.base.MatchSensitiveModifier;
 import xyz.phanta.tconevo.util.ToolUtils;
-
-import javax.annotation.Nullable;
 
 public class ModifierArtifact extends ModifierTrait implements MatchSensitiveModifier {
 

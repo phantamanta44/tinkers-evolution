@@ -2,9 +2,8 @@ package xyz.phanta.tconevo.integration.baubles;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.items.IItemHandler;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
-
-import javax.annotation.Nullable;
 
 public abstract class BaublesHooks {
 

@@ -1,10 +1,11 @@
 package xyz.phanta.tconevo.client.event;
 
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.energy.CapabilityEnergy;
+import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fml.common.eventhandler.Event;
+import xyz.phanta.tconevo.capability.EuStore;
 import xyz.phanta.tconevo.init.TconEvoCaps;
 
 import java.util.LinkedHashSet;
@@ -35,8 +36,9 @@ public class ItemStackBarEvent extends Event {
     }
 
     public void addForgeEnergyBar(String key, int colourFrom, int colourTo) {
-        OptUtils.capability(stack, CapabilityEnergy.ENERGY).ifPresent(energy ->
-                bars.add(new Bar(key, energy.getEnergyStored() / (float)energy.getMaxEnergyStored(), colourFrom, colourTo)));
+        final IEnergyStorage store = stack.getCapability(CapabilityEnergy.ENERGY, null);
+        if (store == null) return;
+        bars.add(new Bar(key, store.getEnergyStored() / (float) store.getMaxEnergyStored(), colourFrom, colourTo));
     }
 
     public void addEuBar() {
@@ -44,8 +46,9 @@ public class ItemStackBarEvent extends Event {
     }
 
     public void addEuBar(String key, int colourFrom, int colourTo) {
-        OptUtils.capability(stack, TconEvoCaps.EU_STORE).ifPresent(energy ->
-                bars.add(new Bar(key, (float)(energy.getEuStored() / energy.getEuStoredMax()), colourFrom, colourTo)));
+        final EuStore store = stack.getCapability(TconEvoCaps.EU_STORE, null);
+        if (store == null) return;
+        bars.add(new Bar(key, (float) (store.getEuStored() / store.getEuStoredMax()), colourFrom, colourTo));
     }
 
     public static class Bar {
@@ -68,7 +71,7 @@ public class ItemStackBarEvent extends Event {
 
         @Override
         public boolean equals(Object obj) {
-            return obj instanceof Bar && key.equals(((Bar)obj).key);
+            return obj instanceof Bar && key.equals(((Bar) obj).key);
         }
 
     }

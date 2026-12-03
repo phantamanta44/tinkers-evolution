@@ -7,14 +7,10 @@ import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 import xyz.phanta.tconevo.client.event.ItemStackBarEvent;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 // adapted from Tinkers' MEMES MemeRenderInterceptor
 public class ItemStackBarCoreHooks {
 
-    // this isn't actually reflected; this hook is called from code injected by the coremod
-    // see TransformItemStackBar
-    @Reflected
     public static void handleRender(ItemStack stack, int posX, int posY) {
         ItemStackBarEvent event = ItemStackBarEvent.post(stack);
         if (event.bars.isEmpty()) {

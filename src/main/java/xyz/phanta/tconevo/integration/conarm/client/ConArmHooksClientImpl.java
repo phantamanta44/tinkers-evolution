@@ -15,18 +15,16 @@ import xyz.phanta.tconevo.integration.conarm.ConArmHooksImpl;
 import xyz.phanta.tconevo.integration.conarm.TconEvoArmourTraits;
 import xyz.phanta.tconevo.integration.conarm.trait.bloodmagic.ArmourTraitSentient;
 import xyz.phanta.tconevo.integration.conarm.trait.draconicevolution.ArmourModDraconicMoveSpeed;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 import java.util.UUID;
 
-@Reflected
 public class ConArmHooksClientImpl extends ConArmHooksImpl {
 
     @Override
     public void onPostInit(FMLPostInitializationEvent event) {
         super.onPostInit(event);
         ArmoryBook.INSTANCE.addTransformer(new BookTransformerAppendModifiers(
-                new FileRepository("conarm:book"), true, c -> c.acceptAll(TconEvoArmourTraits.MODIFIERS)));
+                new FileRepository("conarm:book"), true, c -> c.addAll(TconEvoArmourTraits.MODIFIERS)));
         ArmoryBook.INSTANCE.addTransformer(new BookTransformerListingOverflow("modifiers"));
     }
 

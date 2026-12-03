@@ -7,11 +7,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import slimeknights.tconstruct.tools.harvest.TinkerHarvestTools;
 import xyz.phanta.tconevo.util.CapInstanceConsumer;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 import java.util.Optional;
 
-@Reflected
 public class ForestryHooksImpl extends ForestryHooks {
 
     @Override

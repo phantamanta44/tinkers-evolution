@@ -1,15 +1,16 @@
 package xyz.phanta.tconevo.client.fx;
 
-import io.github.phantamanta44.libnine.util.render.RenderUtils;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.renderer.BufferBuilder;
 import net.minecraft.client.renderer.GlStateManager;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.entity.Entity;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.lwjgl.opengl.GL11;
+import st.evening.mc.prelude.api.util.render.RenderingHelper;
 import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 
 import java.util.ArrayList;
@@ -80,7 +81,10 @@ public class ParticleChainLightning extends Particle implements DelayedRenderHan
     @Override
     public void doDelayedRender(final float partialTicks) {
         GlStateManager.disableTexture2D();
-        RenderUtils.enableFullBrightness();
+
+        final float prevLightmapX = OpenGlHelper.lastBrightnessX;
+        final float prevLightmapY = OpenGlHelper.lastBrightnessY;
+        RenderingHelper.INSTANCE.setLightmapCoords(240F, 240F);
         GlStateManager.pushMatrix();
         GlStateManager.translate(-interpPosX, -interpPosY, -interpPosZ);
 
@@ -94,7 +98,7 @@ public class ParticleChainLightning extends Particle implements DelayedRenderHan
         drawArcs(tess, buf);
 
         GlStateManager.popMatrix();
-        RenderUtils.restoreLightmap();
+        RenderingHelper.INSTANCE.setLightmapCoords(prevLightmapX, prevLightmapY);
         GlStateManager.enableTexture2D();
         GlStateManager.color(1F, 1F, 1F, 1F);
     }

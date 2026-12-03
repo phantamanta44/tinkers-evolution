@@ -8,9 +8,7 @@ import net.minecraft.block.state.IBlockState;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.oredict.OreDictionary;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
-@Reflected
 public class EqExHooksImpl extends EqExHooks {
 
     @Override

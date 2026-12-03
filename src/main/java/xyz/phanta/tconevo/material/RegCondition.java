@@ -1,9 +1,9 @@
 package xyz.phanta.tconevo.material;
 
-import io.github.phantamanta44.libnine.util.helper.OreDictUtils;
 import net.minecraftforge.fml.common.Loader;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.materials.Material;
+import st.evening.mc.prelude.api.util.game.OreDictHelper;
 import xyz.phanta.tconevo.TconEvoConfig;
 
 public interface RegCondition {
@@ -41,7 +41,7 @@ public interface RegCondition {
         @Override
         public boolean isSatisfied() {
             for (String oreKey : oreKeys) {
-                if (OreDictUtils.exists(oreKey)) {
+                if (!OreDictHelper.INSTANCE.getOreStacks(oreKey).isEmpty()) {
                     return true;
                 }
             }

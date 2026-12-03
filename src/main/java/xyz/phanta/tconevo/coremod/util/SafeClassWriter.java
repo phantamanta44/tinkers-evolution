@@ -1,12 +1,12 @@
 package xyz.phanta.tconevo.coremod.util;
 
 import net.minecraftforge.fml.common.asm.transformers.deobf.FMLDeobfuscatingRemapper;
+import org.jspecify.annotations.Nullable;
 import org.objectweb.asm.ClassReader;
 import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
 
-import javax.annotation.Nullable;
 import java.io.InputStream;
 import java.net.URL;
 import java.util.HashMap;

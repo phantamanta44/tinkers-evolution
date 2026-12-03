@@ -1,7 +1,6 @@
 package xyz.phanta.tconevo.trait.bloodmagic;
 
 import com.google.common.collect.Multimap;
-import io.github.phantamanta44.libnine.util.helper.ItemUtils;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
@@ -13,13 +12,14 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.PotionEffect;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.traits.AbstractTrait;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.integration.bloodmagic.BloodMagicHooks;
 import xyz.phanta.tconevo.integration.bloodmagic.DemonWillType;
 
-import javax.annotation.Nullable;
 import java.util.Objects;
 import java.util.UUID;
 
@@ -42,9 +42,9 @@ public class TraitSentient extends AbstractTrait {
             WillPower willPower = getWillPower(tool);
             double cost = willPower.getWillCost() * newDamage;
             if (cost > 0) {
-                BloodMagicHooks.INSTANCE.extractDemonWill((EntityPlayer)entity, willPower.getWillType(), cost);
+                BloodMagicHooks.INSTANCE.extractDemonWill((EntityPlayer) entity, willPower.getWillType(), cost);
             }
-            updateWillPowerTool(tool, (EntityPlayer)entity);
+            updateWillPowerTool(tool, (EntityPlayer) entity);
         } else {
             updateWillPowerTool(tool, null);
         }
@@ -58,7 +58,7 @@ public class TraitSentient extends AbstractTrait {
 
     @Override
     public void onHit(ItemStack tool, EntityLivingBase player, EntityLivingBase target, float damage, boolean isCritical) {
-        updateWillPowerTool(tool, player instanceof EntityPlayer ? (EntityPlayer)player : null);
+        updateWillPowerTool(tool, player instanceof EntityPlayer ? (EntityPlayer) player : null);
     }
 
     @Override
@@ -113,7 +113,7 @@ public class TraitSentient extends AbstractTrait {
             }
             willPower = WillPower.zero();
         }
-        willPower.writeToNbt(ItemUtils.getOrCreateTag(stack));
+        willPower.writeToNbt(ItemHelperKt.getOrCreateDataTag(stack));
         return willPower;
     }
 
@@ -176,7 +176,7 @@ public class TraitSentient extends AbstractTrait {
         }
 
         public float getDigSpeedModifier() {
-            return tier * (float)TconEvoConfig.moduleBloodMagic.sentientDigSpeedPerLevel;
+            return tier * (float) TconEvoConfig.moduleBloodMagic.sentientDigSpeedPerLevel;
         }
 
         public abstract double getAttackDamageModifier();
@@ -396,7 +396,7 @@ public class TraitSentient extends AbstractTrait {
                                     + tier * TconEvoConfig.moduleBloodMagic.sentientSteadfastAbsorptionDurationPerLevel,
                             127));
                     attacker.setAbsorptionAmount(Math.min(10F, absorption + target.getMaxHealth()
-                            * (float)TconEvoConfig.moduleBloodMagic.sentientSteadfastAbsorptionHealthRatio));
+                            * (float) TconEvoConfig.moduleBloodMagic.sentientSteadfastAbsorptionHealthRatio));
                 }
             }
 

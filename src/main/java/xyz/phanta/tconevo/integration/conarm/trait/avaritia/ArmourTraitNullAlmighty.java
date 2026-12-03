@@ -7,8 +7,8 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.Constants;
+import st.evening.mc.overture.attributes.OvertureAttributes;
 import xyz.phanta.tconevo.constant.NameConst;
-import xyz.phanta.tconevo.init.TconEvoEntityAttrs;
 import xyz.phanta.tconevo.util.ArmourAttributeId;
 
 public class ArmourTraitNullAlmighty extends AbstractArmorTrait {
@@ -24,7 +24,7 @@ public class ArmourTraitNullAlmighty extends AbstractArmorTrait {
     @Override
     public void getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack, Multimap<String, AttributeModifier> attributeMap) {
         if (slot == EntityLiving.getSlotForItemStack(stack)) {
-            attributeMap.put(TconEvoEntityAttrs.DAMAGE_TAKEN.getName(), new AttributeModifier(
+            attributeMap.put(OvertureAttributes.INSTANCE.getDefns().getDamageTaken().getName(), new AttributeModifier(
                     ATTR_DMG_TAKEN.getId(slot), "Null Almighty", -0.25D, Constants.AttributeModifierOperation.ADD_MULTIPLE));
         }
     }

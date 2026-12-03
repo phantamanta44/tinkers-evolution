@@ -1,10 +1,10 @@
 package xyz.phanta.tconevo.init;
 
-import io.github.phantamanta44.libnine.InitMe;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
 import net.minecraftforge.registries.IForgeRegistry;
@@ -18,65 +18,62 @@ import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoConsts;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.constant.NameConst;
+import xyz.phanta.tconevo.integration.botania.BotaniaIntItems;
 import xyz.phanta.tconevo.item.ItemEdible;
 import xyz.phanta.tconevo.item.ItemMaterial;
 import xyz.phanta.tconevo.item.ItemMetal;
 import xyz.phanta.tconevo.item.tool.ItemToolSceptre;
-import xyz.phanta.tconevo.util.LazyAccum;
 
-@SuppressWarnings("NotNullFieldNotInitialized")
+import java.util.Collection;
+
+@GameRegistry.ObjectHolder(TconEvoConsts.MOD_ID)
+@Mod.EventBusSubscriber(modid = TconEvoConsts.MOD_ID)
 public class TconEvoItems {
 
-    @GameRegistry.ObjectHolder(TconEvoConsts.MOD_ID + ":" + NameConst.ITEM_MATERIAL)
-    public static ItemMaterial MATERIAL;
-    @GameRegistry.ObjectHolder(TconEvoConsts.MOD_ID + ":" + NameConst.ITEM_METAL)
-    public static ItemMetal METAL;
-    @GameRegistry.ObjectHolder(TconEvoConsts.MOD_ID + ":" + NameConst.ITEM_EDIBLE)
-    public static ItemEdible EDIBLE;
+    public static final ItemMaterial MATERIAL = init(NameConst.ITEM_MATERIAL, new ItemMaterial());
+    public static final ItemMetal METAL = init(NameConst.ITEM_METAL, new ItemMetal());
+    public static final ItemEdible EDIBLE = init(NameConst.ITEM_EDIBLE, new ItemEdible());
 
-    // parts (can't use object holders because this field must be populated before tools are created)
-    public static ToolPart PART_ARCANE_FOCUS;
+    // parts
+    public static final ToolPart PART_ARCANE_FOCUS = init(NameConst.ITEM_PART_ARCANE_FOCUS, new ToolPart(Material.VALUE_Ingot * 9));
 
     // tools
-    @GameRegistry.ObjectHolder(TconEvoConsts.MOD_ID + ":" + NameConst.ITEM_TOOL_SCEPTRE)
-    public static ItemToolSceptre TOOL_SCEPTRE;
-    public static final LazyAccum<ToolCore> TOOLS = c -> {
-        if (TconEvoConfig.tools.sceptreEnabled) {
-            c.accept(TOOL_SCEPTRE);
-        }
-    };
+    public static final ItemToolSceptre TOOL_SCEPTRE = init(NameConst.ITEM_TOOL_SCEPTRE, new ItemToolSceptre());
 
-    @InitMe(TconEvoConsts.MOD_ID)
-    public static void init() {
-        new ItemMaterial();
-        new ItemMetal();
-        new ItemEdible();
-        // have to use reg event to register tinkers' parts, since it depends on certain tcon fields being populated
-        MinecraftForge.EVENT_BUS.register(new TconEvoItems());
+    private static <T extends Item> T init(final String name, final T item) {
+        item.setRegistryName(new ResourceLocation(TconEvoConsts.MOD_ID, name));
+        item.setTranslationKey(TconEvoConsts.MOD_ID + ":" + name);
+        item.setCreativeTab(TconEvoMod.creativeTab);
+        return item;
     }
 
     @SubscribeEvent
-    public void onRegisterItems(RegistryEvent.Register<Item> event) {
+    public static void onRegisterItems(RegistryEvent.Register<Item> event) {
         IForgeRegistry<Item> reg = event.getRegistry();
+        reg.register(MATERIAL);
+        reg.register(METAL);
+        reg.register(EDIBLE);
 
         // parts
-        PART_ARCANE_FOCUS = register(reg, NameConst.ITEM_PART_ARCANE_FOCUS, new ToolPart(Material.VALUE_Ingot * 9));
+        reg.register(PART_ARCANE_FOCUS);
         TinkerRegistry.registerStencilTableCrafting(Pattern.setTagForPart(new ItemStack(TinkerTools.pattern), PART_ARCANE_FOCUS));
 
         // tools
-        register(reg, NameConst.ITEM_TOOL_SCEPTRE, new ItemToolSceptre());
-    }
+        reg.register(TOOL_SCEPTRE);
 
-    private static <T extends Item> T register(IForgeRegistry<Item> reg, String name, T item) {
-        item.setRegistryName(TconEvoMod.INSTANCE.newResourceLocation(name));
-        item.setTranslationKey(TconEvoMod.INSTANCE.prefix(name));
-        reg.register(item);
-        return item;
+        // uh
+        reg.register(BotaniaIntItems.MANA_GIVER);
     }
 
     public static void registerToolForging() {
         if (TconEvoConfig.tools.sceptreEnabled) {
             TinkerRegistry.registerToolForgeCrafting(TOOL_SCEPTRE);
+        }
+    }
+
+    public static void getTools(final Collection<ToolCore> dest) {
+        if (TconEvoConfig.tools.sceptreEnabled) {
+            dest.add(TOOL_SCEPTRE);
         }
     }
 

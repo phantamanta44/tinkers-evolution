@@ -1,9 +1,9 @@
 package xyz.phanta.tconevo.trait.base;
 
-import io.github.phantamanta44.libnine.util.math.MathUtils;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.common.util.Constants;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.Util;
@@ -95,7 +95,7 @@ public abstract class StackableTrait extends AbstractTrait implements Incrementa
             modData.color = colour;
         }
 
-        int newLevel = MathUtils.clamp(
+        int newLevel = MathHelper.clamp(
                 mod.getLevelCombiner().apply(modData.level, mod.getLevelIncrement()), 1, mod.getLevelMaximum());
         if (newLevel != modData.level) {
             mod.applyEffectIncremental(rootTag, modData.level, newLevel);

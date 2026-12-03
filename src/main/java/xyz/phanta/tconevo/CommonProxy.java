@@ -17,13 +17,14 @@ import xyz.phanta.tconevo.artifact.ArtifactRegistry;
 import xyz.phanta.tconevo.handler.ArtifactLootHandler;
 import xyz.phanta.tconevo.handler.EnergizedTraitConflictHandler;
 import xyz.phanta.tconevo.handler.EnergyShieldHandler;
-import xyz.phanta.tconevo.handler.EntityAttributeHandler;
-import xyz.phanta.tconevo.handler.FlightSpeedHandler;
 import xyz.phanta.tconevo.handler.MaterialOverrideHandler;
 import xyz.phanta.tconevo.handler.PlayerStateHandler;
 import xyz.phanta.tconevo.handler.ToolCapabilityHandler;
 import xyz.phanta.tconevo.handler.ToolCraftingHandler;
+import xyz.phanta.tconevo.init.TconEvoCaps;
+import xyz.phanta.tconevo.init.TconEvoEntities;
 import xyz.phanta.tconevo.init.TconEvoItems;
+import xyz.phanta.tconevo.init.TconEvoMaterials;
 import xyz.phanta.tconevo.init.TconEvoTraits;
 import xyz.phanta.tconevo.integration.IntegrationManager;
 import xyz.phanta.tconevo.integration.conarm.ConArmHooks;
@@ -33,7 +34,6 @@ import xyz.phanta.tconevo.network.SPacketEntitySpecialEffect;
 import xyz.phanta.tconevo.network.SPacketLightningEffect;
 import xyz.phanta.tconevo.network.SPacketMagicMissileExplosion;
 import xyz.phanta.tconevo.network.SPacketOwnedEntitySpecialEffect;
-import xyz.phanta.tconevo.network.SPacketUpdateAppliedFlightSpeed;
 import xyz.phanta.tconevo.recipe.MasterRecipes;
 import xyz.phanta.tconevo.recipe.OreDictRegistration;
 
@@ -60,20 +60,21 @@ public class CommonProxy {
 
     public void onPreInit(FMLPreInitializationEvent event) {
         IntegrationManager.injectHooks(event.getAsmData());
+        TconEvoCaps.init();
+        TconEvoEntities.init();
+        TconEvoMaterials.init();
         MinecraftForge.EVENT_BUS.register(toolCapHandler);
         MinecraftForge.EVENT_BUS.register(playerStateHandler);
         MinecraftForge.EVENT_BUS.register(new ToolCraftingHandler());
         MinecraftForge.EVENT_BUS.register(new EnergyShieldHandler());
         MinecraftForge.EVENT_BUS.register(new ArtifactLootHandler());
         MinecraftForge.EVENT_BUS.register(new EnergizedTraitConflictHandler());
-        MinecraftForge.EVENT_BUS.register(new FlightSpeedHandler());
-        MinecraftForge.EVENT_BUS.register(new EntityAttributeHandler());
         MinecraftForge.EVENT_BUS.register(new RegistrationHandler());
         SimpleNetworkWrapper netHandler = TconEvoMod.INSTANCE.getNetworkHandler();
         netHandler.registerMessage(SPacketEntitySpecialEffect.Handler.class, SPacketEntitySpecialEffect.class, 0, Side.CLIENT);
         netHandler.registerMessage(CPacketGaiaWrath.Handler.class, CPacketGaiaWrath.class, 1, Side.SERVER);
         netHandler.registerMessage(SPacketLightningEffect.Handler.class, SPacketLightningEffect.class, 2, Side.CLIENT);
-        netHandler.registerMessage(SPacketUpdateAppliedFlightSpeed.Handler.class, SPacketUpdateAppliedFlightSpeed.class, 3, Side.CLIENT);
+        // packet 3 was formerly for flight speed update packets; we can reuse this slot later i guess
         netHandler.registerMessage(SPacketOwnedEntitySpecialEffect.Handler.class, SPacketOwnedEntitySpecialEffect.class, 4, Side.CLIENT);
         netHandler.registerMessage(SPacketMagicMissileExplosion.Handler.class, SPacketMagicMissileExplosion.class, 5, Side.CLIENT);
         IntegrationManager.dispatchPreInit(event);

@@ -1,10 +1,10 @@
 package xyz.phanta.tconevo.trait.draconicevolution;
 
-import io.github.phantamanta44.libnine.util.math.MathUtils;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.math.MathHelper;
 import slimeknights.tconstruct.library.modifiers.ModifierAspect;
 import slimeknights.tconstruct.library.modifiers.ModifierTrait;
 import xyz.phanta.tconevo.TconEvoConfig;
@@ -30,14 +30,14 @@ public class ModifierFluxBurn extends ModifierTrait {
     }
 
     private float getBurnFraction(int level) {
-        return level * (float)TconEvoConfig.moduleDraconicEvolution.fluxBurnPortionPerLevel;
+        return level * (float) TconEvoConfig.moduleDraconicEvolution.fluxBurnPortionPerLevel;
     }
 
     @Override
     public void afterHit(ItemStack tool, EntityLivingBase player, EntityLivingBase target,
                          float damageDealt, boolean wasCritical, boolean wasHit) {
         if (target.world.isRemote || !wasHit
-                || (player instanceof EntityPlayer && ((EntityPlayer)player).getCooledAttackStrength(0.5F) < 0.95F)) {
+                || (player instanceof EntityPlayer && ((EntityPlayer) player).getCooledAttackStrength(0.5F) < 0.95F)) {
             return;
         }
         int level = ToolUtils.getTraitLevel(tool, identifier);
@@ -53,7 +53,7 @@ public class ModifierFluxBurn extends ModifierTrait {
             } else {
                 PowerWrapper energy = PowerWrapper.wrap(stack);
                 if (energy != null) {
-                    burned = MathUtils.clamp((int)Math.ceil(energy.getEnergy() * burnAmount), minBurn, maxBurn);
+                    burned = MathHelper.clamp((int) Math.ceil(energy.getEnergy() * burnAmount), minBurn, maxBurn);
                     if (burned > 0) {
                         totalBurned += energy.extract(burned, true, true);
                     }
@@ -61,7 +61,7 @@ public class ModifierFluxBurn extends ModifierTrait {
             }
         }
         if (totalBurned > 0) {
-            float burnDamage = (float)(totalBurned / (double)TconEvoConfig.moduleDraconicEvolution.fluxBurnEnergy);
+            float burnDamage = (float) (totalBurned / (double) TconEvoConfig.moduleDraconicEvolution.fluxBurnEnergy);
             if (burnDamage >= 0.01F) { // no small damage
                 target.hurtResistantTime = 0; // reset i-frames from the original attack
                 DamageUtils.attackEntityWithTool(player, tool, target, DamageUtils.getEntityDamageSource(player), burnDamage);

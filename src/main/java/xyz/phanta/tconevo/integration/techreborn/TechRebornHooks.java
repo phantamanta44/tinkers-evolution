@@ -1,6 +1,6 @@
 package xyz.phanta.tconevo.integration.techreborn;
 
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraft.item.ItemStack;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
@@ -15,12 +15,12 @@ public abstract class TechRebornHooks implements IntegrationHooks {
     @SuppressWarnings("StaticInitializerReferencesSubClass")
     public static TechRebornHooks INSTANCE = new Noop();
 
-    public abstract List<IPair<ItemStack, Integer>> getSolarPanels();
+    public abstract List<Pair<ItemStack, Integer>> getSolarPanels();
 
     public static class Noop extends TechRebornHooks {
 
         @Override
-        public List<IPair<ItemStack, Integer>> getSolarPanels() {
+        public List<Pair<ItemStack, Integer>> getSolarPanels() {
             return Collections.emptyList();
         }
 

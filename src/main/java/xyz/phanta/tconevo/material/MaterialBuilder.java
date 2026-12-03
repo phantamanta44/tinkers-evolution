@@ -4,9 +4,18 @@ import com.google.common.collect.Sets;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fml.common.ModContainer;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.fluid.FluidMolten;
-import slimeknights.tconstruct.library.materials.*;
+import slimeknights.tconstruct.library.materials.ArrowShaftMaterialStats;
+import slimeknights.tconstruct.library.materials.BowMaterialStats;
+import slimeknights.tconstruct.library.materials.BowStringMaterialStats;
+import slimeknights.tconstruct.library.materials.ExtraMaterialStats;
+import slimeknights.tconstruct.library.materials.FletchingMaterialStats;
+import slimeknights.tconstruct.library.materials.HandleMaterialStats;
+import slimeknights.tconstruct.library.materials.HeadMaterialStats;
+import slimeknights.tconstruct.library.materials.IMaterialStats;
+import slimeknights.tconstruct.library.materials.Material;
 import slimeknights.tconstruct.library.traits.ITrait;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoConsts;
@@ -17,8 +26,13 @@ import xyz.phanta.tconevo.util.CraftReflect;
 import xyz.phanta.tconevo.util.LazyAccum;
 import xyz.phanta.tconevo.util.TconReflect;
 
-import javax.annotation.Nullable;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.EnumMap;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.function.Supplier;
 
 public class MaterialBuilder {
@@ -43,8 +57,7 @@ public class MaterialBuilder {
     private final List<RegCondition> conditions = new ArrayList<>();
     private final Map<String, IMaterialStats> materialStats = new HashMap<>();
     private boolean craftable = false, castable = false;
-    @Nullable
-    private Supplier<Fluid> fluidGetter = null;
+    private @Nullable Supplier<@Nullable Fluid> fluidGetter = null;
     private int fluidTemperature = 273; // used for generated fluids
     private final Map<PartType, LazyAccum<ITrait>> traits = new EnumMap<>(PartType.class);
 
@@ -136,7 +149,7 @@ public class MaterialBuilder {
         return this;
     }
 
-    public MaterialBuilder setCastable(Supplier<Fluid> fluidGetter, int fallbackTemp) {
+    public MaterialBuilder setCastable(Supplier<@Nullable Fluid> fluidGetter, int fallbackTemp) {
         this.castable = true;
         this.fluidGetter = fluidGetter;
         this.fluidTemperature = fallbackTemp;
@@ -157,7 +170,7 @@ public class MaterialBuilder {
     }
 
     public MaterialBuilder withTraits(PartType partType, ITrait... traits) {
-        return withTraits(partType, c -> c.acceptAll(traits));
+        return withTraits(partType, c -> c.addAll(Arrays.asList(traits)));
     }
 
     public Material build() {
@@ -196,8 +209,6 @@ public class MaterialBuilder {
                 if (needsPriority) {
                     TconReflect.prioritizeMaterial(material);
                 }
-                // override material owner since libnine invokes the static initializers
-                TconReflect.overrideMaterialOwnerMod(material, TconEvoMod.INSTANCE);
             }
         } catch (Exception e) {
             TconEvoMod.LOGGER.error("Encountered exception while building material {}", matId);

@@ -1,7 +1,6 @@
 package xyz.phanta.tconevo.integration;
 
 import com.google.common.collect.Sets;
-import io.github.phantamanta44.libnine.LibNine;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.discovery.ASMDataTable;
@@ -24,7 +23,7 @@ public class IntegrationManager {
 
     public static void injectHooks(ASMDataTable annotTable) {
         for (ASMDataTable.ASMData annot : annotTable.getAll(IntegrationHooks.Inject.class.getName())) {
-            String modId = (String)annot.getAnnotationInfo().get("value");
+            String modId = (String) annot.getAnnotationInfo().get("value");
             if (!Loader.isModLoaded(modId)) {
                 TconEvoMod.LOGGER.info("Ignoring integration for missing mod: {}", modId);
                 continue;
@@ -37,8 +36,8 @@ public class IntegrationManager {
             try {
                 final Class<?> intClass = Class.forName(annot.getClassName());
                 if (annot.getAnnotationInfo().containsKey("customCheck")
-                        && (Boolean)annot.getAnnotationInfo().get("customCheck")
-                        && !(Boolean)intClass.getMethod("shouldLoadIntegration").invoke(null)) {
+                        && (Boolean) annot.getAnnotationInfo().get("customCheck")
+                        && !(Boolean) intClass.getMethod("shouldLoadIntegration").invoke(null)) {
                     TconEvoMod.LOGGER.info("Ignoring integration for mod failing custom check: {}", modId);
                     continue;
                 }
@@ -49,7 +48,7 @@ public class IntegrationManager {
                 Object hooksImpl = Class.forName(getImplClass(annot)).newInstance();
                 fHooksImpl.set(null, hooksImpl);
                 if (hooksImpl instanceof IntegrationHooks) {
-                    hooksInstances.add((IntegrationHooks)hooksImpl);
+                    hooksInstances.add((IntegrationHooks) hooksImpl);
                 }
             } catch (Exception e) {
                 TconEvoMod.LOGGER.error("Failed to load integration: " + modId, e);
@@ -61,7 +60,7 @@ public class IntegrationManager {
 
     private static String getImplClass(ASMDataTable.ASMData annot) {
         if (FMLCommonHandler.instance().getSide() == Side.CLIENT
-                && annot.getAnnotationInfo().containsKey("sided") && (boolean)annot.getAnnotationInfo().get("sided")) {
+                && annot.getAnnotationInfo().containsKey("sided") && (boolean) annot.getAnnotationInfo().get("sided")) {
             String ifcClass = annot.getClassName();
             int classNdx = ifcClass.lastIndexOf('.'); // we will assume there is at least one dot (i.e. not default package)
             return ifcClass.substring(0, classNdx) + ".client." + ifcClass.substring(classNdx + 1) + "ClientImpl";
@@ -71,11 +70,6 @@ public class IntegrationManager {
     }
 
     public static void dispatchPreInit(FMLPreInitializationEvent event) {
-        LibNine.PROXY.getRegistrar().begin(TconEvoMod.INSTANCE);
-        for (IntegrationHooks hooksImpl : hooksInstances) {
-            hooksImpl.doRegistration();
-        }
-        LibNine.PROXY.getRegistrar().end();
         for (IntegrationHooks hooksImpl : hooksInstances) {
             hooksImpl.onPreInit(event);
         }

@@ -15,9 +15,9 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import st.evening.mc.overture.attributes.OvertureAttributes;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
-import xyz.phanta.tconevo.init.TconEvoEntityAttrs;
 import xyz.phanta.tconevo.integration.bloodmagic.BloodMagicHooks;
 import xyz.phanta.tconevo.integration.bloodmagic.DemonWillType;
 import xyz.phanta.tconevo.trait.bloodmagic.TraitSentient;
@@ -73,7 +73,7 @@ public class ArmourTraitSentient extends AbstractArmorTrait {
             if (willPower.getWillType() == DemonWillType.CORROSIVE && !event.getSource().isProjectile()) {
                 Entity attacker = event.getSource().getTrueSource();
                 if (attacker instanceof EntityLivingBase) {
-                    willPower.afterHit(player, (EntityLivingBase)attacker);
+                    willPower.afterHit(player, (EntityLivingBase) attacker);
                 }
             }
             // if it's unblockable, the armour doesn't get damaged, so we have to perform the demon will deduction here
@@ -115,7 +115,7 @@ public class ArmourTraitSentient extends AbstractArmorTrait {
             attributeMap.put(SharedMonsterAttributes.KNOCKBACK_RESISTANCE.getName(), new AttributeModifier(
                     ATTR_KB_RESIST.getId(slot), "Sentient Knockback Resist", willPower.getArmourKnockbackModifier(),
                     Constants.AttributeModifierOperation.ADD));
-            attributeMap.put(TconEvoEntityAttrs.DAMAGE_TAKEN.getName(), new AttributeModifier(
+            attributeMap.put(OvertureAttributes.INSTANCE.getDefns().getDamageTaken().getName(), new AttributeModifier(
                     ATTR_DMG_TAKEN.getId(slot), "Sentient Damage Taken", -willPower.getArmourProtectionModifier(),
                     Constants.AttributeModifierOperation.ADD_MULTIPLE));
         }

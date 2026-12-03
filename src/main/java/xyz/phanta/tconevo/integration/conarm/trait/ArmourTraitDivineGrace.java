@@ -8,9 +8,9 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.Constants;
+import st.evening.mc.overture.attributes.OvertureAttributes;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
-import xyz.phanta.tconevo.init.TconEvoEntityAttrs;
 import xyz.phanta.tconevo.util.ArmourAttributeId;
 import xyz.phanta.tconevo.util.ToolUtils;
 
@@ -29,7 +29,7 @@ public class ArmourTraitDivineGrace extends AbstractArmorTrait {
     @Override
     public void getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack, Multimap<String, AttributeModifier> attributeMap) {
         if (slot == EntityLiving.getSlotForItemStack(stack)) {
-            attributeMap.put(TconEvoEntityAttrs.HEALING_RECEIVED.getName(), new AttributeModifier(
+            attributeMap.put(OvertureAttributes.INSTANCE.getDefns().getHealingReceived().getName(), new AttributeModifier(
                     ATTR_HEALING_RECEIVED.getId(slot), "Divine Grace Heal Amplification",
                     TconEvoConfig.general.traitDivineGraceHealBoost,
                     Constants.AttributeModifierOperation.ADD_MULTIPLE));

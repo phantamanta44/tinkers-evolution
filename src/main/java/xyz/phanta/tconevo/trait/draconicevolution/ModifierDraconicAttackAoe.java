@@ -1,6 +1,5 @@
 package xyz.phanta.tconevo.trait.draconicevolution;
 
-import io.github.phantamanta44.libnine.util.math.MathUtils;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -15,6 +14,7 @@ import slimeknights.tconstruct.library.tinkering.Category;
 import slimeknights.tconstruct.library.tools.ToolCore;
 import slimeknights.tconstruct.library.utils.ToolHelper;
 import slimeknights.tconstruct.tools.tools.Scythe;
+import st.evening.mc.prelude.api.util.math.MathsHelper;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.constant.NameConst;
 
@@ -76,7 +76,7 @@ public class ModifierDraconicAttackAoe extends ModifierDraconic {
         for (Entity hit : player.world.getEntitiesInAABBexcluding(target, target.getEntityBoundingBox().grow(aoe, 0.25D, aoe), null)) {
             if (hit instanceof EntityLivingBase && hit != player && !player.isOnSameTeam(hit)) {
                 ((EntityLivingBase)hit).knockBack(player, 0.4F,
-                        MathHelper.sin(player.rotationYaw * MathUtils.D2R_F), -MathHelper.cos(player.rotationYaw * MathUtils.D2R_F));
+                        MathHelper.sin(player.rotationYaw * MathsHelper.D2R_F), -MathHelper.cos(player.rotationYaw * MathsHelper.D2R_F));
                 ToolHelper.attackEntity(tool, toolItem, player, hit, null, false);
             }
         }

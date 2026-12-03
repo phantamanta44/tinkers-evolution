@@ -3,12 +3,10 @@ package xyz.phanta.tconevo.integration.natura;
 import com.progwml6.natura.nether.NaturaNether;
 import com.progwml6.natura.nether.block.logs.BlockNetherLog;
 import com.progwml6.natura.nether.block.planks.BlockNetherPlanks;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.oredict.OreDictionary;
 
-@Reflected
 public class NaturaHooksImpl extends NaturaHooks {
 
     @Override

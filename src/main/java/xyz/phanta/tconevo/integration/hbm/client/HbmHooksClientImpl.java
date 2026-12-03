@@ -2,7 +2,6 @@ package xyz.phanta.tconevo.integration.hbm.client;
 
 import com.hbm.items.ModItems;
 import com.hbm.lib.RefStrings;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.client.renderer.block.model.ModelResourceLocation;
 import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.client.model.ModelLoader;
@@ -14,7 +13,6 @@ import xyz.phanta.tconevo.integration.hbm.HbmHooksImpl;
 
 import java.util.Objects;
 
-@Reflected
 public class HbmHooksClientImpl extends HbmHooksImpl {
 
     @Override

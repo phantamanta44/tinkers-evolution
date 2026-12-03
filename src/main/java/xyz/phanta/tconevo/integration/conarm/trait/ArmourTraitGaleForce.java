@@ -6,9 +6,9 @@ import net.minecraft.entity.ai.attributes.AttributeModifier;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.Constants;
+import st.evening.mc.overture.attributes.OvertureAttributes;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
-import xyz.phanta.tconevo.init.TconEvoEntityAttrs;
 import xyz.phanta.tconevo.integration.conarm.trait.base.StackableArmourTrait;
 import xyz.phanta.tconevo.trait.base.StackableTrait;
 import xyz.phanta.tconevo.util.ArmourAttributeId;
@@ -32,11 +32,11 @@ public class ArmourTraitGaleForce extends StackableArmourTrait {
     @Override
     public void getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack, Multimap<String, AttributeModifier> attributeMap) {
         if (StackableTrait.isCanonical(this, stack) && slot == EntityLiving.getSlotForItemStack(stack)) {
-            attributeMap.put(TconEvoEntityAttrs.FLIGHT_SPEED.getName(), new AttributeModifier(
+            attributeMap.put(OvertureAttributes.INSTANCE.getDefns().getFlightSpeed().getName(), new AttributeModifier(
                     ATTR_FLIGHT_SPEED.getId(slot), "Gale Force Flight Speed",
-                    TconEvoConfig.general.traitGaleForceFlightSpeed
+                    TconEvoConfig.general.traitGaleForceFlightSpeedPct
                             * ToolUtils.getTraitLevel(stack, NameConst.ARMOUR_TRAIT_GALE_FORCE),
-                    Constants.AttributeModifierOperation.ADD));
+                    Constants.AttributeModifierOperation.ADD_MULTIPLE));
         }
     }
 

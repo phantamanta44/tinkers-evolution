@@ -1,7 +1,10 @@
 package xyz.phanta.tconevo.trait.astralsorcery;
 
-import io.github.phantamanta44.libnine.capability.provider.CapabilityBroker;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumFacing;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.events.TinkerCraftingEvent;
 import slimeknights.tconstruct.library.modifiers.IModifier;
 import slimeknights.tconstruct.library.modifiers.TinkerGuiException;
@@ -17,19 +20,16 @@ import xyz.phanta.tconevo.integration.gamestages.GameStagesHooks;
 import xyz.phanta.tconevo.util.CommonFakePlayer;
 import xyz.phanta.tconevo.util.ToolUtils;
 
-import javax.annotation.Nullable;
-
 public class TraitAstral extends AbstractTrait {
 
     public static final int COLOUR = 0xdddddd;
 
     public TraitAstral() {
         super(NameConst.TRAIT_ASTRAL, COLOUR);
-        TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, stack -> new CapabilityBroker()
-                .with(TconEvoCaps.ASTRAL_ATTUNABLE, new AttunableToolHandler(stack)));
+        TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, AttunableToolHandler::new);
     }
 
-    public static class AttunableToolHandler implements AstralAttunable {
+    public static class AttunableToolHandler implements AstralAttunable, ICapabilityProvider {
 
         private final ItemStack stack;
 
@@ -69,6 +69,16 @@ public class TraitAstral extends AbstractTrait {
         @Nullable
         protected IModifier getModifier(AstralConstellation constellation) {
             return TconEvoTraits.MOD_ATTUNED.get(constellation);
+        }
+
+        @Override
+        public boolean hasCapability(final Capability<?> capability, @Nullable final EnumFacing facing) {
+            return capability == TconEvoCaps.ASTRAL_ATTUNABLE;
+        }
+
+        @Override
+        public @Nullable <T> T getCapability(final Capability<T> capability, @Nullable final EnumFacing facing) {
+            return capability == TconEvoCaps.ASTRAL_ATTUNABLE ? TconEvoCaps.ASTRAL_ATTUNABLE.cast(this) : null;
         }
 
     }

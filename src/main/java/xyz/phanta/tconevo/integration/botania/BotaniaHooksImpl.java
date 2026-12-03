@@ -1,7 +1,5 @@
 package xyz.phanta.tconevo.integration.botania;
 
-import io.github.phantamanta44.libnine.util.helper.MirrorUtils;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -27,17 +25,20 @@ import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.integration.conarm.ConArmHooks;
 import xyz.phanta.tconevo.util.ToolUtils;
 
+import java.lang.reflect.Field;
 import java.util.Optional;
 
-@Reflected
 public class BotaniaHooksImpl extends BotaniaHooks {
 
-    private static final MirrorUtils.IField<Potion[]> fPixieHandler_potions
-            = MirrorUtils.reflectField(PixieHandler.class, "potions");
+    private static final Field fPixieHandler_potions;
 
-    @Override
-    public void doRegistration() {
-        new ItemManaGiverImpl();
+    static {
+        try {
+            fPixieHandler_potions = PixieHandler.class.getDeclaredField("potions");
+            fPixieHandler_potions.setAccessible(true);
+        } catch (final Exception e) {
+            throw new IllegalStateException("Could not reflect Botania pixie handler!", e);
+        }
     }
 
     @Override
@@ -98,7 +99,7 @@ public class BotaniaHooksImpl extends BotaniaHooks {
                 int level = ToolUtils.getTraitLevel(stack, NameConst.ARMOUR_TRAIT_MANA_AFFINITY);
                 if (level > 0) {
                     // would call ArmourTraitManaAffinity::getDiscount, but we don't want to load a conarm integration class
-                    discount += level * (float)TconEvoConfig.moduleBotania
+                    discount += level * (float) TconEvoConfig.moduleBotania
                             .getManaAffinityDiscount(EntityLiving.getSlotForItemStack(stack));
                 }
             }
@@ -113,9 +114,11 @@ public class BotaniaHooksImpl extends BotaniaHooks {
     public void spawnPixie(EntityPlayer player, EntityLivingBase target) {
         EntityPixie pixie = new EntityPixie(player.world);
         pixie.setPosition(player.posX, player.posY + 2D, player.posZ);
-        if (((ItemElementiumHelm)ModItems.elementiumHelm).hasArmorSet(player)) {
-            Potion[] potions = fPixieHandler_potions.get(null);
-            pixie.setApplyPotionEffect(new PotionEffect(potions[player.world.rand.nextInt(potions.length)], 40, 0));
+        if (((ItemElementiumHelm) ModItems.elementiumHelm).hasArmorSet(player)) {
+            try {
+                Potion[] potions = (Potion[]) fPixieHandler_potions.get(null);
+                pixie.setApplyPotionEffect(new PotionEffect(potions[player.world.rand.nextInt(potions.length)], 40, 0));
+            } catch (final Exception ignored) {}
         }
         ItemStack stack = player.getHeldItemMainhand();
         pixie.setProps(target, player, 0, (!stack.isEmpty() && stack.getItem() == ModItems.elementiumSword) ? 6F : 4F);

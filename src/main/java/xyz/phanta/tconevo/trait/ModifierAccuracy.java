@@ -8,9 +8,9 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.Constants;
 import slimeknights.tconstruct.library.modifiers.ModifierAspect;
 import slimeknights.tconstruct.library.modifiers.ModifierTrait;
+import st.evening.mc.overture.attributes.OvertureAttributes;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
-import xyz.phanta.tconevo.init.TconEvoEntityAttrs;
 import xyz.phanta.tconevo.util.ToolUtils;
 
 import java.util.List;
@@ -30,7 +30,7 @@ public class ModifierAccuracy extends ModifierTrait {
     }
 
     private float getAccuracy(int level) {
-        return level * (float)TconEvoConfig.general.modAccuracyChancePerLevel;
+        return level * (float) TconEvoConfig.general.modAccuracyChancePerLevel;
     }
 
     @Override
@@ -38,7 +38,7 @@ public class ModifierAccuracy extends ModifierTrait {
         if (slot != EntityEquipmentSlot.MAINHAND && slot != EntityEquipmentSlot.OFFHAND) {
             return;
         }
-        attributeMap.put(TconEvoEntityAttrs.ACCURACY.getName(), new AttributeModifier(
+        attributeMap.put(OvertureAttributes.INSTANCE.getDefns().getAccuracy().getName(), new AttributeModifier(
                 ATTR_ACCURACY, "Accuracy Accuracy", // bit awkward
                 getAccuracy(ToolUtils.getTraitLevel(stack, identifier)),
                 Constants.AttributeModifierOperation.ADD_MULTIPLE));

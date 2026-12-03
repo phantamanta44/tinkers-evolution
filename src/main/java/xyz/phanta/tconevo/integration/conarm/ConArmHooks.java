@@ -6,13 +6,13 @@ import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.IModifier;
 import slimeknights.tconstruct.library.modifiers.TinkerGuiException;
 import xyz.phanta.tconevo.artifact.type.ArtifactType;
 import xyz.phanta.tconevo.artifact.type.ArtifactTypeArmour;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-import javax.annotation.Nullable;
 import java.util.Collection;
 import java.util.Collections;
 

@@ -5,42 +5,16 @@ import hellfirepvp.astralsorcery.common.constellation.distribution.Constellation
 import hellfirepvp.astralsorcery.common.constellation.distribution.WorldSkyHandler;
 import hellfirepvp.astralsorcery.common.entities.EntityFlare;
 import hellfirepvp.astralsorcery.common.lib.Constellations;
-import hellfirepvp.astralsorcery.common.tile.TileAttunementAltar;
 import hellfirepvp.astralsorcery.common.util.effect.time.TimeStopController;
 import hellfirepvp.astralsorcery.common.util.effect.time.TimeStopZone;
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.item.ItemStack;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
-import net.minecraftforge.fml.common.event.FMLInitializationEvent;
-import xyz.phanta.tconevo.capability.AstralAttunable;
-import xyz.phanta.tconevo.init.TconEvoCaps;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
-import xyz.phanta.tconevo.util.ReflectionHackUtils;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
-import java.lang.reflect.Field;
-import java.util.function.Function;
-
-@Reflected
 public class AstralHooksImpl extends AstralHooks {
-
-    @SuppressWarnings("unchecked")
-    @Override
-    public void onInit(FMLInitializationEvent event) {
-        try { // FIXME this will not work on java 17+; fix this whenever we get around to migrating to mixins
-            Field fCrystalAcceptor = TileAttunementAltar.class.getDeclaredField("crystalAcceptor");
-            ReflectionHackUtils.forceWritable(fCrystalAcceptor);
-            Function<ItemStack, Boolean> oldPred = (Function<ItemStack, Boolean>)fCrystalAcceptor.get(null);
-            fCrystalAcceptor.set(null, (Function<ItemStack, Boolean>)stack -> oldPred.apply(stack)
-                    || OptUtils.capability(stack, TconEvoCaps.ASTRAL_ATTUNABLE).map(AstralAttunable::canAttune).orElse(false));
-        } catch (Exception e) {
-            throw new IllegalStateException("Failed to hack attunement altar crystal predicate!", e);
-        }
-    }
 
     @Override
     public boolean isConstellationInSky(World world, AstralConstellation constellation) {
@@ -54,7 +28,7 @@ public class AstralHooksImpl extends AstralHooks {
         if (!(constellation instanceof IConstellation)) {
             return null;
         }
-        switch (((IConstellation)constellation).getSimpleName()) {
+        switch (((IConstellation) constellation).getSimpleName()) {
             case "aevitas":
                 return AstralConstellation.AEVITAS;
             case "armara":

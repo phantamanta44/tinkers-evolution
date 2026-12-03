@@ -1,7 +1,6 @@
 package xyz.phanta.tconevo.handler;
 
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -15,7 +14,11 @@ import xyz.phanta.tconevo.capability.EnergyShield;
 import xyz.phanta.tconevo.init.TconEvoCaps;
 import xyz.phanta.tconevo.integration.draconicevolution.DraconicHooks;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.UUID;
 
 public class EnergyShieldHandler {
 
@@ -29,7 +32,7 @@ public class EnergyShieldHandler {
         if (!(event.getEntityLiving() instanceof EntityPlayer)) {
             return;
         }
-        EntityPlayer player = (EntityPlayer)event.getEntityLiving();
+        EntityPlayer player = (EntityPlayer) event.getEntityLiving();
         if (player.world.isRemote) {
             return;
         }
@@ -60,11 +63,11 @@ public class EnergyShieldHandler {
             float bonusEntropyCost = 0F;
             if (attackerEntity instanceof EntityPlayer) {
                 EntityPlayer attacker = (EntityPlayer) attackerEntity;
-                IPair<Float, Float> newDamage = DraconicHooks.INSTANCE
+                Pair<Float, Float> newDamage = DraconicHooks.INSTANCE
                         .applyShieldDamageModifiers(player, attacker, totalShieldPoints, damage);
                 if (newDamage != null) {
-                    damage = newDamage.getA();
-                    bonusEntropyCost = newDamage.getB();
+                    damage = newDamage.getFirst();
+                    bonusEntropyCost = newDamage.getSecond();
                 } else if (dmgSrc.isUnblockable() || dmgSrc.canHarmInCreative()) {
                     damage *= 2F;
                 }
@@ -120,8 +123,8 @@ public class EnergyShieldHandler {
             float entropy = shield.getEntropy();
             float recovPoints = Math.min(shieldCap - shieldPoints, shieldCap / 60F) * (1F - entropy / 100F);
             if (recovPoints > 0F) {
-                int cost = (int)Math.ceil(recovPoints * shield.getShieldCost());
-                shield.setShield(shieldPoints + recovPoints * shield.extractEnergy(cost, false) / (float)cost);
+                int cost = (int) Math.ceil(recovPoints * shield.getShieldCost());
+                shield.setShield(shieldPoints + recovPoints * shield.extractEnergy(cost, false) / (float) cost);
             }
             if (entropy > 0F) {
                 shield.setEntropy(entropy - shield.getShieldRecovery() / 100F);
@@ -132,7 +135,10 @@ public class EnergyShieldHandler {
     public static List<EnergyShield> collectArmourShields(InventoryPlayer player) {
         List<EnergyShield> shields = new ArrayList<>();
         for (ItemStack stack : player.armorInventory) {
-            OptUtils.capability(stack, TconEvoCaps.ENERGY_SHIELD).ifPresent(shields::add);
+            final EnergyShield shield = stack.getCapability(TconEvoCaps.ENERGY_SHIELD, null);
+            if (shield != null) {
+                shields.add(shield);
+            }
         }
         return shields;
     }

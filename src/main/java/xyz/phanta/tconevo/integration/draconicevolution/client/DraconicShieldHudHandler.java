@@ -2,8 +2,6 @@ package xyz.phanta.tconevo.integration.draconicevolution.client;
 
 import com.brandon3055.draconicevolution.client.handler.HudHandler;
 import com.brandon3055.draconicevolution.items.armor.ICustomArmor;
-import io.github.phantamanta44.libnine.util.helper.MirrorUtils;
-import io.github.phantamanta44.libnine.util.helper.MirrorUtils.IField;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
@@ -16,20 +14,31 @@ import xyz.phanta.tconevo.capability.EnergyShield;
 import xyz.phanta.tconevo.handler.EnergyShieldHandler;
 import xyz.phanta.tconevo.integration.baubles.BaublesHooks;
 
+import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 public class DraconicShieldHudHandler {
 
-    private static final IField<Float> fArmorStatsFadeOut = MirrorUtils.reflectField(HudHandler.class, "armorStatsFadeOut");
-    private static final IField<Boolean> fShowShieldHud = MirrorUtils.reflectField(HudHandler.class, "showShieldHud");
-    private static final IField<Float> fMaxShieldPoints = MirrorUtils.reflectField(HudHandler.class, "maxShieldPoints");
-    private static final IField<Float> fShieldPoints = MirrorUtils.reflectField(HudHandler.class, "shieldPoints");
-    private static final IField<Integer> fShieldPercentCharge = MirrorUtils.reflectField(HudHandler.class, "shieldPercentCharge");
-    private static final IField<Float> fShieldEntropy = MirrorUtils.reflectField(HudHandler.class, "shieldEntropy");
-    private static final IField<Integer> fRfCharge = MirrorUtils.reflectField(HudHandler.class, "rfCharge");
-    private static final IField<Long> fRfTotal = MirrorUtils.reflectField(HudHandler.class, "rfTotal");
+    private static final Field fArmorStatsFadeOut = getField("armorStatsFadeOut");
+    private static final Field fShowShieldHud = getField("showShieldHud");
+    private static final Field fMaxShieldPoints = getField("maxShieldPoints");
+    private static final Field fShieldPoints = getField("shieldPoints");
+    private static final Field fShieldPercentCharge = getField("shieldPercentCharge");
+    private static final Field fShieldEntropy = getField("shieldEntropy");
+    private static final Field fRfCharge = getField("rfCharge");
+    private static final Field fRfTotal = getField("rfTotal");
+
+    private static Field getField(final String name) {
+        try {
+            final Field field = HudHandler.class.getDeclaredField(name);
+            field.setAccessible(true);
+            return field;
+        } catch (Exception e) {
+            throw new IllegalStateException("Failed to reflect DE hud handler field: " + name, e);
+        }
+    }
 
     // stats as computed by DE
     private boolean cachedDeStats = false;
@@ -57,10 +66,12 @@ public class DraconicShieldHudHandler {
             List<ItemStack> deArmour = findDeArmourPieces(player);
             // if no draconic armour is equipped, the DE hud handler stops updating these vars, so they'll have stale data
             if (!deArmour.isEmpty()) {
-                shieldPoints = fShieldPoints.get(null);
-                shieldCap = fMaxShieldPoints.get(null);
-                entropy = fShieldEntropy.get(null);
-                energy = fRfTotal.get(null);
+                try {
+                    shieldPoints = fShieldPoints.getFloat(null);
+                    shieldCap = fMaxShieldPoints.getFloat(null);
+                    entropy = fShieldEntropy.getFloat(null);
+                    energy = fRfTotal.getLong(null);
+                } catch (final Exception ignored) {}
                 for (ItemStack stack : deArmour) {
                     if (stack.hasCapability(CapabilityEnergy.ENERGY, null)) {
                         energyCap += Objects.requireNonNull(stack.getCapability(CapabilityEnergy.ENERGY, null)).getMaxEnergyStored();
@@ -83,19 +94,21 @@ public class DraconicShieldHudHandler {
                 energyCap += shield.getMaxEnergyStored();
             }
             entropy /= deArmour.size() + shields.size();
-            if (shieldCap != augMaxShieldPoints || shieldPoints != augShieldPoints
-                    || entropy != augShieldEntropy || energy != augRfTotal) {
-                fArmorStatsFadeOut.set(null, 5F);
-                fShowShieldHud.set(null, true);
-            } else if (fArmorStatsFadeOut.get(null) > 0F) {
-                fShowShieldHud.set(null, true);
-            }
-            fMaxShieldPoints.set(null, augMaxShieldPoints = shieldCap);
-            fShieldPoints.set(null, augShieldPoints = shieldPoints);
-            fShieldPercentCharge.set(null, (int)(shieldPoints / shieldCap * 100F));
-            fShieldEntropy.set(null, augShieldEntropy = entropy);
-            fRfCharge.set(null, (int)(energy / (float)energyCap * 100F));
-            fRfTotal.set(null, augRfTotal = energy);
+            try {
+                if (shieldCap != augMaxShieldPoints || shieldPoints != augShieldPoints
+                        || entropy != augShieldEntropy || energy != augRfTotal) {
+                    fArmorStatsFadeOut.setFloat(null, 5F);
+                    fShowShieldHud.setBoolean(null, true);
+                } else if (fArmorStatsFadeOut.getFloat(null) > 0F) {
+                    fShowShieldHud.setBoolean(null, true);
+                }
+                fMaxShieldPoints.setFloat(null, augMaxShieldPoints = shieldCap);
+                fShieldPoints.setFloat(null, augShieldPoints = shieldPoints);
+                fShieldPercentCharge.setInt(null, (int) (shieldPoints / shieldCap * 100F));
+                fShieldEntropy.setFloat(null, augShieldEntropy = entropy);
+                fRfCharge.setInt(null, (int) (energy / (float) energyCap * 100F));
+                fRfTotal.setLong(null, augRfTotal = energy);
+            } catch (final Exception ignored) {}
         }
     }
 
@@ -124,10 +137,12 @@ public class DraconicShieldHudHandler {
         if (event.phase == TickEvent.Phase.END && cachedDeStats) {
             // restore DE's computed values before entering its handler
             // otherwise, the hud fade time computation gets messed up
-            fMaxShieldPoints.set(null, deMaxShieldPoints);
-            fShieldPoints.set(null, deShieldPoints);
-            fShieldEntropy.set(null, deShieldEntropoy);
-            fRfTotal.set(null, deRfTotal);
+            try {
+                fMaxShieldPoints.set(null, deMaxShieldPoints);
+                fShieldPoints.set(null, deShieldPoints);
+                fShieldEntropy.set(null, deShieldEntropoy);
+                fRfTotal.set(null, deRfTotal);
+            } catch (final Exception ignored) {}
         }
     }
 

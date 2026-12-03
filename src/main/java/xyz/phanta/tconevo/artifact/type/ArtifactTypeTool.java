@@ -1,19 +1,18 @@
 package xyz.phanta.tconevo.artifact.type;
 
+import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonSyntaxException;
-import io.github.phantamanta44.libnine.util.helper.ItemUtils;
-import io.github.phantamanta44.libnine.util.helper.JsonUtils9;
-import io.github.phantamanta44.libnine.util.nbt.ImmutableNbt;
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.nbt.NBTTagString;
 import net.minecraft.util.JsonUtils;
 import net.minecraft.util.NonNullList;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.events.TinkerCraftingEvent;
 import slimeknights.tconstruct.library.materials.Material;
@@ -25,17 +24,18 @@ import slimeknights.tconstruct.library.tools.ToolCore;
 import slimeknights.tconstruct.library.utils.TagUtil;
 import slimeknights.tconstruct.library.utils.Tags;
 import slimeknights.tconstruct.tools.TinkerModifiers;
+import st.evening.mc.prelude.api.data.inbt.ImmutableNbt;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.init.TconEvoTraits;
 import xyz.phanta.tconevo.integration.gamestages.GameStagesHooks;
+import xyz.phanta.tconevo.util.TconEvoJsonUtils;
 import xyz.phanta.tconevo.util.ToolUtils;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 public class ArtifactTypeTool implements ArtifactType<ArtifactTypeTool.Spec> {
 
@@ -74,28 +74,30 @@ public class ArtifactTypeTool implements ArtifactType<ArtifactTypeTool.Spec> {
     }
 
     public static List<String> parseMaterials(JsonObject dto) {
-        return JsonUtils9.stream(dto.getAsJsonArray("materials"))
-                .map(s -> {
-                    if (s.isJsonPrimitive() && s.getAsJsonPrimitive().isString()) {
-                        return s.getAsString();
-                    } else {
-                        throw new JsonSyntaxException("Expected a string in the \"materials\" array, but got: " + s);
-                    }
-                })
-                .collect(Collectors.toList());
+        final List<String> materials = new ArrayList<>();
+        final JsonArray materialsDto = dto.getAsJsonArray("materials");
+        for (final JsonElement materialDto : materialsDto) {
+            if (materialDto.isJsonPrimitive() && materialDto.getAsJsonPrimitive().isString()) {
+                materials.add(materialDto.getAsString());
+            } else {
+                throw new JsonSyntaxException(
+                        "Expected a string in the \"materials\" array, but got: " + new Gson().toJson(materialDto));
+            }
+        }
+        return materials;
     }
 
-    public static List<IPair<String, Integer>> parseModifiers(JsonObject dto) {
+    public static List<Pair<String, Integer>> parseModifiers(JsonObject dto) {
         if (!dto.has("mods")) {
             return Collections.emptyList();
         }
-        List<IPair<String, Integer>> modifiers = new ArrayList<>();
+        List<Pair<String, Integer>> modifiers = new ArrayList<>();
         for (JsonElement modDto : JsonUtils.getJsonArray(dto, "mods")) {
             if (modDto.isJsonObject()) { // { id: String, level: Int }
                 JsonObject modDtoObj = modDto.getAsJsonObject();
-                modifiers.add(IPair.of(JsonUtils.getString(modDtoObj, "id"), JsonUtils.getInt(modDtoObj, "level", 1)));
+                modifiers.add(new Pair<>(JsonUtils.getString(modDtoObj, "id"), JsonUtils.getInt(modDtoObj, "level", 1)));
             } else if (modDto.isJsonPrimitive() && modDto.getAsJsonPrimitive().isString()) { // just id string
-                modifiers.add(IPair.of(modDto.getAsString(), 1));
+                modifiers.add(new Pair<>(modDto.getAsString(), 1));
             } else {
                 throw new JsonSyntaxException("Expected either a modifier object or a string in \"mods\", but got " + modDto);
             }
@@ -138,16 +140,16 @@ public class ArtifactTypeTool implements ArtifactType<ArtifactTypeTool.Spec> {
         dto.add("materials", matArr);
     }
 
-    public static void serializeModifiers(JsonObject dto, List<IPair<String, Integer>> modifiers) {
+    public static void serializeModifiers(JsonObject dto, List<Pair<String, Integer>> modifiers) {
         if (!modifiers.isEmpty()) {
             JsonArray modArr = new JsonArray();
-            for (final IPair<String, Integer> mod : modifiers) {
-                int level = mod.getB();
+            for (final Pair<String, Integer> mod : modifiers) {
+                int level = mod.getSecond();
                 if (level > 1) {
-                    modArr.add(mod.getA());
+                    modArr.add(mod.getFirst());
                 } else if (level == 1) {
                     JsonObject modEntry = new JsonObject();
-                    modEntry.addProperty("id", mod.getA());
+                    modEntry.addProperty("id", mod.getFirst());
                     modEntry.addProperty("level", level);
                     modArr.add(modEntry);
                 } // ignore invalid modifier entries with level < 1
@@ -240,20 +242,22 @@ public class ArtifactTypeTool implements ArtifactType<ArtifactTypeTool.Spec> {
         return materials;
     }
 
-    public static void applyModifiers(List<IPair<String, Integer>> modEntries, ItemStack stack) throws BuildingException {
-        for (IPair<String, Integer> modEntry : modEntries) {
-            IModifier mod = TinkerRegistry.getModifier(modEntry.getA());
+    public static void applyModifiers(List<Pair<String, Integer>> modEntries, ItemStack stack) throws BuildingException {
+        for (Pair<String, Integer> modEntry : modEntries) {
+            IModifier mod = TinkerRegistry.getModifier(modEntry.getFirst());
             if (mod == null) {
-                throw new ArtifactType.BuildingException("Unknown modifier \"%s\"", modEntry.getA());
+                throw new ArtifactType.BuildingException("Unknown modifier \"%s\"", modEntry.getFirst());
             }
-            for (int i = modEntry.getB(); i > 0; i--) {
+            for (int i = modEntry.getSecond(); i > 0; i--) {
                 mod.apply(stack);
             }
         }
     }
 
-    public static void addExtraItemData(ItemStack stack, List<String> lore, @Nullable ImmutableNbt<NBTTagCompound> dataTag) {
-        NBTTagCompound tag = ItemUtils.getOrCreateTag(stack);
+    public static void addExtraItemData(ItemStack stack, List<String> lore, ImmutableNbt.@Nullable Compound dataTag) {
+        if (lore.isEmpty() && dataTag == null) return;
+        final NBTTagCompound tag = ItemHelperKt.getOrCreateDataTag(stack);
+
         if (!lore.isEmpty()) {
             NBTTagCompound displayTag;
             if (tag.hasKey("display")) {
@@ -271,7 +275,7 @@ public class ArtifactTypeTool implements ArtifactType<ArtifactTypeTool.Spec> {
         }
 
         if (dataTag != null) {
-            stack.setTagCompound(dataTag.write(tag));
+            tag.merge(dataTag.toNbt());
         }
     }
 
@@ -282,19 +286,18 @@ public class ArtifactTypeTool implements ArtifactType<ArtifactTypeTool.Spec> {
         public final String toolType;
         public final List<String> materials;
         public final int freeMods;
-        public final List<IPair<String, Integer>> modifiers;
-        @Nullable
-        public final ImmutableNbt<NBTTagCompound> dataTag;
+        public final List<Pair<String, Integer>> modifiers;
+        public final ImmutableNbt.@Nullable Compound dataTag;
 
         public Spec(String name, List<String> lore, String toolType, List<String> materials,
-                    int freeMods, List<IPair<String, Integer>> modifiers, @Nullable JsonObject dataTag) {
+                    int freeMods, List<Pair<String, Integer>> modifiers, @Nullable JsonObject dataTag) {
             this.name = name;
             this.lore = Collections.unmodifiableList(lore);
             this.toolType = toolType;
             this.materials = Collections.unmodifiableList(materials);
             this.freeMods = freeMods;
             this.modifiers = Collections.unmodifiableList(modifiers);
-            this.dataTag = dataTag != null ? ImmutableNbt.parseObject(dataTag) : null;
+            this.dataTag = dataTag != null ? TconEvoJsonUtils.parseNbtCompoundL9(dataTag) : null;
         }
 
     }

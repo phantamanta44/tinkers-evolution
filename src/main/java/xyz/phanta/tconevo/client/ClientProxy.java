@@ -72,9 +72,9 @@ public class ClientProxy extends CommonProxy {
     public void onPostInit(FMLPostInitializationEvent event) {
         super.onPostInit(event);
         TinkerBook.INSTANCE.addTransformer(new BookTransformerAppendTools(
-                new FileRepository("tconstruct:book"), TconEvoItems.TOOLS));
+                new FileRepository("tconstruct:book"), TconEvoItems::getTools));
         TinkerBook.INSTANCE.addTransformer(new BookTransformerAppendModifiers(
-                new FileRepository("tconstruct:book"), false, c -> c.acceptAll(TconEvoTraits.MODIFIERS)));
+                new FileRepository("tconstruct:book"), false, c -> c.addAll(TconEvoTraits.MODIFIERS)));
         TinkerBook.INSTANCE.addTransformer(new BookTransformerListingOverflow("modifiers"));
         ClientCommandHandler.instance.registerCommand(new CommandTconEvoClient());
     }

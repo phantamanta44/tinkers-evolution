@@ -1,7 +1,7 @@
 package xyz.phanta.tconevo.integration.conarm.trait;
 
 import c4.conarm.lib.traits.AbstractArmorTrait;
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
@@ -19,7 +19,7 @@ import java.util.List;
 
 public class ArmourTraitMegaflip extends AbstractArmorTrait {
 
-    private final List<IPair<EntityLivingBase, Vec3d>> affectedEntities = new ArrayList<>();
+    private final List<Pair<EntityLivingBase, Vec3d>> affectedEntities = new ArrayList<>();
 
     public ArmourTraitMegaflip() {
         super(NameConst.TRAIT_MEGAFLIP, 0x00374e);
@@ -36,7 +36,7 @@ public class ArmourTraitMegaflip extends AbstractArmorTrait {
         for (ItemStack stack : victim.getArmorInventoryList()) {
             if (isToolWithTrait(stack)) {
                 event.setCanceled(true);
-                affectedEntities.add(IPair.of(victim, new Vec3d(victim.motionX, victim.motionY, victim.motionZ)));
+                affectedEntities.add(new Pair<>(victim, new Vec3d(victim.motionX, victim.motionY, victim.motionZ)));
                 return;
             }
         }
@@ -47,9 +47,9 @@ public class ArmourTraitMegaflip extends AbstractArmorTrait {
         if (event.phase != TickEvent.Phase.END || affectedEntities.isEmpty()) {
             return;
         }
-        for (IPair<EntityLivingBase, Vec3d> entry : affectedEntities) {
-            EntityLivingBase victim = entry.getA();
-            Vec3d origVel = entry.getB(); // assume any velocity change was from the explosion
+        for (Pair<EntityLivingBase, Vec3d> entry : affectedEntities) {
+            EntityLivingBase victim = entry.getFirst();
+            Vec3d origVel = entry.getSecond(); // assume any velocity change was from the explosion
             double dx = victim.motionX - origVel.x;
             double dy = victim.motionY - origVel.y;
             double dz = victim.motionZ - origVel.z;

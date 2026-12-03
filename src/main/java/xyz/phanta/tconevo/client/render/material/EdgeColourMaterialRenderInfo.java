@@ -6,7 +6,6 @@ import slimeknights.tconstruct.library.client.MaterialRenderInfo;
 import slimeknights.tconstruct.library.client.material.deserializers.AbstractRenderInfoDeserializer;
 import xyz.phanta.tconevo.client.render.texture.EdgeFindingTexture;
 import xyz.phanta.tconevo.client.util.RenderUtilsEx;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 public class EdgeColourMaterialRenderInfo extends MaterialRenderInfo.AbstractMaterialRenderInfo {
 
@@ -44,9 +43,7 @@ public class EdgeColourMaterialRenderInfo extends MaterialRenderInfo.AbstractMat
 
     public static class Deserializer extends AbstractRenderInfoDeserializer {
 
-        @Reflected
         private String inner, outer;
-        @Reflected
         private float bleed;
 
         @Override

@@ -1,7 +1,7 @@
 package xyz.phanta.tconevo.handler;
 
-import io.github.phantamanta44.libnine.util.math.MathUtils;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.math.MathHelper;
 import net.minecraft.world.storage.loot.LootEntry;
 import net.minecraft.world.storage.loot.LootPool;
 import net.minecraft.world.storage.loot.RandomValueRange;
@@ -9,10 +9,10 @@ import net.minecraft.world.storage.loot.conditions.LootCondition;
 import net.minecraft.world.storage.loot.conditions.RandomChance;
 import net.minecraftforge.event.LootTableLoadEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
 
-import javax.annotation.Nullable;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -47,10 +47,10 @@ public class ArtifactLootHandler {
         if (TconEvoConfig.artifacts.enabled) {
             Double oddsNullable = getLootProbabilities().get(event.getName());
             if (oddsNullable != null) {
-                float odds = (float)MathUtils.clamp(oddsNullable, 0D, 1D);
+                float odds = (float) MathHelper.clamp(oddsNullable, 0D, 1D);
                 LootEntry[] artifacts = TconEvoMod.PROXY.getArtifactRegistry().getAllArtifacts().toArray(new LootEntry[0]);
                 event.getTable().addPool(new LootPool(
-                        artifacts, new LootCondition[] { new RandomChance(odds) },
+                        artifacts, new LootCondition[] {new RandomChance(odds)},
                         new RandomValueRange(1F), new RandomValueRange(0F), "tconevo_artifacts"));
             }
         }

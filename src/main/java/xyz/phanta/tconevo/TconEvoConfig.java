@@ -36,64 +36,6 @@ public class TconEvoConfig {
 
     public static class General {
 
-        @Config.Comment({
-                "The minimum value for the \"damage taken\" attribute.",
-                "If set to 1, then damage reduction will not work at all."
-        })
-        @Config.RangeDouble(min = 0D, max = 1D)
-        @Config.RequiresMcRestart
-        public double attrDamageTakenMin = 0D;
-
-        @Config.Comment("The maximum value for the \"damage taken\" attribute.")
-        @Config.RangeDouble(min = 1D)
-        @Config.RequiresMcRestart
-        public double attrDamageTakenMax = 1e9D;
-
-        @Config.Comment("The minimum value for the \"damage dealt\" attribute.")
-        @Config.RangeDouble(min = 0D, max = 1D)
-        @Config.RequiresMcRestart
-        public double attrDamageDealtMin = 0D;
-
-        @Config.Comment({
-                "The maximum value for the \"damage dealt\" attribute.",
-                "If set to 1, then damage amplification will not work at all."
-        })
-        @Config.RangeDouble(min = 1D)
-        @Config.RequiresMcRestart
-        public double attrDamageDealtMax = 1e9D;
-
-        @Config.Comment({
-                "The maximum value for the \"evasion\" attribute.",
-                "If set to 0, then evasion will not work at all."
-        })
-        @Config.RangeDouble(min = 0D, max = 1D)
-        @Config.RequiresMcRestart
-        public double attrEvasionMax = 1D;
-
-        @Config.Comment({
-                "The maximum value for the \"accuracy\" attribute.",
-                "If set to 0, then accuracy will not work at all."
-        })
-        @Config.RangeDouble(min = 0D, max = 1D)
-        @Config.RequiresMcRestart
-        public double attrAccuracyMax = 1D;
-
-        @Config.Comment({
-                "The minimum value for the \"healing received\" attribute.",
-                "If set to 1, then heal reduction will not work at all."
-        })
-        @Config.RangeDouble(min = 0D, max = 1D)
-        @Config.RequiresMcRestart
-        public double attrHealingReceivedMin = 0D;
-
-        @Config.Comment({
-                "The maximum value for the \"healing received\" attribute.",
-                "If set to 1, then heal amplification will not work at all."
-        })
-        @Config.RangeDouble(min = 1D)
-        @Config.RequiresMcRestart
-        public double attrHealingReceivedMax = 1e9D;
-
         @Config.Comment("The additional bonus damage percentage granted per level of the damage boost effect.")
         @Config.RangeDouble(min = 0D, max = 1D)
         public double effectDamageBoostBonusDamage = 0.05D;
@@ -271,9 +213,9 @@ public class TconEvoConfig {
         @Config.RangeInt(min = 1)
         public int traitFootFleetSpeedDuration = 50;
 
-        @Config.Comment("The bonus flight speed provided per level of the gale force trait.")
+        @Config.Comment("The bonus flight speed percentage provided per level of the gale force trait.")
         @Config.RangeDouble(min = 0D)
-        public double traitGaleForceFlightSpeed = 0.02D;
+        public double traitGaleForceFlightSpeedPct = 0.08D;
 
         @Config.Comment({
                 "The duration, in ticks, of the regeneration and fire resistance granted by the hearth's embrace trait.",

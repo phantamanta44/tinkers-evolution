@@ -6,7 +6,6 @@ import codechicken.lib.model.bakedmodels.ModelProperties;
 import codechicken.lib.model.bakedmodels.PerspectiveAwareBakedModel;
 import codechicken.lib.util.TransformUtils;
 import com.google.common.collect.ImmutableList;
-import io.github.phantamanta44.libnine.util.helper.MirrorUtils;
 import morph.avaritia.client.render.item.CosmicItemRender;
 import morph.avaritia.client.render.item.WrappedItemRenderer;
 import morph.avaritia.client.render.shader.CosmicShaderHelper;
@@ -18,15 +17,29 @@ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats;
 import net.minecraft.item.ItemStack;
 import org.lwjgl.opengl.GL11;
+import xyz.phanta.tconevo.TconEvoMod;
 
+import java.lang.reflect.Field;
 import java.util.HashMap;
+import java.util.Map;
 import java.util.Random;
 
 public class AvaritiaRenderUtils {
 
     private static final Random rand = new Random();
-    private static final HashMap<TextureAtlasSprite, IBakedModel> spriteQuadCache = MirrorUtils
-            .<HashMap<TextureAtlasSprite, IBakedModel>>reflectField(CosmicItemRender.class, "spriteQuadCache").get(null);
+    private static final Map<TextureAtlasSprite, IBakedModel> spriteQuadCache = reflectSpriteCache();
+
+    @SuppressWarnings("unchecked")
+    private static Map<TextureAtlasSprite, IBakedModel> reflectSpriteCache() {
+        try {
+            final Field field = CosmicItemRender.class.getDeclaredField("spriteQuadCache");
+            field.setAccessible(true);
+            return (HashMap<TextureAtlasSprite, IBakedModel>) field.get(null);
+        } catch (final Exception e) {
+            TconEvoMod.LOGGER.warn("Failed to reflect Avaritia cosmic sprite cache!", e);
+            return new HashMap<>();
+        }
+    }
 
     // adapted from avaritia's HaloRenderItem#renderItem, which is licensed under MIT
     // https://github.com/Morpheus1101/Avaritia/blob/master/src/main/java/morph/avaritia/client/render/item/HaloRenderItem.java

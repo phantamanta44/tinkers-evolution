@@ -4,7 +4,6 @@ import crazypants.enderio.base.fluid.Fluids;
 import crazypants.enderio.base.init.IModObjectBase;
 import crazypants.enderio.base.init.ModObject;
 import crazypants.enderio.machines.machine.solar.ISolarType;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
@@ -16,7 +15,6 @@ import java.util.Collection;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-@Reflected
 public class EnderIoHooksImpl extends EnderIoHooks {
 
     @Override

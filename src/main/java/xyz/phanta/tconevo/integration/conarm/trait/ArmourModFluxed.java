@@ -2,12 +2,10 @@ package xyz.phanta.tconevo.integration.conarm.trait;
 
 import c4.conarm.common.armor.modifiers.ModMending;
 import c4.conarm.lib.modifiers.ArmorModifierTrait;
-import io.github.phantamanta44.libnine.capability.provider.CapabilityBroker;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -32,8 +30,7 @@ public class ArmourModFluxed extends ArmorModifierTrait implements MatchSensitiv
         aspects.remove(aspects.lastIndexOf(ModifierAspect.freeModifier));
         addAspects(new ModifierAspect.FreeFirstModifierAspect(this, 1));
 
-        TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, s -> new CapabilityBroker()
-                .with(CapabilityEnergy.ENERGY, new ModifierFluxed.FluxedEnergyStore(s)));
+        TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, ModifierFluxed.FluxedEnergyStore::new);
         MinecraftForge.EVENT_BUS.register(this);
     }
 

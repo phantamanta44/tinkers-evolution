@@ -6,15 +6,17 @@ import com.brandon3055.draconicevolution.api.fusioncrafting.ICraftingInjector;
 import com.brandon3055.draconicevolution.api.fusioncrafting.IFusionCraftingInventory;
 import com.brandon3055.draconicevolution.api.fusioncrafting.IFusionRecipe;
 import com.brandon3055.draconicevolution.items.ToolUpgrade;
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.events.TinkerCraftingEvent;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import slimeknights.tconstruct.library.modifiers.TinkerGuiException;
 import slimeknights.tconstruct.library.tinkering.ITinkerable;
 import slimeknights.tconstruct.library.utils.TinkerUtil;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.integration.gamestages.GameStagesHooks;
@@ -22,7 +24,6 @@ import xyz.phanta.tconevo.trait.draconicevolution.TraitEvolved;
 import xyz.phanta.tconevo.util.CommonFakePlayer;
 import xyz.phanta.tconevo.util.ToolUtils;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashSet;
@@ -32,7 +33,7 @@ import java.util.Set;
 
 public class DraconicUpgradeRecipe implements IFusionRecipe {
 
-    private static final int[] UPGRADE_COSTS = { 32000, 512000, 32000000, 256000000 };
+    private static final int[] UPGRADE_COSTS = {32000, 512000, 32000000, 256000000};
 
     private final Modifier upgradeMod;
     private final ItemStack upgradeKey;
@@ -79,11 +80,10 @@ public class DraconicUpgradeRecipe implements IFusionRecipe {
         if (!(stack.getItem() instanceof ITinkerable)) {
             return false;
         }
-        return OptUtils.stackTag(stack)
-                .map(t -> (ToolUtils.hasModifier(t, NameConst.TRAIT_EVOLVED)
-                        || ToolUtils.hasModifier(t, NameConst.ARMOUR_TRAIT_EVOLVED))
-                        && TinkerUtil.hasTrait(t, upgradeMod.identifier))
-                .orElse(false);
+        final NBTTagCompound tag = ItemHelperKt.getDataTagOrNull(stack);
+        if (tag == null) return false;
+        return (ToolUtils.hasModifier(tag, NameConst.TRAIT_EVOLVED) || ToolUtils.hasModifier(tag, NameConst.ARMOUR_TRAIT_EVOLVED))
+                && TinkerUtil.hasTrait(tag, upgradeMod.identifier);
     }
 
     @Override

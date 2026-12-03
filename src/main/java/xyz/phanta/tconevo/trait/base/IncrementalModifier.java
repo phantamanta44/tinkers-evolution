@@ -1,6 +1,5 @@
 package xyz.phanta.tconevo.trait.base;
 
-import io.github.phantamanta44.libnine.util.ImpossibilityRealizedException;
 import net.minecraft.nbt.NBTTagCompound;
 import slimeknights.tconstruct.library.modifiers.IModifier;
 
@@ -22,18 +21,20 @@ public interface IncrementalModifier extends IModifier {
 
     enum LevelCombiner {
 
-        SUM, MAX;
-
-        public int apply(int a, int b) {
-            switch (this) {
-                case SUM:
-                    return a + b;
-                case MAX:
-                    return Math.max(a, b);
-                default:
-                    throw new ImpossibilityRealizedException();
+        SUM {
+            @Override
+            public int apply(final int a, final int b) {
+                return a + b;
             }
-        }
+        },
+        MAX {
+            @Override
+            public int apply(final int a, final int b) {
+                return Math.max(a, b);
+            }
+        };
+
+        public abstract int apply(int a, int b);
 
     }
 

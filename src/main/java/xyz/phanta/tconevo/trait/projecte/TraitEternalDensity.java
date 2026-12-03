@@ -2,7 +2,6 @@ package xyz.phanta.tconevo.trait.projecte;
 
 import gnu.trove.list.TLongList;
 import gnu.trove.list.array.TLongArrayList;
-import io.github.phantamanta44.libnine.util.helper.InventoryUtils;
 import net.minecraft.block.state.IBlockState;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,6 +10,8 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.items.CapabilityItemHandler;
+import net.minecraftforge.items.IItemHandler;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.integration.projecte.EqExHooks;
@@ -18,7 +19,6 @@ import xyz.phanta.tconevo.trait.base.StackableTrait;
 import xyz.phanta.tconevo.util.ToolUtils;
 
 import java.util.ArrayList;
-import java.util.Iterator;
 import java.util.List;
 
 public class TraitEternalDensity extends StackableTrait {
@@ -38,19 +38,21 @@ public class TraitEternalDensity extends StackableTrait {
         if (target.world.isRemote || !wasHit || !isCanonical(this, tool)) {
             return;
         }
-        long amount = (long)Math.ceil(damageDealt * getConversionRatio(ToolUtils.getTraitLevel(tool, NameConst.TRAIT_ETERNAL_DENSITY)));
+        long amount = (long) Math.ceil(damageDealt * getConversionRatio(ToolUtils.getTraitLevel(tool, NameConst.TRAIT_ETERNAL_DENSITY)));
         if (amount > 0D) {
             distributeEmc(player, amount);
         }
     }
 
     private static void distributeEmc(EntityLivingBase entity, long amount) {
-        Iterator<ItemStack> iterInv = InventoryUtils.streamInventory(entity).iterator();
+        final IItemHandler inv = entity.getCapability(CapabilityItemHandler.ITEM_HANDLER_CAPABILITY, null);
+        if (inv == null) return;
         List<ItemStack> recipients = new ArrayList<>();
         TLongList recipientMisssing = new TLongArrayList();
         long totalMissing = 0L;
-        while (iterInv.hasNext()) {
-            ItemStack stack = iterInv.next();
+        final int slotCount = inv.getSlots();
+        for (int i = 0; i < slotCount; i++) {
+            ItemStack stack = inv.getStackInSlot(i);
             long capacity = EqExHooks.INSTANCE.getEmcCapacity(stack);
             if (capacity > 0L) {
                 recipients.add(stack);
@@ -63,7 +65,7 @@ public class TraitEternalDensity extends StackableTrait {
             return;
         }
         for (int i = 0; i < recipients.size(); i++) {
-            EqExHooks.INSTANCE.injectEmc(recipients.get(i), Math.round(amount * (recipientMisssing.get(i) / (double)totalMissing)));
+            EqExHooks.INSTANCE.injectEmc(recipients.get(i), Math.round(amount * (recipientMisssing.get(i) / (double) totalMissing)));
         }
     }
 
@@ -84,8 +86,8 @@ public class TraitEternalDensity extends StackableTrait {
         if (player instanceof EntityPlayer && wasEffective && isCanonical(this, tool)) {
             int densityTier = EqExHooks.INSTANCE.getDenseBlockTier(state);
             if (densityTier > 0 && ToolUtils.getTraitLevel(tool, NameConst.TRAIT_ETERNAL_DENSITY) >= densityTier
-                    && !state.getBlock().canHarvestBlock(world, pos, (EntityPlayer)player)) {
-                state.getBlock().harvestBlock(world, (EntityPlayer)player, pos, state, world.getTileEntity(pos), tool);
+                    && !state.getBlock().canHarvestBlock(world, pos, (EntityPlayer) player)) {
+                state.getBlock().harvestBlock(world, (EntityPlayer) player, pos, state, world.getTileEntity(pos), tool);
             }
         }
     }
@@ -93,7 +95,7 @@ public class TraitEternalDensity extends StackableTrait {
     @Override
     public List<String> getExtraInfo(ItemStack tool, NBTTagCompound modifierTag) {
         return ToolUtils.formatExtraInfoPercent(NameConst.TRAIT_ETERNAL_DENSITY,
-                (float)getConversionRatio(ToolUtils.getTraitLevel(modifierTag)));
+                (float) getConversionRatio(ToolUtils.getTraitLevel(modifierTag)));
     }
 
 }

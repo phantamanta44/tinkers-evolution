@@ -12,6 +12,7 @@ import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.util.LazyAccum;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
@@ -57,7 +58,7 @@ public class ArmourMaterialBuilder {
     }
 
     public ArmourMaterialBuilder withTraits(ArmourPartType partType, ITrait... traits) {
-        return withTraits(partType, c -> c.acceptAll(traits));
+        return withTraits(partType, c -> c.addAll(Arrays.asList(traits)));
     }
 
     public void build() {

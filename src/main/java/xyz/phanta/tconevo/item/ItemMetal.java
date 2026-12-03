@@ -1,48 +1,23 @@
 package xyz.phanta.tconevo.item;
 
-import io.github.phantamanta44.libnine.client.model.ParameterizedItemModel;
-import io.github.phantamanta44.libnine.item.L9ItemSubs;
-import io.github.phantamanta44.libnine.util.TriBool;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IStringSerializable;
-import net.minecraft.util.NonNullList;
 import net.minecraftforge.fml.common.Loader;
-import xyz.phanta.tconevo.constant.NameConst;
+import org.jspecify.annotations.Nullable;
+import st.evening.mc.prelude.api.item.prefab.PrefabItemEnum2;
 import xyz.phanta.tconevo.integration.bloodmagic.BloodMagicHooks;
 import xyz.phanta.tconevo.integration.draconicevolution.DraconicHooks;
 import xyz.phanta.tconevo.integration.ic2.Ic2Hooks;
 import xyz.phanta.tconevo.integration.industrialforegoing.ForegoingHooks;
 import xyz.phanta.tconevo.integration.thaumcraft.ThaumHooks;
 
-import javax.annotation.Nullable;
+import java.util.Arrays;
+import java.util.List;
 
-public class ItemMetal extends L9ItemSubs implements ParameterizedItemModel.IParamaterized {
+public class ItemMetal extends PrefabItemEnum2<ItemMetal.Type, ItemMetal.Form> {
 
     public ItemMetal() {
-        super(NameConst.ITEM_METAL, Type.VALUES.length * Form.VALUES.length);
-    }
-
-    @Override
-    public void getSubItems(CreativeTabs tab, NonNullList<ItemStack> items) {
-        if (isInCreativeTab(tab)) {
-            for (Type type : Type.VALUES) {
-                if (type.isEnabled()) {
-                    for (Form form : Form.VALUES) {
-                        items.add(newStack(type, form, 1));
-                    }
-                }
-            }
-        }
-    }
-
-    @Override
-    public void getModelMutations(ItemStack stack, ParameterizedItemModel.Mutation m) {
-        m.mutate("type", Type.getForStack(stack).name()).mutate("form", Form.getForStack(stack).name());
-    }
-
-    public ItemStack newStack(Type type, Form form, int count) {
-        return new ItemStack(this, count, type.ordinal() * Form.VALUES.length + form.ordinal());
+        super(Type.class, Form.class);
     }
 
     public enum Type implements IStringSerializable {
@@ -58,6 +33,7 @@ public class ItemMetal extends L9ItemSubs implements ParameterizedItemModel.IPar
         UNIVERSAL_METAL("UUMatter", Ic2Hooks.MOD_ID);
 
         public static final Type[] VALUES = values();
+        public static final List<Type> VALUE_LIST = Arrays.asList(VALUES);
 
         public static Type getForMeta(int meta) {
             meta /= 5;
@@ -70,9 +46,8 @@ public class ItemMetal extends L9ItemSubs implements ParameterizedItemModel.IPar
 
         public final String oreName;
 
-        @Nullable
-        private final String dependentMod;
-        private TriBool enabled = TriBool.NONE;
+        private final @Nullable String dependentMod;
+        private @Nullable Boolean enabled = null;
 
         Type(String oreName, @Nullable String dependentMod) {
             this.oreName = oreName;
@@ -80,10 +55,10 @@ public class ItemMetal extends L9ItemSubs implements ParameterizedItemModel.IPar
         }
 
         public boolean isEnabled() {
-            if (enabled == TriBool.NONE) {
-                enabled = TriBool.wrap(dependentMod == null || Loader.isModLoaded(dependentMod));
+            if (enabled == null) {
+                enabled = dependentMod == null || Loader.isModLoaded(dependentMod);
             }
-            return enabled.value;
+            return enabled;
         }
 
         @Override

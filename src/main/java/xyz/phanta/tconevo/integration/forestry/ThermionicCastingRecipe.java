@@ -1,13 +1,11 @@
 package xyz.phanta.tconevo.integration.forestry;
 
 import forestry.api.recipes.IFabricatorRecipe;
-import io.github.phantamanta44.libnine.util.collection.NonNullLists;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.NonNullList;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.OreDictionary;
-
-import javax.annotation.Nullable;
+import org.jspecify.annotations.Nullable;
 
 public abstract class ThermionicCastingRecipe implements IFabricatorRecipe {
 
@@ -36,12 +34,14 @@ public abstract class ThermionicCastingRecipe implements IFabricatorRecipe {
 
         public Consuming(NonNullList<ItemStack> castStacks, @Nullable String oreEntry, FluidStack liquid, ItemStack output) {
             super(liquid, output);
-            this.castStacks = NonNullLists.nonnullListOf(castStacks);
-            this.oreEntry = NonNullLists.nonnullListOf(oreEntry != null ? oreEntry : "");
+            this.castStacks = NonNullList.create();
+            this.castStacks.add(castStacks);
+            this.oreEntry = NonNullList.create();
+            this.oreEntry.add(oreEntry != null ? oreEntry : "");
         }
 
         public Consuming(String oreEntry, FluidStack liquid, ItemStack output) {
-            this(NonNullLists.wrapNonnull(OreDictionary.getOres(oreEntry)), oreEntry, liquid, output);
+            this(OreDictionary.getOres(oreEntry), oreEntry, liquid, output);
         }
 
         @Override
@@ -73,6 +73,8 @@ public abstract class ThermionicCastingRecipe implements IFabricatorRecipe {
 
     public static class NonConsuming extends ThermionicCastingRecipe {
 
+        private static final NonNullList<?> EMPTY = NonNullList.create();
+
         private final ItemStack cast;
 
         public NonConsuming(ItemStack cast, FluidStack liquid, ItemStack output) {
@@ -81,13 +83,15 @@ public abstract class ThermionicCastingRecipe implements IFabricatorRecipe {
         }
 
         @Override
+        @SuppressWarnings("unchecked")
         public NonNullList<NonNullList<ItemStack>> getIngredients() {
-            return NonNullLists.emptyNonnullList();
+            return (NonNullList<NonNullList<ItemStack>>) EMPTY;
         }
 
         @Override
+        @SuppressWarnings("unchecked")
         public NonNullList<String> getOreDicts() {
-            return NonNullLists.emptyNonnullList();
+            return (NonNullList<String>) EMPTY;
         }
 
         @Override

@@ -1,11 +1,11 @@
 package xyz.phanta.tconevo.material;
 
-import io.github.phantamanta44.libnine.util.helper.OreDictUtils;
 import net.minecraftforge.fluids.Fluid;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.materials.Material;
 import slimeknights.tconstruct.library.traits.ITrait;
 import slimeknights.tconstruct.smeltery.TinkerSmeltery;
+import st.evening.mc.prelude.api.util.game.OreDictHelper;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.util.LazyAccum;
 
@@ -99,7 +99,7 @@ public class MaterialDefinition {
         }
         (form == MaterialForm.METAL ? METAL_PREFIXES.stream() : form.entries.stream().map(e -> e.prefix))
                 .map(prefix -> prefix + oreName)
-                .filter(OreDictUtils::exists)
+                .filter(name -> !OreDictHelper.INSTANCE.getOreStacks(name).isEmpty())
                 .findFirst()
                 .ifPresent(material::setRepresentativeItem);
         Fluid fluid = material.getFluid();

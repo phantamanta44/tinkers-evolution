@@ -1,14 +1,16 @@
 package xyz.phanta.tconevo.material;
 
-import io.github.phantamanta44.libnine.util.helper.OreDictUtils;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
+import net.minecraftforge.items.ItemHandlerHelper;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.Util;
+import st.evening.mc.prelude.api.util.game.OreDictHelper;
 
-import javax.annotation.Nullable;
+import java.util.List;
 
 public enum MaterialCastType {
 
@@ -37,12 +39,14 @@ public enum MaterialCastType {
     }
 
     public void registerCasting(String oreKey, Fluid fluid, int amount) {
-        ItemStack stack = OreDictUtils.getStack(oreKey, 1);
-        if (stack != null) {
+        final List<ItemStack> stacks = OreDictHelper.INSTANCE.getOreStacks(oreKey);
+        if (!stacks.isEmpty()) {
             if (this == BLOCK) {
-                TinkerRegistry.registerBasinCasting(stack, ItemStack.EMPTY, fluid, amount);
+                TinkerRegistry.registerBasinCasting(
+                        ItemHandlerHelper.copyStackWithSize(stacks.get(0), 1), ItemStack.EMPTY, fluid, amount);
             } else {
-                TinkerRegistry.registerTableCasting(stack, getCast(), fluid, amount);
+                TinkerRegistry.registerTableCasting(
+                        ItemHandlerHelper.copyStackWithSize(stacks.get(0), 1), getCast(), fluid, amount);
             }
         }
     }

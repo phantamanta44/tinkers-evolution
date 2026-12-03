@@ -3,12 +3,10 @@ package xyz.phanta.tconevo.integration.naturalabsorption;
 import fathertoast.naturalabsorption.ModObjects;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.item.ItemStack;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
+import org.jspecify.annotations.Nullable;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
 
-@Reflected
 public class NaturalAbsorptionHooksImpl extends NaturalAbsorptionHooks {
 
     @Override

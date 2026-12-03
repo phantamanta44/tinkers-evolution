@@ -4,9 +4,7 @@ import appeng.api.AEApi;
 import appeng.api.definitions.IDefinitions;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.oredict.OreDictionary;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
-@Reflected
 public class AppEngHooksImpl extends AppEngHooks {
 
     @Override

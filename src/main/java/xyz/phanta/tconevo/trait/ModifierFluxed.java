@@ -1,13 +1,10 @@
 package xyz.phanta.tconevo.trait;
 
-import io.github.phantamanta44.libnine.capability.provider.CapabilityBroker;
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
-import io.github.phantamanta44.libnine.util.math.MathUtils;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
@@ -20,6 +17,8 @@ import slimeknights.tconstruct.library.modifiers.ModifierTrait;
 import slimeknights.tconstruct.library.utils.TagUtil;
 import slimeknights.tconstruct.library.utils.ToolHelper;
 import slimeknights.tconstruct.tools.modifiers.ModMendingMoss;
+import st.evening.mc.prelude.api.util.data.NbtHelperKt;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.capability.PowerWrapper;
@@ -43,8 +42,7 @@ public class ModifierFluxed extends ModifierTrait implements MatchSensitiveModif
         aspects.remove(aspects.lastIndexOf(ModifierAspect.freeModifier));
         addAspects(new ModifierAspect.FreeFirstModifierAspect(this, 1));
 
-        TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, s -> new CapabilityBroker()
-                .with(CapabilityEnergy.ENERGY, new FluxedEnergyStore(s)));
+        TconEvoMod.PROXY.getToolCapHandler().addModifierCap(this, FluxedEnergyStore::new);
         MinecraftForge.EVENT_BUS.register(this);
     }
 
@@ -61,9 +59,10 @@ public class ModifierFluxed extends ModifierTrait implements MatchSensitiveModif
     @Override
     public boolean canApplyCustomWithMatch(ItemStack tool, RecipeMatch.Match match) {
         double divider = TconEvoConfig.general.modFluxedDurabilityThresholdDivider;
-        return divider == 0D || (!match.stacks.isEmpty() && OptUtils.capability(match.stacks.get(0), CapabilityEnergy.ENERGY)
-                .map(e -> ToolHelper.getMaxDurability(tool) >= (int)Math.ceil(e.getMaxEnergyStored() / divider))
-                .orElse(false));
+        if (divider == 0D) return true;
+        if (match.stacks.isEmpty()) return false;
+        final IEnergyStorage energy = match.stacks.get(0).getCapability(CapabilityEnergy.ENERGY, null);
+        return energy != null && ToolHelper.getMaxDurability(tool) >= (int) Math.ceil(energy.getMaxEnergyStored() / divider);
     }
 
     @Override
@@ -77,7 +76,7 @@ public class ModifierFluxed extends ModifierTrait implements MatchSensitiveModif
                     IEnergyStorage energy = Objects.requireNonNull(energyCell.getCapability(CapabilityEnergy.ENERGY, null));
                     int energyMax = Math.max(energy.getMaxEnergyStored(), 1);
                     tag.setInteger(TAG_ENERGY_MAX, energyMax);
-                    tag.setInteger(TAG_ENERGY, MathUtils.clamp(energy.getEnergyStored(), 0, energyMax));
+                    tag.setInteger(TAG_ENERGY, MathHelper.clamp(energy.getEnergyStored(), 0, energyMax));
                     break write_energy_data;
                 }
             }
@@ -99,7 +98,7 @@ public class ModifierFluxed extends ModifierTrait implements MatchSensitiveModif
             if (spent >= cost) {
                 return 0;
             } else if (spent > 0) {
-                return Math.max(damage - (int)Math.ceil(damage * (spent / (float)cost)), 0);
+                return Math.max(damage - (int) Math.ceil(damage * (spent / (float) cost)), 0);
             }
         }
         return damage;
@@ -136,10 +135,10 @@ public class ModifierFluxed extends ModifierTrait implements MatchSensitiveModif
 
         @Override
         public int getMaxEnergyStored() {
-            return OptUtils.stackTag(stack)
-                    .filter(t -> t.hasKey(TAG_ENERGY_MAX, Constants.NBT.TAG_INT))
-                    .map(t -> t.getInteger(TAG_ENERGY_MAX))
-                    .orElse(DEFAULT_ENERGY_MAX);
+            final NBTTagCompound tag = ItemHelperKt.getDataTagOrNull(stack);
+            if (tag == null) return DEFAULT_ENERGY_MAX;
+            final Integer energyMax = NbtHelperKt.getIntOrNull(tag, TAG_ENERGY_MAX);
+            return energyMax != null ? energyMax : DEFAULT_ENERGY_MAX;
         }
 
     }

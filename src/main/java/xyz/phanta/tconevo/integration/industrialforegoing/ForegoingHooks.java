@@ -4,9 +4,8 @@ import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.fluids.FluidStack;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
-
-import javax.annotation.Nullable;
 
 public abstract class ForegoingHooks implements IntegrationHooks {
 

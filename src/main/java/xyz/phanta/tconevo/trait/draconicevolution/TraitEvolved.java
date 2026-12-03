@@ -1,14 +1,14 @@
 package xyz.phanta.tconevo.trait.draconicevolution;
 
-import io.github.phantamanta44.libnine.capability.provider.CapabilityBroker;
-import io.github.phantamanta44.libnine.util.helper.ItemUtils;
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumFacing;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
 import net.minecraftforge.common.util.Constants;
 import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.energy.IEnergyStorage;
@@ -16,6 +16,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.events.ProjectileEvent;
 import slimeknights.tconstruct.library.events.TinkerToolEvent;
 import slimeknights.tconstruct.library.tinkering.Category;
@@ -24,6 +25,7 @@ import slimeknights.tconstruct.library.utils.TagUtil;
 import slimeknights.tconstruct.library.utils.Tags;
 import slimeknights.tconstruct.library.utils.TinkerUtil;
 import slimeknights.tconstruct.tools.modifiers.ModReinforced;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.capability.RatedEnergyStorage;
@@ -56,8 +58,7 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
     public TraitEvolved(int level) {
         super(NameConst.TRAIT_EVOLVED, COLOUR, 3, level);
         if (level == 1) {
-            TconEvoMod.PROXY.getToolCapHandler().addModifierCap(NameConst.TRAIT_EVOLVED, s -> new CapabilityBroker()
-                    .with(CapabilityEnergy.ENERGY, new EvolvedCap(s)));
+            TconEvoMod.PROXY.getToolCapHandler().addModifierCap(NameConst.TRAIT_EVOLVED, EvolvedCap::new);
             MinecraftForge.EVENT_BUS.register(this);
         }
     }
@@ -93,7 +94,10 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
         }
         int energyCost = getOperationCost(tool);
         if (energyCost > 0) {
-            OptUtils.capability(tool, CapabilityEnergy.ENERGY).ifPresent(e -> e.extractEnergy(energyCost, false));
+            final IEnergyStorage energy = tool.getCapability(CapabilityEnergy.ENERGY, null);
+            if (energy != null) {
+                energy.extractEnergy(energyCost, false);
+            }
         }
         return 0; // no way in
     }
@@ -166,9 +170,9 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
 
     private boolean canPerformOperation(ItemStack tool) {
         int energyCost = getOperationCost(tool);
-        return energyCost <= 0 || OptUtils.capability(tool, CapabilityEnergy.ENERGY)
-                .map(e -> e.getEnergyStored() >= energyCost && e.extractEnergy(energyCost, true) >= energyCost)
-                .orElse(false);
+        if (energyCost <= 0) return true;
+        final IEnergyStorage energy = tool.getCapability(CapabilityEnergy.ENERGY, null);
+        return energy != null && energy.extractEnergy(energyCost, true) >= energyCost;
     }
 
     private static int getOperationCost(ItemStack stack) {
@@ -183,7 +187,7 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
     private void updateProjectileAmmo(ItemStack stack) {
         IEnergyStorage energy = stack.getCapability(CapabilityEnergy.ENERGY, null);
         if (energy instanceof EvolvedCap) {
-            EvolvedCap cap = (EvolvedCap)energy;
+            EvolvedCap cap = (EvolvedCap) energy;
             cap.updateProjectileAmmo(cap.getEnergyStored());
         }
     }
@@ -196,7 +200,7 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
         }
     }
 
-    public static class EvolvedCap implements RatedEnergyStorage {
+    public static class EvolvedCap implements RatedEnergyStorage, ICapabilityProvider {
 
         public static final String TAG_ENERGY = "EvolvedEnergy";
 
@@ -204,6 +208,16 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
 
         public EvolvedCap(ItemStack stack) {
             this.stack = stack;
+        }
+
+        @Override
+        public boolean hasCapability(final Capability<?> capability, @Nullable final EnumFacing facing) {
+            return capability == CapabilityEnergy.ENERGY;
+        }
+
+        @Override
+        public @Nullable <T> T getCapability(final Capability<T> capability, @Nullable final EnumFacing facing) {
+            return capability == CapabilityEnergy.ENERGY ? CapabilityEnergy.ENERGY.cast(this) : null;
         }
 
         @Override
@@ -232,7 +246,7 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
 
         public void setEnergyStored(int amount) {
             // we assume the amount is already bounds-checked
-            ItemUtils.getOrCreateTag(stack).setInteger(TAG_ENERGY, amount);
+            ItemHelperKt.getOrCreateDataTag(stack).setInteger(TAG_ENERGY, amount);
             if (stack.getItem() instanceof ProjectileCore) {
                 updateProjectileAmmo(amount);
             }
@@ -241,7 +255,7 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
         // update ammo based on energy for projectile-type things since there are no ammo use hooks
         // stored energy is passed in to potentially save a call to getEnergyStored
         private void updateProjectileAmmo(int amount) {
-            ProjectileCore projItem = (ProjectileCore)stack.getItem();
+            ProjectileCore projItem = (ProjectileCore) stack.getItem();
             if (amount >= getOperationCost(stack)) {
                 projItem.setAmmo(projItem.getMaxAmmo(stack), stack);
                 NBTTagCompound toolDataTag = TagUtil.getToolTag(stack);
@@ -254,7 +268,8 @@ public class TraitEvolved extends StackableTrait implements EnergeticModifier {
 
         @Override
         public int getEnergyStored() {
-            return OptUtils.stackTag(stack).map(t -> t.getInteger(TAG_ENERGY)).orElse(0);
+            final NBTTagCompound tag = ItemHelperKt.getDataTagOrNull(stack);
+            return tag != null ? tag.getInteger(TAG_ENERGY) : 0;
         }
 
         @Override

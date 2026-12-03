@@ -1,21 +1,21 @@
 package xyz.phanta.tconevo.artifact.type;
 
 import com.google.gson.JsonObject;
-import io.github.phantamanta44.libnine.util.nbt.ImmutableNbt;
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraft.item.ItemStack;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.JsonUtils;
+import org.jspecify.annotations.Nullable;
+import st.evening.mc.prelude.api.data.inbt.ImmutableNbt;
 import xyz.phanta.tconevo.integration.conarm.ConArmHooks;
+import xyz.phanta.tconevo.util.TconEvoJsonUtils;
 
-import javax.annotation.Nullable;
 import java.util.Collections;
 import java.util.List;
 
 public class ArtifactTypeArmour implements ArtifactType<ArtifactTypeArmour.Spec> {
 
     @Override
-    public Spec parseArtifactSpec(JsonObject dto) throws BuildingException {
+    public Spec parseArtifactSpec(JsonObject dto) {
         //noinspection ConstantConditions
         return new Spec(
                 JsonUtils.getString(dto, "name"),
@@ -52,19 +52,18 @@ public class ArtifactTypeArmour implements ArtifactType<ArtifactTypeArmour.Spec>
         public final String armourType;
         public final List<String> materials;
         public final int freeMods;
-        public final List<IPair<String, Integer>> modifiers;
-        @Nullable
-        public final ImmutableNbt<NBTTagCompound> dataTag;
+        public final List<Pair<String, Integer>> modifiers;
+        public final ImmutableNbt.@Nullable Compound dataTag;
 
         public Spec(String name, List<String> lore, String armourType, List<String> materials,
-                    int freeMods, List<IPair<String, Integer>> modifiers, @Nullable JsonObject dataTag) {
+                    int freeMods, List<Pair<String, Integer>> modifiers, @Nullable JsonObject dataTag) {
             this.name = name;
             this.lore = Collections.unmodifiableList(lore);
             this.armourType = armourType;
             this.materials = Collections.unmodifiableList(materials);
             this.freeMods = freeMods;
             this.modifiers = Collections.unmodifiableList(modifiers);
-            this.dataTag = dataTag != null ? ImmutableNbt.parseObject(dataTag) : null;
+            this.dataTag = dataTag != null ? TconEvoJsonUtils.parseNbtCompoundL9(dataTag) : null;
         }
 
     }

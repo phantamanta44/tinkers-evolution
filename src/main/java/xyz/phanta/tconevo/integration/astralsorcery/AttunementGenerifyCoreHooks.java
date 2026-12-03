@@ -1,18 +1,14 @@
 package xyz.phanta.tconevo.integration.astralsorcery;
 
 import hellfirepvp.astralsorcery.common.constellation.IConstellation;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.item.ItemStack;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.init.TconEvoCaps;
 
-import javax.annotation.Nullable;
 import java.util.Objects;
 
-// nothing is actually reflected here; these hooks are called from code injected by the coremod
-// see TransformAstralAttunement
 public class AttunementGenerifyCoreHooks {
 
-    @Reflected
     @Nullable
     public static ItemStack tryAttuneItem(ItemStack stack, IConstellation constellation) {
         AstralConstellation constellationEnum = AstralHooks.INSTANCE.resolveConstellation(constellation);

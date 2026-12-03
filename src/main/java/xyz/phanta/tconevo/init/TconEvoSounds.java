@@ -1,15 +1,14 @@
 package xyz.phanta.tconevo.init;
 
-import io.github.phantamanta44.libnine.InitMe;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.SoundEvent;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.RegistryEvent;
+import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.registries.IForgeRegistry;
 import xyz.phanta.tconevo.TconEvoConsts;
-import xyz.phanta.tconevo.TconEvoMod;
 
+@Mod.EventBusSubscriber(modid = TconEvoConsts.MOD_ID)
 public class TconEvoSounds {
 
     private TconEvoSounds() {
@@ -29,17 +28,12 @@ public class TconEvoSounds {
     public static final SoundEvent FX_STAGGER = newSound("fx.stagger");
 
     private static SoundEvent newSound(final String path) {
-        final ResourceLocation name = TconEvoMod.INSTANCE.newResourceLocation(path);
+        final ResourceLocation name = new ResourceLocation(TconEvoConsts.MOD_ID, path);
         return new SoundEvent(name).setRegistryName(name);
     }
 
-    @InitMe(TconEvoConsts.MOD_ID)
-    public static void init() {
-        MinecraftForge.EVENT_BUS.register(new TconEvoSounds());
-    }
-
     @SubscribeEvent
-    public void onRegisterSounds(final RegistryEvent.Register<SoundEvent> event) {
+    public static void onRegisterSounds(final RegistryEvent.Register<SoundEvent> event) {
         final IForgeRegistry<SoundEvent> reg = event.getRegistry();
         reg.register(ENTITY_EVASION_DODGE);
         reg.register(ITEM_MEAT_INGOT_EAT);

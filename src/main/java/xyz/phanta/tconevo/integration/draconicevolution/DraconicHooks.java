@@ -1,6 +1,6 @@
 package xyz.phanta.tconevo.integration.draconicevolution;
 
-import io.github.phantamanta44.libnine.util.tuple.IPair;
+import kotlin.Pair;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -11,10 +11,10 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.EntityDamageSource;
 import net.minecraft.world.World;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.Modifier;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
 
 public abstract class DraconicHooks implements IntegrationHooks {
@@ -49,9 +49,8 @@ public abstract class DraconicHooks implements IntegrationHooks {
 
     public abstract boolean isShieldEnabled(EntityPlayer player);
 
-    @Nullable
-    public abstract IPair<Float, Float> applyShieldDamageModifiers(EntityPlayer victim, EntityPlayer attacker,
-                                                   float shieldPoints, float damage);
+    public abstract @Nullable Pair<Float, Float> applyShieldDamageModifiers(EntityPlayer victim, EntityPlayer attacker,
+                                                                            float shieldPoints, float damage);
 
     public abstract boolean inflictEntropy(ItemStack stack, float amount);
 
@@ -136,10 +135,9 @@ public abstract class DraconicHooks implements IntegrationHooks {
             return true;
         }
 
-        @Nullable
         @Override
-        public IPair<Float, Float> applyShieldDamageModifiers(EntityPlayer victim, EntityPlayer attacker,
-                                                              float shieldPoints, float damage) {
+        public @Nullable Pair<Float, Float> applyShieldDamageModifiers(EntityPlayer victim, EntityPlayer attacker,
+                                                                       float shieldPoints, float damage) {
             return null;
         }
 

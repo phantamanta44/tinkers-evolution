@@ -1,11 +1,11 @@
 package xyz.phanta.tconevo.integration.draconicevolution.client;
 
 import com.brandon3055.draconicevolution.api.fusioncrafting.IFusionRecipe;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import mezz.jei.api.gui.IRecipeLayout;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.modifiers.IModifier;
 import slimeknights.tconstruct.library.modifiers.Modifier;
@@ -22,7 +22,6 @@ import xyz.phanta.tconevo.integration.conarm.ConArmHooks;
 import xyz.phanta.tconevo.integration.draconicevolution.DraconicUpgradeRecipe;
 import xyz.phanta.tconevo.util.TconReflect;
 
-import javax.annotation.Nullable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -75,7 +74,6 @@ public class DraconicJeiCoreHooks {
         return cachedArmourStacks;
     }
 
-    @Reflected
     public static void fixFusionRecipe(IRecipeLayout layout, IFusionRecipe recipe) {
         if (!(recipe instanceof DraconicUpgradeRecipe)) {
             return;

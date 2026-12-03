@@ -7,12 +7,11 @@ import net.minecraft.util.EnumHand;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage;
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler;
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.utils.ToolHelper;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.integration.botania.BotaniaHooks;
 import xyz.phanta.tconevo.util.ToolUtils;
-
-import javax.annotation.Nullable;
 
 @SuppressWarnings("NotNullFieldNotInitialized")
 public class CPacketGaiaWrath implements IMessage {

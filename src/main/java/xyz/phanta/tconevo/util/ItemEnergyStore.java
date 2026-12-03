@@ -1,11 +1,16 @@
 package xyz.phanta.tconevo.util;
 
-import io.github.phantamanta44.libnine.util.helper.ItemUtils;
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumFacing;
+import net.minecraftforge.common.capabilities.Capability;
+import net.minecraftforge.common.capabilities.ICapabilityProvider;
+import net.minecraftforge.energy.CapabilityEnergy;
+import org.jspecify.annotations.Nullable;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.capability.RatedEnergyStorage;
 
-public abstract class ItemEnergyStore implements RatedEnergyStorage {
+public abstract class ItemEnergyStore implements RatedEnergyStorage, ICapabilityProvider {
 
     protected final ItemStack stack;
 
@@ -24,7 +29,7 @@ public abstract class ItemEnergyStore implements RatedEnergyStorage {
         if (!ignoreTfrRate) {
             double rateLimit = getEnergyTransferDivider();
             if (rateLimit > 0D) {
-                toTransfer = Math.min(toTransfer, (int)Math.ceil(capacity / rateLimit));
+                toTransfer = Math.min(toTransfer, (int) Math.ceil(capacity / rateLimit));
             }
         }
         if (toTransfer > 0 && !simulate) {
@@ -45,12 +50,13 @@ public abstract class ItemEnergyStore implements RatedEnergyStorage {
 
     @Override
     public int getEnergyStored() {
-        return OptUtils.stackTag(stack).map(t -> t.getInteger(getNbtKeyEnergy())).orElse(0);
+        final NBTTagCompound tag = ItemHelperKt.getDataTagOrNull(stack);
+        return tag != null ? tag.getInteger(getNbtKeyEnergy()) : 0;
     }
 
     public void setEnergyStored(int amount) {
         // we assume the amount is already bounds-checked
-        ItemUtils.getOrCreateTag(stack).setInteger(getNbtKeyEnergy(), amount);
+        ItemHelperKt.getOrCreateDataTag(stack).setInteger(getNbtKeyEnergy(), amount);
     }
 
     @Override
@@ -61,6 +67,16 @@ public abstract class ItemEnergyStore implements RatedEnergyStorage {
     @Override
     public boolean canReceive() {
         return true;
+    }
+
+    @Override
+    public boolean hasCapability(final Capability<?> capability, @Nullable final EnumFacing facing) {
+        return capability == CapabilityEnergy.ENERGY;
+    }
+
+    @Override
+    public @Nullable <T> T getCapability(final Capability<T> capability, @Nullable final EnumFacing facing) {
+        return capability == CapabilityEnergy.ENERGY ? CapabilityEnergy.ENERGY.cast(this) : null;
     }
 
 }

@@ -4,7 +4,6 @@ import de.ellpeck.actuallyadditions.mod.blocks.InitBlocks;
 import de.ellpeck.actuallyadditions.mod.items.InitItems;
 import de.ellpeck.actuallyadditions.mod.items.metalists.TheCrystals;
 import de.ellpeck.actuallyadditions.mod.tile.TileEntityFurnaceSolar;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fml.common.Loader;
@@ -16,7 +15,6 @@ import xyz.phanta.tconevo.trait.ModifierPhotovoltaic;
 
 import java.util.Optional;
 
-@Reflected
 public class ActuallyHooksImpl extends ActuallyHooks {
 
     private static final String ACT_BAUBLES_MOD_ID = "actuallybaubles";

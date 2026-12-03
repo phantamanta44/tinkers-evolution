@@ -1,6 +1,5 @@
 package xyz.phanta.tconevo.integration.mekanism;
 
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import mekanism.common.MekanismItems;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
@@ -8,7 +7,6 @@ import net.minecraftforge.oredict.OreDictionary;
 
 import java.util.Optional;
 
-@Reflected
 public class MekanismHooksImpl extends MekanismHooks {
 
     @Override

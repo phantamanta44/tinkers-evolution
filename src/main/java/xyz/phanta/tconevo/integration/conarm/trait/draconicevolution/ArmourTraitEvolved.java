@@ -1,21 +1,21 @@
 package xyz.phanta.tconevo.integration.conarm.trait.draconicevolution;
 
-import io.github.phantamanta44.libnine.capability.provider.CapabilityBroker;
-import io.github.phantamanta44.libnine.util.helper.ItemUtils;
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
-import io.github.phantamanta44.libnine.util.math.MathUtils;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.util.EnumFacing;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.energy.CapabilityEnergy;
+import net.minecraftforge.common.capabilities.Capability;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.utils.TinkerUtil;
 import slimeknights.tconstruct.tools.modifiers.ModReinforced;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.capability.EnergyShield;
@@ -35,10 +35,7 @@ public class ArmourTraitEvolved extends StackableArmourTrait implements Energeti
     public ArmourTraitEvolved(int level) {
         super(NameConst.TRAIT_EVOLVED, TraitEvolved.COLOUR, 3, level);
         if (level == 1) {
-            TconEvoMod.PROXY.getToolCapHandler().addModifierCap(NameConst.ARMOUR_TRAIT_EVOLVED, s -> {
-                EvolvedArmourCap cap = new EvolvedArmourCap(s);
-                return new CapabilityBroker().with(CapabilityEnergy.ENERGY, cap).with(TconEvoCaps.ENERGY_SHIELD, cap);
-            });
+            TconEvoMod.PROXY.getToolCapHandler().addModifierCap(NameConst.ARMOUR_TRAIT_EVOLVED, EvolvedArmourCap::new);
             MinecraftForge.EVENT_BUS.register(this);
         }
     }
@@ -86,11 +83,22 @@ public class ArmourTraitEvolved extends StackableArmourTrait implements Energeti
             super(stack);
         }
 
+        @Override
+        public boolean hasCapability(final Capability<?> capability, @Nullable final EnumFacing facing) {
+            return capability == TconEvoCaps.ENERGY_SHIELD || super.hasCapability(capability, facing);
+        }
+
+        @Override
+        public @Nullable <T> T getCapability(final Capability<T> capability, @Nullable final EnumFacing facing) {
+            return capability == TconEvoCaps.ENERGY_SHIELD
+                    ? TconEvoCaps.ENERGY_SHIELD.cast(this) : super.getCapability(capability, facing);
+        }
+
         // override to remove the projectile-handling code
         @Override
         public void setEnergyStored(int amount) {
             // we assume the amount is already bounds-checked
-            ItemUtils.getOrCreateTag(stack).setInteger(TAG_ENERGY, amount);
+            ItemHelperKt.getOrCreateDataTag(stack).setInteger(TAG_ENERGY, amount);
         }
 
         @Override
@@ -100,7 +108,8 @@ public class ArmourTraitEvolved extends StackableArmourTrait implements Energeti
 
         @Override
         public float getShieldPoints() {
-            return OptUtils.stackTag(stack).map(t -> t.getFloat(TAG_SHIELD)).orElse(0F);
+            final NBTTagCompound tag = ItemHelperKt.getDataTagOrNull(stack);
+            return tag != null ? tag.getFloat(TAG_SHIELD) : 0F;
         }
 
         @Override
@@ -117,12 +126,13 @@ public class ArmourTraitEvolved extends StackableArmourTrait implements Energeti
 
         @Override
         public void setShield(float amount) {
-            ItemUtils.getOrCreateTag(stack).setFloat(TAG_SHIELD, MathUtils.clamp(amount, 0F, getShieldCapacity()));
+            ItemHelperKt.getOrCreateDataTag(stack).setFloat(TAG_SHIELD, MathHelper.clamp(amount, 0F, getShieldCapacity()));
         }
 
         @Override
         public float getEntropy() {
-            return OptUtils.stackTag(stack).map(t -> t.getFloat(TAG_ENTROPY)).orElse(0F);
+            final NBTTagCompound tag = ItemHelperKt.getDataTagOrNull(stack);
+            return tag != null ? tag.getFloat(TAG_ENTROPY) : 0F;
         }
 
         @Override
@@ -133,7 +143,7 @@ public class ArmourTraitEvolved extends StackableArmourTrait implements Energeti
 
         @Override
         public void setEntropy(float amount) {
-            ItemUtils.getOrCreateTag(stack).setFloat(TAG_ENTROPY, MathUtils.clamp(amount, 0F, 100F));
+            ItemHelperKt.getOrCreateDataTag(stack).setFloat(TAG_ENTROPY, MathHelper.clamp(amount, 0F, 100F));
         }
 
         @Override

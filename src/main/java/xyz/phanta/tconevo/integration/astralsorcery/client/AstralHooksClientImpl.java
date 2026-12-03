@@ -10,9 +10,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.EntityEquipmentSlot;
 import net.minecraft.nbt.NBTTagCompound;
 import xyz.phanta.tconevo.integration.astralsorcery.AstralHooksImpl;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
-@Reflected
 public class AstralHooksClientImpl extends AstralHooksImpl {
 
     @SuppressWarnings("unchecked")

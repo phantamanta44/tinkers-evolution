@@ -9,9 +9,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.Constants;
 import slimeknights.tconstruct.library.modifiers.IToolMod;
+import st.evening.mc.overture.attributes.OvertureAttributes;
 import xyz.phanta.tconevo.TconEvoConfig;
 import xyz.phanta.tconevo.constant.NameConst;
-import xyz.phanta.tconevo.init.TconEvoEntityAttrs;
 import xyz.phanta.tconevo.util.ArmourAttributeId;
 import xyz.phanta.tconevo.util.ToolUtils;
 
@@ -35,7 +35,7 @@ public class ArmourTraitUltradense extends AbstractArmorTrait {
     @Override
     public void getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack, Multimap<String, AttributeModifier> attributeMap) {
         if (slot == EntityLiving.getSlotForItemStack(stack)) {
-            attributeMap.put(TconEvoEntityAttrs.DAMAGE_TAKEN.getName(), new AttributeModifier(
+            attributeMap.put(OvertureAttributes.INSTANCE.getDefns().getDamageTaken().getName(), new AttributeModifier(
                     ATTR_DAMAGE_TAKEN.getId(slot), "Ultradense Damage Reduction",
                     -TconEvoConfig.moduleProjectE.ultradenseDamageReduction,
                     Constants.AttributeModifierOperation.ADD_MULTIPLE));
@@ -44,7 +44,7 @@ public class ArmourTraitUltradense extends AbstractArmorTrait {
 
     @Override
     public List<String> getExtraInfo(ItemStack tool, NBTTagCompound modifierTag) {
-        return ToolUtils.formatExtraInfoPercent(identifier, (float)TconEvoConfig.moduleProjectE.ultradenseDamageReduction);
+        return ToolUtils.formatExtraInfoPercent(identifier, (float) TconEvoConfig.moduleProjectE.ultradenseDamageReduction);
     }
 
 }

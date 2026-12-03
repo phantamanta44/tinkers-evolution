@@ -5,11 +5,9 @@ import mekanism.generators.common.block.states.BlockStateGenerator;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import xyz.phanta.tconevo.trait.ModifierPhotovoltaic;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 
 import java.util.Optional;
 
-@Reflected
 public class MekanismGensHooksImpl extends MekanismGensHooks {
 
     @Override

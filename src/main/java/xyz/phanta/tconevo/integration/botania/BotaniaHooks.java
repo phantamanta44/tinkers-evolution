@@ -41,11 +41,6 @@ public abstract class BotaniaHooks implements IntegrationHooks {
     public static class Noop extends BotaniaHooks {
 
         @Override
-        public void doRegistration() {
-            new ItemManaGiver();
-        }
-
-        @Override
         public Optional<ItemStack> getItemAncientWillAhrim() {
             return Optional.empty();
         }

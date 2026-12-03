@@ -1,6 +1,5 @@
 package xyz.phanta.tconevo.init;
 
-import io.github.phantamanta44.libnine.InitMe;
 import slimeknights.tconstruct.library.materials.Material;
 import slimeknights.tconstruct.library.utils.HarvestLevels;
 import slimeknights.tconstruct.tools.TinkerMaterials;
@@ -44,7 +43,7 @@ public class TconEvoMaterials {
     // ender io
     public static Material REDSTONE_ALLOY, ELECTRICAL_STEEL, PULSATING_IRON, CONDUCTIVE_IRON,
             ENERGETIC_ALLOY, ENERGETIC_SILVER, VIBRANT_ALLOY, VIVID_ALLOY, CRYSTALLINE_ALLOY, MELODIC_ALLOY, SOULARIUM,
-            /*DARK_STEEL, END_STEEL, STELLAR_ALLOY,*/ ENDER_CRYSTAL, PULSATING_CRYSTAL, VIBRANT_CRYSTAL, WEATHER_CRYSTAL;
+    /*DARK_STEEL, END_STEEL, STELLAR_ALLOY,*/ ENDER_CRYSTAL, PULSATING_CRYSTAL, VIBRANT_CRYSTAL, WEATHER_CRYSTAL;
     // environmental tech
     public static Material LITHERITE, ERODIUM, KYRONITE, PLADIUM, IONITE, AETHIUM, LONSDALEITE, MICA;
     // forestry
@@ -66,7 +65,6 @@ public class TconEvoMaterials {
     // thermal series
     public static Material TIN, ALUMINIUM, NICKEL, PLATINUM, INVAR, CONSTANTAN, SIGNALUM, LUMIUM, ENDERIUM;
 
-    @InitMe
     public static void init() {
         // tinkers' construct
         TinkerMaterials.stone.addStats(new MagicMaterialStats(120, 1F, 0.25F, HarvestLevels.IRON));

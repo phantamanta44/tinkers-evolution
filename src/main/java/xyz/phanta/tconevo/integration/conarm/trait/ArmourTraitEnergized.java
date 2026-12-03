@@ -1,11 +1,9 @@
 package xyz.phanta.tconevo.integration.conarm.trait;
 
-import io.github.phantamanta44.libnine.capability.provider.CapabilityBroker;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.DamageSource;
 import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.energy.CapabilityEnergy;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
@@ -25,8 +23,7 @@ public class ArmourTraitEnergized extends StackableArmourTrait implements Energe
     public ArmourTraitEnergized(int level) {
         super(NameConst.TRAIT_ENERGIZED, TraitEnergized.COLOUR, 2, level);
         if (level == 1) {
-            TconEvoMod.PROXY.getToolCapHandler().addModifierCap(NameConst.ARMOUR_TRAIT_ENERGIZED,
-                    s -> new CapabilityBroker().with(CapabilityEnergy.ENERGY, new EnergizedArmourEnergyStore(s)));
+            TconEvoMod.PROXY.getToolCapHandler().addModifierCap(NameConst.ARMOUR_TRAIT_ENERGIZED, EnergizedArmourEnergyStore::new);
         }
         MinecraftForge.EVENT_BUS.register(this);
     }

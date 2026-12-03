@@ -1,10 +1,10 @@
 package xyz.phanta.tconevo.util;
 
-import io.github.phantamanta44.libnine.util.helper.MirrorUtils;
 import it.unimi.dsi.fastutil.objects.Object2ObjectLinkedOpenHashMap;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fml.common.FMLCommonHandler;
 import net.minecraftforge.fml.common.ModContainer;
+import org.jspecify.annotations.Nullable;
 import slimeknights.mantle.util.RecipeMatch;
 import slimeknights.mantle.util.RecipeMatchRegistry;
 import slimeknights.tconstruct.library.TinkerRegistry;
@@ -17,7 +17,8 @@ import slimeknights.tconstruct.library.tinkering.TinkersItem;
 import slimeknights.tconstruct.library.traits.ITrait;
 import xyz.phanta.tconevo.TconEvoMod;
 
-import javax.annotation.Nullable;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -28,34 +29,51 @@ import java.util.Set;
 
 public class TconReflect {
 
-    private static final Map<String, ModContainer> materialRegisteredByMod = MirrorUtils
-            .<Map<String, ModContainer>>reflectField(TinkerRegistry.class, "materialRegisteredByMod").get(null);
-    private static final Map<String, Map<String, ModContainer>> statRegisteredByMod = MirrorUtils
-            .<Map<String, Map<String, ModContainer>>>reflectField(TinkerRegistry.class, "statRegisteredByMod").get(null);
-    private static final Map<String, Map<String, ModContainer>> traitRegisteredByMod = MirrorUtils
-            .<Map<String, Map<String, ModContainer>>>reflectField(TinkerRegistry.class, "traitRegisteredByMod").get(null);
-    private static final Map<String, Material> materials = MirrorUtils
-            .<Map<String, Material>>reflectField(TinkerRegistry.class, "materials").get(null);
-    private static final List<MeltingRecipe> meltingRegistry = MirrorUtils
-            .<List<MeltingRecipe>>reflectField(TinkerRegistry.class, "meltingRegistry").get(null);
-    private static final List<ICastingRecipe> tableCastRegistry = MirrorUtils
-            .<List<ICastingRecipe>>reflectField(TinkerRegistry.class, "tableCastRegistry").get(null);
-    private static final List<ICastingRecipe> basinCastRegistry = MirrorUtils
-            .<List<ICastingRecipe>>reflectField(TinkerRegistry.class, "basinCastRegistry").get(null);
-    private static final List<AlloyRecipe> alloyRegistry = MirrorUtils
-            .<List<AlloyRecipe>>reflectField(TinkerRegistry.class, "alloyRegistry").get(null);
-    private static final Set<String> cancelledMaterials = MirrorUtils
-            .<Set<String>>reflectField(TinkerRegistry.class, "cancelledMaterials").get(null);
+    private static final Map<String, ModContainer> materialRegisteredByMod = getFieldValue(TinkerRegistry.class, "materialRegisteredByMod");
+    private static final Map<String, Map<String, ModContainer>> statRegisteredByMod = getFieldValue(TinkerRegistry.class, "statRegisteredByMod");
+    private static final Map<String, Map<String, ModContainer>> traitRegisteredByMod = getFieldValue(TinkerRegistry.class, "traitRegisteredByMod");
+    private static final Map<String, Material> materials = getFieldValue(TinkerRegistry.class, "materials");
+    private static final List<MeltingRecipe> meltingRegistry = getFieldValue(TinkerRegistry.class, "meltingRegistry");
+    private static final List<ICastingRecipe> tableCastRegistry = getFieldValue(TinkerRegistry.class, "tableCastRegistry");
+    private static final List<ICastingRecipe> basinCastRegistry = getFieldValue(TinkerRegistry.class, "basinCastRegistry");
+    private static final List<AlloyRecipe> alloyRegistry = getFieldValue(TinkerRegistry.class, "alloyRegistry");
+    private static final Set<String> cancelledMaterials = getFieldValue(TinkerRegistry.class, "cancelledMaterials");
 
-    private static final MirrorUtils.IField<PriorityQueue<RecipeMatch>> fRecipeMatchRecipe_items = MirrorUtils
-            .reflectField(RecipeMatchRegistry.class, "items");
-    private static final MirrorUtils.IField<List<ItemStack>> fOredict_oredictEntry = MirrorUtils
-            .reflectField(RecipeMatch.Oredict.class, "oredictEntry");
-    private static final MirrorUtils.IField<Map<String, List<ITrait>>> fMaterial_traits = MirrorUtils
-            .reflectField(Material.class, "traits");
+    private static final Field fRecipeMatchRecipe_items = getField(RecipeMatchRegistry.class, "items");
+    private static final Field fOredict_oredictEntry = getField(RecipeMatch.Oredict.class, "oredictEntry");
+    private static final Field fMaterial_traits = getField(Material.class, "traits");
 
-    private static final MirrorUtils.IMethod<Category[]> mTinkersItem_getCategories = MirrorUtils
-            .reflectMethod(TinkersItem.class, "getCategories");
+    private static final Method mTinkersItem_getCategories = getMethod(TinkersItem.class, "getCategories");
+
+    @SuppressWarnings("unchecked")
+    private static <T> T getFieldValue(final Class<?> owner, final String name) {
+        final Field field = getField(owner, name);
+        try {
+            return (T) field.get(null);
+        } catch (final Exception e) {
+            throw new IllegalStateException("Failed to read TCon field: " + field, e);
+        }
+    }
+
+    private static Field getField(final Class<?> owner, final String name) {
+        try {
+            final Field field = owner.getDeclaredField(name);
+            field.setAccessible(true);
+            return field;
+        } catch (final Exception e) {
+            throw new IllegalStateException("Failed to reflect TCon field: " + name, e);
+        }
+    }
+
+    private static Method getMethod(final Class<?> owner, final String name) {
+        try {
+            final Method method = owner.getDeclaredMethod(name);
+            method.setAccessible(true);
+            return method;
+        } catch (final Exception e) {
+            throw new IllegalStateException("Failed to reflect TCon method: " + name, e);
+        }
+    }
 
     public static void overrideMaterialOwnerMod(Material material, Object modObj) {
         materialRegisteredByMod.put(material.identifier, FMLCommonHandler.instance().findContainerFor(modObj));
@@ -117,20 +135,39 @@ public class TconReflect {
         return alloyRegistry.listIterator();
     }
 
+    @SuppressWarnings("unchecked")
     public static PriorityQueue<RecipeMatch> getItems(RecipeMatchRegistry recipeRegistry) {
-        return fRecipeMatchRecipe_items.get(recipeRegistry);
+        try {
+            return (PriorityQueue<RecipeMatch>) fRecipeMatchRecipe_items.get(recipeRegistry);
+        } catch (final Exception e) {
+            throw new IllegalStateException("Failed to read TCon field: " + fRecipeMatchRecipe_items, e);
+        }
     }
 
+    @SuppressWarnings("unchecked")
     public static List<ItemStack> getOreEntries(RecipeMatch.Oredict recipeMatch) {
-        return fOredict_oredictEntry.get(recipeMatch);
+        try {
+            return (List<ItemStack>) fOredict_oredictEntry.get(recipeMatch);
+        } catch (final Exception e) {
+            throw new IllegalStateException("Failed to read TCon field: " + fOredict_oredictEntry, e);
+        }
     }
 
+    @SuppressWarnings("unchecked")
     public static Map<String, List<ITrait>> getTraits(Material material) {
-        return fMaterial_traits.get(material);
+        try {
+            return (Map<String, List<ITrait>>) fMaterial_traits.get(material);
+        } catch (final Exception e) {
+            throw new IllegalStateException("Failed to read TCon field: " + fMaterial_traits, e);
+        }
     }
 
     public static Category[] getCategories(TinkersItem item) {
-        return mTinkersItem_getCategories.invoke(item);
+        try {
+            return (Category[]) mTinkersItem_getCategories.invoke(item);
+        } catch (final Exception e) {
+            throw new IllegalStateException("Failed to invoke TCon method: " + mTinkersItem_getCategories, e);
+        }
     }
 
 }

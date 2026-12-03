@@ -16,12 +16,7 @@ import com.brandon3055.draconicevolution.lib.DEDamageSources;
 import com.brandon3055.draconicevolution.magic.EnchantmentReaper;
 import com.brandon3055.draconicevolution.network.PacketShieldHit;
 import com.google.common.collect.Sets;
-import io.github.phantamanta44.libnine.util.helper.ItemUtils;
-import io.github.phantamanta44.libnine.util.helper.OptUtils;
-import io.github.phantamanta44.libnine.util.math.MathUtils;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
-import io.github.phantamanta44.libnine.util.tuple.IPair;
-import io.github.phantamanta44.libnine.util.world.WorldUtils;
+import kotlin.Pair;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
@@ -32,13 +27,17 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.network.NetworkRegistry;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.modifiers.Modifier;
+import st.evening.mc.prelude.api.util.game.InvHelper;
+import st.evening.mc.prelude.api.util.game.ItemHelperKt;
 import xyz.phanta.tconevo.constant.NameConst;
 import xyz.phanta.tconevo.init.TconEvoItems;
 import xyz.phanta.tconevo.init.TconEvoTraits;
@@ -46,11 +45,9 @@ import xyz.phanta.tconevo.item.ItemMaterial;
 import xyz.phanta.tconevo.item.ItemMetal;
 import xyz.phanta.tconevo.util.ToolUtils;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
 import java.util.Set;
 
-@Reflected
 public class DraconicHooksImpl extends DraconicHooks {
 
     // borrowed from astral sorcery's ModIntegrationDraconicEvolution
@@ -165,7 +162,7 @@ public class DraconicHooksImpl extends DraconicHooks {
         if (!(attacker instanceof EntityPlayer) || !isEligibleForReaper(victim)) {
             return;
         }
-        ItemStack weapon = ToolUtils.getAttackerWeapon(dmgSrc, (EntityPlayer)attacker);
+        ItemStack weapon = ToolUtils.getAttackerWeapon(dmgSrc, (EntityPlayer) attacker);
         if (weapon.isEmpty()) {
             return;
         }
@@ -174,10 +171,11 @@ public class DraconicHooksImpl extends DraconicHooks {
             return;
         }
         int baseOdds = (victim instanceof EntityAnimal) ? DEConfig.passiveSoulDropChance : DEConfig.soulDropChance;
-        if (victim.world.rand.nextInt(Math.max(baseOdds / reapLevel, 1)) == 0) {
-            WorldUtils.dropItem(victim.world, victim.getPositionVector(), DEFeatures.mobSoul.getSoulFromEntity(victim, false));
-            Achievements.triggerAchievement((EntityPlayer)attacker, "draconicevolution.soul");
-        }
+        if (victim.world.rand.nextInt(Math.max(baseOdds / reapLevel, 1)) != 0) return;
+        final ItemStack soul = DEFeatures.mobSoul.getSoulFromEntity(victim, false);
+        if (soul.isEmpty()) return;
+        InvHelper.INSTANCE.dropItem(soul, victim.world, victim.getPositionVector());
+        Achievements.triggerAchievement((EntityPlayer) attacker, "draconicevolution.soul");
     }
 
     // adapted from DEEventHandler#isValidEntity
@@ -212,18 +210,19 @@ public class DraconicHooksImpl extends DraconicHooks {
 
     @Override
     public boolean isShieldEnabled(EntityPlayer player) {
-        return OptUtils.capability(player, ShieldStateProvider.PLAYER_CAP).map(IShieldState::getShieldState).orElse(true);
+        final IShieldState shieldState = player.getCapability(ShieldStateProvider.PLAYER_CAP, null);
+        return shieldState != null && shieldState.getShieldState();
     }
 
     @Nullable
     @Override
-    public IPair<Float, Float> applyShieldDamageModifiers(EntityPlayer victim, EntityPlayer attacker,
-                                                          float shieldPoints, float damage) {
+    public Pair<Float, Float> applyShieldDamageModifiers(EntityPlayer victim, EntityPlayer attacker,
+                                                         float shieldPoints, float damage) {
         if (ModHelper.isHoldingAvaritiaSword(attacker)) {
             victim.hurtResistantTime = 0;
-            return IPair.of(Math.max(damage, 300F), 0F);
+            return new Pair<>(Math.max(damage, 300F), 0F);
         } else if (ModHelper.isHoldingBedrockSword(attacker)) {
-            return IPair.of(Math.max(damage, Math.min(50F, shieldPoints)), 10F);
+            return new Pair<>(Math.max(damage, Math.min(50F, shieldPoints)), 10F);
         } else {
             return null;
         }
@@ -232,7 +231,7 @@ public class DraconicHooksImpl extends DraconicHooks {
     @Override
     public boolean inflictEntropy(ItemStack stack, float amount) {
         if (stack.getItem() instanceof ICustomArmor) {
-            NBTTagCompound tag = ItemUtils.getOrCreateTag(stack);
+            final NBTTagCompound tag = ItemHelperKt.getOrCreateDataTag(stack);
             tag.setFloat("ShieldEntropy", Math.min(tag.getFloat("ShieldEntropy") + amount, 100F));
             return true;
         }
@@ -242,9 +241,9 @@ public class DraconicHooksImpl extends DraconicHooks {
     @Override
     public int burnArmourEnergy(ItemStack stack, float fraction, int minBurn, int maxBurn) {
         if (stack.getItem() instanceof WyvernArmor) {
-            WyvernArmor armourItem = (WyvernArmor)stack.getItem();
+            WyvernArmor armourItem = (WyvernArmor) stack.getItem();
             int stored = armourItem.getEnergyStored(stack);
-            int burned = Math.min(MathUtils.clamp((int)Math.ceil(stored * fraction), minBurn, maxBurn), stored);
+            int burned = Math.min(MathHelper.clamp((int) Math.ceil(stored * fraction), minBurn, maxBurn), stored);
             armourItem.modifyEnergy(stack, -burned);
             return burned;
         }

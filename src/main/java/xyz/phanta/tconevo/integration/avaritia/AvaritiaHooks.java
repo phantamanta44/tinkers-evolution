@@ -9,6 +9,7 @@ import net.minecraft.util.text.TextFormatting;
 import net.minecraftforge.common.model.TRSRTransformation;
 import net.minecraftforge.fml.relauncher.Side;
 import net.minecraftforge.fml.relauncher.SideOnly;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.client.model.MaterialModel;
 import slimeknights.tconstruct.library.client.model.ModifierModel;
 import slimeknights.tconstruct.library.client.model.ToolModel;
@@ -16,7 +17,6 @@ import slimeknights.tconstruct.library.client.model.format.AmmoPosition;
 import slimeknights.tconstruct.library.client.model.format.ToolModelOverride;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
-import javax.annotation.Nullable;
 import java.util.List;
 import java.util.Optional;
 

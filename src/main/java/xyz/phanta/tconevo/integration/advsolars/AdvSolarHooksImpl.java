@@ -4,7 +4,6 @@ import com.chocohead.advsolar.tiles.TileEntityAdvancedSolar;
 import com.chocohead.advsolar.tiles.TileEntityHybridSolar;
 import com.chocohead.advsolar.tiles.TileEntityQuantumSolar;
 import com.chocohead.advsolar.tiles.TileEntityUltimateHybridSolar;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -13,13 +12,12 @@ import net.minecraftforge.fml.common.event.FMLInitializationEvent;
 import net.minecraftforge.fml.common.event.FMLPostInitializationEvent;
 import net.minecraftforge.fml.common.registry.ForgeRegistries;
 import net.minecraftforge.oredict.OreDictionary;
+import org.jspecify.annotations.Nullable;
 import xyz.phanta.tconevo.capability.PowerWrapper;
 import xyz.phanta.tconevo.trait.ModifierPhotovoltaic;
 
-import javax.annotation.Nullable;
 import java.util.Optional;
 
-@Reflected
 public class AdvSolarHooksImpl extends AdvSolarHooks {
 
     @Nullable

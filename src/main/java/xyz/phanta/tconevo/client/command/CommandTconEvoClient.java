@@ -8,10 +8,10 @@ import net.minecraft.command.WrongUsageException;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.util.math.BlockPos;
+import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.tools.IToolPart;
 import xyz.phanta.tconevo.client.gui.GuiPreviewMaterialRender;
 
-import javax.annotation.Nullable;
 import java.util.Collections;
 import java.util.List;
 

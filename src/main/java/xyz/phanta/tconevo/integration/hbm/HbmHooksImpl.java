@@ -2,7 +2,6 @@ package xyz.phanta.tconevo.integration.hbm;
 
 import com.hbm.inventory.ChemplantRecipes;
 import com.hbm.inventory.RecipesCommon;
-import io.github.phantamanta44.libnine.util.nullity.Reflected;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
@@ -13,7 +12,6 @@ import xyz.phanta.tconevo.init.TconEvoItems;
 import xyz.phanta.tconevo.init.TconEvoMaterials;
 import xyz.phanta.tconevo.item.ItemMaterial;
 
-@Reflected
 public class HbmHooksImpl extends HbmHooks {
 
     public static final int CHEMPLANT_RECIPE_ID_UU_METAL = 1540;
