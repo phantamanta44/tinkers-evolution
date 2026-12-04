@@ -1,0 +1,34 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "type": {
+      "wyvern_metal": {
+        "model": "tconevo:metal_block/wyvern_metal"
+      },
+      "draconic_metal": {
+        "model": "tconevo:metal_block/draconic_metal"
+      },
+      "chaotic_metal": {
+        "model": "tconevo:metal_block/chaotic_metal"
+      },
+      "essence_metal": {
+        "model": "tconevo:metal_block/essence_metal"
+      },
+      "primal_metal": {
+        "model": "tconevo:metal_block/primal_metal"
+      },
+      "bound_metal": {
+        "model": "tconevo:metal_block/bound_metal"
+      },
+      "sentient_metal": {
+        "model": "tconevo:metal_block/sentient_metal"
+      },
+      "energetic_metal": {
+        "model": "tconevo:metal_block/energetic_metal"
+      },
+      "universal_metal": {
+        "model": "tconevo:metal_block/universal_metal"
+      }
+    }
+  }
+}

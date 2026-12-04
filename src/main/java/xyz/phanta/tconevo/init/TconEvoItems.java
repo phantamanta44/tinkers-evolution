@@ -3,10 +3,13 @@ package xyz.phanta.tconevo.init;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.client.event.ModelRegistryEvent;
 import net.minecraftforge.event.RegistryEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.registry.GameRegistry;
+import net.minecraftforge.fml.relauncher.Side;
+import net.minecraftforge.fml.relauncher.SideOnly;
 import net.minecraftforge.registries.IForgeRegistry;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.materials.Material;
@@ -63,6 +66,14 @@ public class TconEvoItems {
 
         // uh
         reg.register(BotaniaIntItems.MANA_GIVER);
+    }
+
+    @SideOnly(Side.CLIENT)
+    @SubscribeEvent
+    public static void onRegisterModels(final ModelRegistryEvent event) {
+        MATERIAL.registerItemModels();
+        METAL.registerItemModels();
+        EDIBLE.registerItemModels();
     }
 
     public static void registerToolForging() {

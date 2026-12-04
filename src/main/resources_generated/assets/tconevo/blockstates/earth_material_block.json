@@ -1,0 +1,10 @@
+{
+  "forge_marker": 1,
+  "variants": {
+    "type": {
+      "pink_slimy_mud": {
+        "model": "tconevo:earth_material_block/pink_slimy_mud"
+      }
+    }
+  }
+}

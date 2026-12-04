@@ -10,6 +10,11 @@ public class ItemMaterial extends PrefabItemEnum<ItemMaterial.Type> {
         super(Type.class);
     }
 
+    @Override
+    public String getTranslationKey(final ItemStack stack) { // libnine behaviour for backwards-compatibility
+        return super.getTranslationKey() + stack.getMetadata();
+    }
+
     public enum Type {
 
         COALESCENCE_MATRIX, PINK_SLIME_CRYSTAL, ARTIFACT_UNSEALER, WIDE_LENS;

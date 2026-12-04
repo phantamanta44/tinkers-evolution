@@ -20,6 +20,11 @@ public class ItemMetal extends PrefabItemEnum2<ItemMetal.Type, ItemMetal.Form> {
         super(Type.class, Form.class);
     }
 
+    @Override
+    public String getTranslationKey(final ItemStack stack) { // libnine behaviour for backwards-compatibility
+        return super.getTranslationKey() + stack.getMetadata();
+    }
+
     public enum Type implements IStringSerializable {
 
         WYVERN_METAL("WyvernMetal", DraconicHooks.MOD_ID),

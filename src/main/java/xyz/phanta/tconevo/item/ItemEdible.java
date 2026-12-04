@@ -66,6 +66,11 @@ public class ItemEdible extends PrefabItemEnum<ItemEdible.Type> {
         return stack;
     }
 
+    @Override
+    public String getTranslationKey(final ItemStack stack) { // libnine behaviour for backwards-compatibility
+        return super.getTranslationKey() + stack.getMetadata();
+    }
+
     public enum Type {
 
         MEAT_INGOT_RAW(3, 0.6667F, false) {

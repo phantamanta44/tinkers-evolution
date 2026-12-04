@@ -63,7 +63,8 @@ repositories {
     }
 }
 
-dependencies { // THE BEAST
+dependencies {
+    // THE BEAST
     @Suppress("UNCHECKED_CAST")
     fun <T> deobf(depSpec: T): T = rfg.deobf(depSpec) as T
 
@@ -259,4 +260,16 @@ val checkCrossContamination: TaskProvider<*> = tasks.register<CheckCrossContamin
 
 tasks.check {
     dependsOn(checkCrossContamination)
+}
+
+/*
+ * Build
+ */
+
+sourceSets {
+    main {
+        resources {
+            srcDir("src/main/resources_generated") // TODO should probably run the autogen scripts in the build process
+        }
+    }
 }
