@@ -10,13 +10,14 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import st.evening.mc.prelude.api.util.math.MathsHelper;
 import st.evening.mc.prelude.api.util.render.RenderingHelper;
+import st.evening.mc.prelude.api.util.render.gui.GuiRenderHelper;
 import xyz.phanta.tconevo.TconEvoConsts;
 import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 
 public class ParticleGlimmer extends Particle implements DelayedRenderHandler.Renderer {
 
     private static final ResourceLocation GLIMMER_TEXTURE = new ResourceLocation(TconEvoConsts.MOD_ID, "textures/fx/glimmer.png");
-    private static final float SCALE = 0.1F;
+    private static final float RADIUS = 0.07F;
 
     private final double motionModifier;
 
@@ -76,11 +77,16 @@ public class ParticleGlimmer extends Particle implements DelayedRenderHandler.Re
         final float prevLightmapY = OpenGlHelper.lastBrightnessY;
         RenderingHelper.INSTANCE.setLightmapCoords(0F, 240F * a);
         Minecraft.getMinecraft().renderEngine.bindTexture(GLIMMER_TEXTURE);
-//        RenderUtils.renderWorldOrtho( // FIXME
-//                prevPosX + partialTicks * (posX - prevPosX) - interpPosX,
-//                prevPosY + partialTicks * (posY - prevPosY) - interpPosY,
-//                prevPosZ + partialTicks * (posZ - prevPosZ) - interpPosZ,
-//                SCALE, SCALE, particleAngle);
+
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(
+                prevPosX + partialTicks * (posX - prevPosX) - interpPosX,
+                prevPosY + partialTicks * (posY - prevPosY) - interpPosY,
+                prevPosZ + partialTicks * (posZ - prevPosZ) - interpPosZ);
+        RenderingHelper.INSTANCE.rotateBillboard();
+        GuiRenderHelper.INSTANCE.drawTexturedQuad(-RADIUS, -RADIUS, RADIUS, RADIUS, 0D, 0D, 1D, 1D);
+        GlStateManager.popMatrix();
+
         RenderingHelper.INSTANCE.setLightmapCoords(prevLightmapX, prevLightmapY);
         GlStateManager.color(1F, 1F, 1F, 1F);
     }

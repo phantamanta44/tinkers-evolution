@@ -6,9 +6,10 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.util.ResourceLocation;
 import org.jspecify.annotations.Nullable;
+import st.evening.mc.prelude.api.util.math.MathsHelper;
 import st.evening.mc.prelude.api.util.render.RenderingHelper;
+import st.evening.mc.prelude.api.util.render.gui.GuiRenderHelper;
 import xyz.phanta.tconevo.TconEvoConsts;
-import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 import xyz.phanta.tconevo.entity.EntityMagicMissile;
 
@@ -24,29 +25,9 @@ public class RenderMagicMissile extends Render<EntityMagicMissile> {
     }
 
     @Override
-    public void doRender(EntityMagicMissile entity, double x, double y, double z, float entityYaw, float partialTicks) {
-        DelayedRenderHandler.INSTANCE.enqueueDelayedRender(new DelayedRender(entity, x, y, z));
-    }
-
-    @Nullable
-    @Override
-    protected ResourceLocation getEntityTexture(EntityMagicMissile entity) {
-        return null;
-    }
-
-    private class DelayedRender implements DelayedRenderHandler.Renderer {
-        private final EntityMagicMissile entity;
-        private final double x, y, z;
-
-        DelayedRender(final EntityMagicMissile entity, final double x, final double y, final double z) {
-            this.entity = entity;
-            this.x = x;
-            this.y = y;
-            this.z = z;
-        }
-
-        @Override
-        public void doDelayedRender(final float partialTicks) {
+    public void doRender(final EntityMagicMissile entity, final double x, final double y, final double z,
+                         final float entityYaw, final float unused) {
+        DelayedRenderHandler.INSTANCE.enqueueDelayedRender(partialTicks -> {
             bindTexture(TEX_MAGIC_MISSILE);
             final float prevLightmapX = OpenGlHelper.lastBrightnessX;
             final float prevLightmapY = OpenGlHelper.lastBrightnessY;
@@ -54,11 +35,26 @@ public class RenderMagicMissile extends Render<EntityMagicMissile> {
             GlStateManager.blendFunc(
                     GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE_MINUS_SRC_ALPHA);
             RenderingHelper.INSTANCE.setColourRgb(entity.getColour(), 1F);
-//            RenderUtils.renderWorldOrtho(x, y + 0.25D, z, 0.5F, 0.5F, (entity.ticksExisted + partialTicks) / 4F); // FIXME
+
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(x, y, z);
+            RenderingHelper.INSTANCE.rotateBillboard();
+            GlStateManager.rotate(
+                    entity.getRenderSpinOffset() + (entity.ticksExisted + partialTicks) * (45F / MathsHelper.PI_F),
+                    0F, 0F, 1F);
+            GuiRenderHelper.INSTANCE.drawTexturedQuad(-0.5D, -0.5D, 0.5D, 0.5D, 0D, 0D, 1D, 1D);
+            GlStateManager.popMatrix();
+
             GlStateManager.color(1F, 1F, 1F, 1F);
             GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
             RenderingHelper.INSTANCE.setLightmapCoords(prevLightmapX, prevLightmapY);
-        }
+        });
+    }
+
+    @Nullable
+    @Override
+    protected ResourceLocation getEntityTexture(EntityMagicMissile entity) {
+        return null;
     }
 
 }

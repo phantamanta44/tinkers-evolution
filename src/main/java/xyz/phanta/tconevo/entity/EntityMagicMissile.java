@@ -32,6 +32,8 @@ public class EntityMagicMissile extends EntityProjectileBase {
 
     public static final DataParameter<Integer> COLOUR = EntityDataManager.createKey(EntityMagicMissile.class, DataSerializers.VARINT);
 
+    private final float renderSpinOffset = fxRand.nextFloat() * 360F;
+
     public EntityMagicMissile(World world, EntityLivingBase shooter, Vec3d dir, float velocity, ItemStack weapon) {
         super(world, shooter.posX, shooter.posY + shooter.getEyeHeight(), shooter.posZ);
         this.shootingEntity = shooter;
@@ -65,6 +67,10 @@ public class EntityMagicMissile extends EntityProjectileBase {
 
     public void setColour(int colour) {
         dataManager.set(COLOUR, colour);
+    }
+
+    public float getRenderSpinOffset() {
+        return renderSpinOffset;
     }
 
     @Override
@@ -154,7 +160,7 @@ public class EntityMagicMissile extends EntityProjectileBase {
         final ParticleManager fx = Minecraft.getMinecraft().effectRenderer;
         for (int i = 0; i < 8; i++) {
             final double px = x + fxRand.nextGaussian() * 0.2D;
-            final double py = y + 0.25D + fxRand.nextGaussian() * 0.2D;
+            final double py = y + fxRand.nextGaussian() * 0.2D;
             final double pz = z + fxRand.nextGaussian() * 0.2D;
             fx.addEffect(new ParticleGlimmer(
                     world, px, py, pz, (px - x) * 0.4D, (py - y) * 0.4D, (pz - z) * 0.4D, r, g, b, 12));

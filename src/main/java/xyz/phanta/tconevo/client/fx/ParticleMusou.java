@@ -10,15 +10,15 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import st.evening.mc.prelude.api.util.math.MathsHelper;
 import st.evening.mc.prelude.api.util.render.RenderingHelper;
+import st.evening.mc.prelude.api.util.render.gui.GuiRenderHelper;
 import xyz.phanta.tconevo.TconEvoConsts;
-import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.client.handler.DelayedRenderHandler;
 
 public class ParticleMusou extends Particle implements DelayedRenderHandler.Renderer {
 
     private static final ResourceLocation SLASH_TEXTURE = new ResourceLocation(TconEvoConsts.MOD_ID, "textures/fx/slash.png");
     private static final int MAX_AGE = 12;
-    private static final float DV = 1F / 6F;
+    private static final double DV = 1F / 6F;
 
     private final boolean noDepth;
 
@@ -67,19 +67,20 @@ public class ParticleMusou extends Particle implements DelayedRenderHandler.Rend
 
         Minecraft.getMinecraft().renderEngine.bindTexture(SLASH_TEXTURE);
         final float sqrtScaleFactor = 1.2F - a * 0.2F;
-        final float scale = particleScale * sqrtScaleFactor * sqrtScaleFactor;
-        @SuppressWarnings("IntegerDivisionInFloatingPointContext") final float v = DV * (particleAge / 2);
+        final double radius = particleScale * (sqrtScaleFactor * sqrtScaleFactor);
+        @SuppressWarnings("IntegerDivisionInFloatingPointContext") final double v = DV * (particleAge / 2);
+        GlStateManager.pushMatrix();
+        GlStateManager.translate(posX - interpPosX, posY - interpPosY, posZ - interpPosZ);
+        RenderingHelper.INSTANCE.rotateBillboard();
+        GlStateManager.rotate(particleAngle * MathsHelper.R2D_F, 0F, 0F, 1F);
         if (noDepth) {
             GlStateManager.disableDepth();
-//            RenderUtils.renderWorldOrtho( // FIXME
-//                    posX - interpPosX, posY - interpPosY, posZ - interpPosZ,
-//                    scale, scale, particleAngle, 0F, v, 1F, v + DV);
+            GuiRenderHelper.INSTANCE.drawTexturedQuad(-radius, -radius, radius, radius, 0D, v, 1D, v + DV);
             GlStateManager.enableDepth();
         } else {
-//            RenderUtils.renderWorldOrtho(
-//                    posX - interpPosX, posY - interpPosY, posZ - interpPosZ,
-//                    scale, scale, particleAngle, 0F, v, 1F, v + DV);
+            GuiRenderHelper.INSTANCE.drawTexturedQuad(-radius, -radius, radius, radius, 0D, v, 1D, v + DV);
         }
+        GlStateManager.popMatrix();
 
         RenderingHelper.INSTANCE.setLightmapCoords(prevLightmapX, prevLightmapY);
         GlStateManager.color(1F, 1F, 1F, 1F);
