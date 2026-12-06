@@ -1,5 +1,6 @@
 package xyz.phanta.tconevo.integration.avaritia.client;
 
+import codechicken.lib.render.item.CCRenderItem;
 import codechicken.lib.render.item.IItemRenderer;
 import com.google.common.collect.ImmutableList;
 import morph.avaritia.client.render.item.WrappedItemRenderer;
@@ -17,6 +18,7 @@ import net.minecraft.util.math.BlockPos;
 import net.minecraftforge.client.model.PerspectiveMapWrapper;
 import net.minecraftforge.client.model.SimpleModelState;
 import net.minecraftforge.common.model.IModelState;
+import org.apache.commons.lang3.tuple.Pair;
 import org.jspecify.annotations.Nullable;
 import slimeknights.tconstruct.library.client.model.BakedMaterialModel;
 import slimeknights.tconstruct.library.client.model.MaterialModel;
@@ -29,6 +31,7 @@ import xyz.phanta.tconevo.client.util.DelegatingModel;
 import xyz.phanta.tconevo.client.util.TconReflectClient;
 import xyz.phanta.tconevo.init.TconEvoMaterials;
 
+import javax.vecmath.Matrix4f;
 import java.util.function.Function;
 
 class AvaritiaMaterialModel extends MaterialModel {
@@ -73,6 +76,17 @@ class AvaritiaMaterialModel extends MaterialModel {
         }
 
         @Override
+        public boolean isBuiltInRenderer() {
+            return true;
+        }
+
+        @Override
+        public Pair<? extends IBakedModel, Matrix4f> handlePerspective(final ItemCameraTransforms.TransformType cameraTransformType) {
+            CCRenderItem.notifyTransform(cameraTransformType);
+            return super.handlePerspective(cameraTransformType);
+        }
+
+        @Override
         public IModelState getTransforms() {
             return state;
         }
@@ -81,7 +95,7 @@ class AvaritiaMaterialModel extends MaterialModel {
         public void renderItem(ItemStack stack, ItemCameraTransforms.TransformType transformType) {
             Item item = stack.getItem();
             if (item instanceof IMaterialItem) {
-                Material mat = ((IMaterialItem)item).getMaterial(stack);
+                Material mat = ((IMaterialItem) item).getMaterial(stack);
                 renderUnderlay(stack, transformType, mat);
                 WrappedItemRenderer.renderModel(parent, stack);
                 renderOverlay(stack, transformType, mat);
@@ -101,7 +115,7 @@ class AvaritiaMaterialModel extends MaterialModel {
         @Override
         public IBakedModel getModelByIdentifier(String identifier) {
             return delegateCache.getWrappedDelegate(parent instanceof BakedMaterialModel
-                    ? ((BakedMaterialModel)parent).getModelByIdentifier(identifier) : parent);
+                    ? ((BakedMaterialModel) parent).getModelByIdentifier(identifier) : parent);
         }
 
         @Override
@@ -173,7 +187,7 @@ class AvaritiaMaterialModel extends MaterialModel {
             private static TextureAtlasSprite getCosmicMask(IBakedModel itemModel) {
                 TextureAtlasSprite baseSprite = itemModel.getParticleTexture();
                 if (baseSprite instanceof CosmicMaterialRenderInfo.CosmicTexture) {
-                    return ((CosmicMaterialRenderInfo.CosmicTexture)baseSprite).getMaskTexture();
+                    return ((CosmicMaterialRenderInfo.CosmicTexture) baseSprite).getMaskTexture();
                 }
                 return null;
             }

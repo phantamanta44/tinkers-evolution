@@ -1,5 +1,6 @@
 package xyz.phanta.tconevo.integration.avaritia.client;
 
+import codechicken.lib.render.item.CCRenderItem;
 import codechicken.lib.render.item.IItemRenderer;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
@@ -17,6 +18,7 @@ import net.minecraftforge.client.model.PerspectiveMapWrapper;
 import net.minecraftforge.client.model.SimpleModelState;
 import net.minecraftforge.common.model.IModelState;
 import net.minecraftforge.common.model.TRSRTransformation;
+import org.apache.commons.lang3.tuple.Pair;
 import org.jspecify.annotations.Nullable;
 import slimeknights.mantle.client.model.BakedWrapper;
 import slimeknights.tconstruct.library.client.model.BakedMaterialModel;
@@ -39,6 +41,7 @@ import xyz.phanta.tconevo.client.util.ItemModelCacheKey;
 import xyz.phanta.tconevo.client.util.TconReflectClient;
 import xyz.phanta.tconevo.util.ToolUtils;
 
+import javax.vecmath.Matrix4f;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Set;
@@ -60,7 +63,7 @@ public class AvaritiaToolModel extends ToolModel {
     public IBakedModel bake(IModelState state, VertexFormat format, Function<ResourceLocation, TextureAtlasSprite> bakedTextureGetter) {
         IBakedModel delegate = super.bake(state, format, bakedTextureGetter);
         return new BakedAvaritiaToolModel(delegate, delegate instanceof BakedToolModel
-                ? new SimpleModelState(TconReflectClient.getTransforms((BakedToolModel)delegate)) : state);
+                ? new SimpleModelState(TconReflectClient.getTransforms((BakedToolModel) delegate)) : state);
     }
 
     private static class BakedAvaritiaToolModel extends BakedWrapper.Perspective
@@ -93,6 +96,17 @@ public class AvaritiaToolModel extends ToolModel {
         }
 
         @Override
+        public boolean isBuiltInRenderer() {
+            return true;
+        }
+
+        @Override
+        public Pair<? extends IBakedModel, Matrix4f> handlePerspective(final ItemCameraTransforms.TransformType cameraTransformType) {
+            CCRenderItem.notifyTransform(cameraTransformType);
+            return super.handlePerspective(cameraTransformType);
+        }
+
+        @Override
         public IModelState getTransforms() {
             return state;
         }
@@ -100,7 +114,7 @@ public class AvaritiaToolModel extends ToolModel {
         private PartRenderer getPartRenderer(ItemStack stack) {
             if (cachedPartRenderer == null) {
                 cachedPartRenderer = delegateModel instanceof BakedToolModel
-                        ? new ToolPartRenderer((BakedToolModel)delegateModel, stack)
+                        ? new ToolPartRenderer((BakedToolModel) delegateModel, stack)
                         : new PartRenderer.Noop();
             }
             return cachedPartRenderer;
@@ -127,7 +141,7 @@ public class AvaritiaToolModel extends ToolModel {
                 if (stack != null) {
                     return new BakedAvaritiaToolModel(delegateModel, delegateModel.getOverrides()
                             .handleItemState(delegateModel, stack, delegateCache.getCachedWorld(), delegateCache.getCachedEntity()),
-                            new SimpleModelState(TconReflectClient.getTransforms((BakedToolModel)delegateModel)), delegateCache);
+                            new SimpleModelState(TconReflectClient.getTransforms((BakedToolModel) delegateModel)), delegateCache);
                 }
             }
             return new BakedAvaritiaToolModel(delegateModel, delegateModel, state, delegateCache);
@@ -146,7 +160,7 @@ public class AvaritiaToolModel extends ToolModel {
                 // ...of quads, whereas we want to grab the actual composite model so we can extract the parts
                 // tcon model code does this ridiculous thing where it iterates over the overrides and keeps a variable tracking...
                 // ...the last override that matched. this is equivalent to simply iterating in reverse, so we'll do that instead
-                for (BakedToolModelOverride override : TconReflectClient.getOverrides((BakedToolModel)parent).reverse()) {
+                for (BakedToolModelOverride override : TconReflectClient.getOverrides((BakedToolModel) parent).reverse()) {
                     if (override.matches(stack, world, entity)) {
                         return new ItemModelCacheKey(override.bakedToolModel, stack);
                     }
@@ -200,19 +214,19 @@ public class AvaritiaToolModel extends ToolModel {
                         }
                         IBakedModel matModel = part.getModelByIdentifier(materials.get(i).identifier);
                         if (matModel instanceof AvaritiaMaterialModel.BakedAvaritiaMaterialModel) {
-                            renderablePartModels[i] = (AvaritiaMaterialModel.BakedAvaritiaMaterialModel)matModel;
+                            renderablePartModels[i] = (AvaritiaMaterialModel.BakedAvaritiaMaterialModel) matModel;
                         }
                     }
                 } else {
                     for (int i = 0; i < renderPartCount; i++) {
                         IBakedModel matModel = parts[i].getModelByIdentifier(materials.get(i).identifier);
                         if (matModel instanceof AvaritiaMaterialModel.BakedAvaritiaMaterialModel) {
-                            renderablePartModels[i] = (AvaritiaMaterialModel.BakedAvaritiaMaterialModel)matModel;
+                            renderablePartModels[i] = (AvaritiaMaterialModel.BakedAvaritiaMaterialModel) matModel;
                         }
                     }
                 }
                 if (stack.getItem() instanceof TinkersItem) {
-                    List<PartMaterialType> partItemTypes = ((TinkersItem)stack.getItem()).getRequiredComponents();
+                    List<PartMaterialType> partItemTypes = ((TinkersItem) stack.getItem()).getRequiredComponents();
                     for (int i = 0; i < renderPartCount; i++) {
                         // no need to spend time making a part stack for a part that never gets rendered
                         if (renderablePartModels[i] != null) {

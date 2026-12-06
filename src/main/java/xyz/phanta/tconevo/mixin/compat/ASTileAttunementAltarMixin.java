@@ -1,4 +1,4 @@
-package xyz.phanta.tconevo.mixin;
+package xyz.phanta.tconevo.mixin.compat;
 
 import hellfirepvp.astralsorcery.common.tile.TileAttunementAltar;
 import net.minecraft.item.ItemStack;
@@ -14,12 +14,14 @@ import xyz.phanta.tconevo.init.TconEvoCaps;
 
 import java.util.function.Function;
 
+// a class transformer TransformAstralAttunement also exists; see the comments there for more info
 @Mixin(value = TileAttunementAltar.class, remap = false)
 abstract class ASTileAttunementAltarMixin {
     @Shadow
     @Mutable
     private static @Final Function<ItemStack, Boolean> crystalAcceptor;
 
+    // modifies the predicate used to check whether an item is an attunable crystal or not
     @Inject(
             method = "<clinit>()V",
             at = @At("TAIL")

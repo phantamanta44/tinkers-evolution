@@ -6,29 +6,12 @@ import org.objectweb.asm.ClassVisitor;
 import org.objectweb.asm.ClassWriter;
 import org.objectweb.asm.Opcodes;
 import xyz.phanta.tconevo.coremod.transform.TransformAstralAttunement;
-import xyz.phanta.tconevo.coremod.transform.TransformBreakUnbreakable;
-import xyz.phanta.tconevo.coremod.transform.TransformCaptureDuplicateMaterials;
-import xyz.phanta.tconevo.coremod.transform.TransformCaptureMaterialProperties;
-import xyz.phanta.tconevo.coremod.transform.TransformCustomMaterialRender;
-import xyz.phanta.tconevo.coremod.transform.TransformDisableDamageCutoff;
-import xyz.phanta.tconevo.coremod.transform.TransformFixArmourDamage;
-import xyz.phanta.tconevo.coremod.transform.TransformFixDraconicJei;
-import xyz.phanta.tconevo.coremod.transform.TransformGregTechRecipeCrash;
-import xyz.phanta.tconevo.coremod.transform.TransformImprovedToolBuilding;
-import xyz.phanta.tconevo.coremod.transform.TransformItemStackBar;
-import xyz.phanta.tconevo.coremod.transform.TransformMaterialisConArmCrash;
-import xyz.phanta.tconevo.coremod.transform.TransformModifyMeltSpeed;
-import xyz.phanta.tconevo.coremod.transform.TransformThaumInfusionEnchantment;
-import xyz.phanta.tconevo.coremod.transform.TransformThaumVisDiscount;
-import xyz.phanta.tconevo.coremod.transform.TransformUniquePartTraits;
-import xyz.phanta.tconevo.coremod.transform.TransformUseJeiFancyRender;
 import xyz.phanta.tconevo.coremod.util.SafeClassWriter;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.function.Consumer;
@@ -39,26 +22,11 @@ public class TconEvoClassTransformer implements IClassTransformer {
     private static final Map<String, Transform> TRANSFORMS = new HashMap<>();
 
     static {
-        for (Transform tform : Arrays.asList(
-                new TransformAstralAttunement(),
-                new TransformBreakUnbreakable(),
-                new TransformCaptureDuplicateMaterials(),
-                new TransformCaptureMaterialProperties(),
-                new TransformCustomMaterialRender(),
-                new TransformDisableDamageCutoff(),
-                new TransformFixArmourDamage(),
-                new TransformFixDraconicJei(),
-                new TransformGregTechRecipeCrash(),
-                new TransformImprovedToolBuilding(),
-                new TransformItemStackBar(),
-                new TransformMaterialisConArmCrash(),
-                new TransformModifyMeltSpeed(),
-                new TransformThaumInfusionEnchantment(),
-                new TransformThaumVisDiscount(),
-                new TransformUniquePartTraits(),
-                new TransformUseJeiFancyRender())) {
-            tform.getClasses(c -> TRANSFORMS.put(c, tform));
-        }
+        register(new TransformAstralAttunement());
+    }
+
+    private static void register(final Transform transform) {
+        transform.getClasses(c -> TRANSFORMS.put(c, transform));
     }
 
     @Override

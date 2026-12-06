@@ -27,6 +27,7 @@ preludeBuild {
         mixin {
             enable = true
             mixinConfigs.add("tconevo.mixin.json")
+            mixinConfigs.add("tconevo.compat.mixin.json")
         }
     }
 }

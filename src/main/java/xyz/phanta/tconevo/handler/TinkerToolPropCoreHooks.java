@@ -11,13 +11,16 @@ import xyz.phanta.tconevo.integration.conarm.ConArmHooks;
 
 public class TinkerToolPropCoreHooks {
 
-    public static void damageItem(ItemStack stack, int amount, EntityLivingBase wielder) {
+    // not binary-compatible with the old coremod!
+    public static boolean damageItem(ItemStack stack, int amount, EntityLivingBase wielder) {
         if (stack.getItem() instanceof ToolCore) {
             ToolHelper.damageTool(stack, amount, wielder);
+            return true;
         } else if (ConArmHooks.INSTANCE.isTinkerArmour(stack)) {
             ConArmHooks.INSTANCE.damageArmour(stack, amount, wielder);
+            return true;
         } else {
-            stack.damageItem(amount, wielder);
+            return false;
         }
     }
 

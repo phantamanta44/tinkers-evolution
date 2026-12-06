@@ -19,7 +19,7 @@ import java.util.function.Predicate;
 // not truly regular expressions because the Kleene closure operator is missing
 // we would need to make everything lazy to implement it, which is annoying... but we probably don't need it anyways
 @FunctionalInterface
-public interface InsnMatcher { // FIXME safe delete
+public interface InsnMatcher {
 
     Collection<@Nullable InsnMatcher> step(AbstractInsnNode insn);
 

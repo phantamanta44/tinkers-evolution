@@ -3,7 +3,6 @@ package xyz.phanta.tconevo.handler;
 import net.minecraftforge.fml.common.Loader;
 import net.minecraftforge.fml.common.ModContainer;
 import org.jspecify.annotations.Nullable;
-import slimeknights.tconstruct.library.TinkerAPIException;
 import slimeknights.tconstruct.library.TinkerRegistry;
 import slimeknights.tconstruct.library.materials.Material;
 import slimeknights.tconstruct.library.traits.ITrait;
@@ -16,7 +15,7 @@ public class MaterialPropertyCoreHooks {
         MaterialOverrideHandler.putOverriddenTrait(material, partType, trait);
     }
 
-    public static void handleDuplicateMaterial(String errorMsg, Object[] errorMsgArgs, Material material) {
+    public static boolean handleDuplicateMaterial(Material material) { // not binary-compatible with the old coremod!
         if (TconEvoConfig.overrideMaterials) {
             Material overridingMaterial = TinkerRegistry.getMaterial(material.identifier);
             if (TinkerRegistry.getTrace(overridingMaterial).matches(TconEvoMod.INSTANCE)) {
@@ -24,10 +23,10 @@ public class MaterialPropertyCoreHooks {
                 TconEvoMod.LOGGER.info("Overriding duplicate material {} registered by {}",
                         material.identifier, owningMod != null ? owningMod.getModId() : "unknown");
                 MaterialOverrideHandler.override(overridingMaterial.identifier, material);
-                return;
+                return true;
             }
         }
-        throw new TinkerAPIException(String.format(errorMsg, errorMsgArgs));
+        return false;
     }
 
 }

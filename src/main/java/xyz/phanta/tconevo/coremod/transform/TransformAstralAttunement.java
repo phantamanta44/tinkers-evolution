@@ -19,6 +19,7 @@ import java.util.function.Consumer;
 
 // astral sorcery's attunement altar uses a bunch of hardcoded logic to deal with infusion recipes
 // this hack attempts to get around that by injecting our own crafting logic before the AS logic for crystal attunement
+// a mixin ASTileAttunementAltarMixin also exists separate from this transformer; see the comment below for details
 public class TransformAstralAttunement implements TconEvoClassTransformer.Transform {
 
     private static final String TYPE_ATT_ALTAR = "hellfirepvp/astralsorcery/common/tile/TileAttunementAltar";
@@ -60,6 +61,12 @@ public class TransformAstralAttunement implements TconEvoClassTransformer.Transf
 
     }
 
+    // in principle, it would be possible to replace this with a cancellable callback mixin that replicates the
+    // finish-crafting behaviour of the original code rather than just jumping to the existing behaviour, but that would
+    // skip over any additional finish-crafting behaviour injected by other mods. additionally, capturing the output
+    // stack local with an ordinal is a bit more brittle than the little trick we do here. the main downside of this
+    // technique is that it matches on relatively long sequences of instructions which could get mutated by other mods
+    // before we see them; i feel that this is an acceptable risk
     private static class MethodRewriterUpdate extends MethodRewriter {
 
         private static final InsnMatcher MATCH_CRAFTING_CHECK = InsnMatcher.sequence(

@@ -142,7 +142,7 @@ public class EntityMagicMissile extends EntityProjectileBase {
         if (fxRand.nextBoolean()) return;
         final int colour = getColour();
         final double x = posX + fxRand.nextGaussian() * 0.1D;
-        final double y = posY + 0.25D + fxRand.nextGaussian() * 0.1D;
+        final double y = posY + fxRand.nextGaussian() * 0.1D;
         final double z = posZ + fxRand.nextGaussian() * 0.1D;
         Minecraft.getMinecraft().effectRenderer.addEffect(new ParticleGlimmer(
                 world, x, y, z,

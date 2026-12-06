@@ -1,0 +1,18 @@
+{
+  "package": "xyz.phanta.tconevo.mixin.compat",
+  "refmap": "mixins.tconevo.refmap.json",
+  "mixinextras": {
+    "minVersion": "0.5.0"
+  },
+  "mixins": [
+    "ASTileAttunementAltarMixin",
+    "ConArmArmorBuilderMixin",
+    "MaterialisModuleConarmMixin",
+    "TCCasterManagerMixin",
+    "TCInfusionEnchantmentRecipeMixin",
+    "TCToolEventsMixin"
+  ],
+  "client": [
+    "DEFusionRecipeCategoryMixin"
+  ]
+}
