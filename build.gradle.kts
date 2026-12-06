@@ -140,17 +140,19 @@ abstract class FindRuntimeModsTask : DefaultTask() {
 
     @TaskAction
     fun search() {
+        val modProps = project.providers.gradlePropertiesPrefixedBy("runtime.mod.").get()
+        if (modProps.isEmpty()) return
         val config = project.configurations.getByName(sourceConfiguration.get()).resolvedConfiguration
         val seen = mutableListOf<String>()
         val result = mutableListOf<File>()
         config.firstLevelModuleDependencies.forEach { dep ->
             val name = getDepName(dep)
-            if (project.findProperty("runtime.mod.$name") != "true") return@forEach
+            if (modProps["runtime.mod.$name"] != "true") return@forEach
             seen += name
             dep.moduleArtifacts.mapTo(result) { it.file }
         }
-        project.properties.forEach { (key, value) ->
-            if (value == "true" && key.startsWith("runtime.mod.")) {
+        modProps.forEach { (key, value) ->
+            if (value == "true") {
                 val name = key.drop(12)
                 if (name !in seen) {
                     logger.warn("Unknown runtime mod specified: $name")
