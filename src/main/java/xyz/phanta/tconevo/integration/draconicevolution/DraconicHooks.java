@@ -1,5 +1,6 @@
 package xyz.phanta.tconevo.integration.draconicevolution;
 
+import com.brandon3055.draconicevolution.api.itemconfig.IItemConfigField;
 import kotlin.Pair;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.entity.EntityLivingBase;
@@ -16,6 +17,7 @@ import slimeknights.tconstruct.library.modifiers.Modifier;
 import xyz.phanta.tconevo.integration.IntegrationHooks;
 
 import java.util.Optional;
+import java.util.function.Consumer;
 
 public abstract class DraconicHooks implements IntegrationHooks {
 
@@ -63,6 +65,18 @@ public abstract class DraconicHooks implements IntegrationHooks {
     public void playChaosEffect(World world, double x, double y, double z) {
         // only on the client
     }
+
+    public abstract int getItemConfigInt(final ItemStack stack, final String fieldName);
+
+    public abstract void addItemConfigInt(final Consumer<IItemConfigField> registry, final String name,
+                                          final int defValue, final int minValue, final int maxValue,
+                                          final String description);
+
+    public abstract double getItemConfigDouble(final ItemStack stack, final String fieldName);
+
+    public abstract void addItemConfigDouble(final Consumer<IItemConfigField> registry, final String name,
+                                             final double defValue, final double minValue, final double maxValue,
+                                             final String description);
 
     public static class Noop extends DraconicHooks {
 
@@ -160,6 +174,26 @@ public abstract class DraconicHooks implements IntegrationHooks {
         public boolean isChaosDamage(DamageSource dmgSrc) {
             return dmgSrc.damageType.equals("chaos");
         }
+
+        @Override
+        public int getItemConfigInt(final ItemStack stack, final String fieldName) {
+            return Integer.MAX_VALUE;
+        }
+
+        @Override
+        public void addItemConfigInt(final Consumer<IItemConfigField> registry, final String name,
+                                     final int defValue, final int minValue, final int maxValue,
+                                     final String description) {}
+
+        @Override
+        public double getItemConfigDouble(final ItemStack stack, final String fieldName) {
+            return Double.MAX_VALUE;
+        }
+
+        @Override
+        public void addItemConfigDouble(final Consumer<IItemConfigField> registry, final String name,
+                                        final double defValue, final double minValue, final double maxValue,
+                                        final String description) {}
 
     }
 

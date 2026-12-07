@@ -6,6 +6,10 @@ import com.brandon3055.draconicevolution.DraconicEvolution;
 import com.brandon3055.draconicevolution.achievements.Achievements;
 import com.brandon3055.draconicevolution.api.fusioncrafting.FusionRecipeAPI;
 import com.brandon3055.draconicevolution.api.fusioncrafting.SimpleFusionRecipe;
+import com.brandon3055.draconicevolution.api.itemconfig.DoubleConfigField;
+import com.brandon3055.draconicevolution.api.itemconfig.IItemConfigField;
+import com.brandon3055.draconicevolution.api.itemconfig.IntegerConfigField;
+import com.brandon3055.draconicevolution.api.itemconfig.ToolConfigHelper;
 import com.brandon3055.draconicevolution.capabilities.IShieldState;
 import com.brandon3055.draconicevolution.capabilities.ShieldStateProvider;
 import com.brandon3055.draconicevolution.integration.ModHelper;
@@ -47,6 +51,7 @@ import xyz.phanta.tconevo.util.ToolUtils;
 
 import java.util.Optional;
 import java.util.Set;
+import java.util.function.Consumer;
 
 public class DraconicHooksImpl extends DraconicHooks {
 
@@ -258,6 +263,32 @@ public class DraconicHooksImpl extends DraconicHooks {
     @Override
     public boolean isChaosDamage(DamageSource dmgSrc) {
         return dmgSrc instanceof DEDamageSources.DamageSourceChaos || CHAOS_DAMAGE_NAMES.contains(dmgSrc.damageType);
+    }
+
+    @Override
+    public int getItemConfigInt(final ItemStack stack, final String fieldName) {
+        return ToolConfigHelper.getIntegerField(fieldName, stack);
+    }
+
+    @Override
+    public void addItemConfigInt(final Consumer<IItemConfigField> registry, final String name,
+                                 final int defValue, final int minValue, final int maxValue,
+                                 final String description) {
+        registry.accept(new IntegerConfigField(
+                name, defValue, minValue, maxValue, description, IItemConfigField.EnumControlType.SLIDER));
+    }
+
+    @Override
+    public double getItemConfigDouble(final ItemStack stack, final String fieldName) {
+        return ToolConfigHelper.getDoubleField(fieldName, stack);
+    }
+
+    @Override
+    public void addItemConfigDouble(final Consumer<IItemConfigField> registry, final String name,
+                                    final double defValue, final double minValue, final double maxValue,
+                                    final String description) {
+        registry.accept(new DoubleConfigField(
+                name, defValue, minValue, maxValue, description, IItemConfigField.EnumControlType.SLIDER));
     }
 
 }

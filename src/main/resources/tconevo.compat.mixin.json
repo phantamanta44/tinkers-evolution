@@ -4,9 +4,12 @@
   "mixinextras": {
     "minVersion": "0.5.0"
   },
+  "plugin": "xyz.phanta.tconevo.mixin.TconEvoCompatMixinPlugin",
   "mixins": [
     "ASTileAttunementAltarMixin",
     "ConArmArmorBuilderMixin",
+    "DEConArmArmorCoreMixin",
+    "DETconToolCoreMixin",
     "MaterialisModuleConarmMixin",
     "TCCasterManagerMixin",
     "TCInfusionEnchantmentRecipeMixin",

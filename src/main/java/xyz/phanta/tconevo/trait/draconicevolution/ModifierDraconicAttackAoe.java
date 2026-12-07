@@ -1,5 +1,6 @@
 package xyz.phanta.tconevo.trait.draconicevolution;
 
+import com.brandon3055.draconicevolution.api.itemconfig.IItemConfigField;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -9,20 +10,26 @@ import net.minecraft.util.math.MathHelper;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
 import net.minecraftforge.fml.common.gameevent.TickEvent;
+import slimeknights.tconstruct.library.Util;
 import slimeknights.tconstruct.library.events.TinkerToolEvent;
 import slimeknights.tconstruct.library.tinkering.Category;
 import slimeknights.tconstruct.library.tools.ToolCore;
 import slimeknights.tconstruct.library.utils.ToolHelper;
 import slimeknights.tconstruct.tools.tools.Scythe;
 import st.evening.mc.prelude.api.util.math.MathsHelper;
+import xyz.phanta.tconevo.TconEvoConsts;
 import xyz.phanta.tconevo.TconEvoMod;
 import xyz.phanta.tconevo.constant.NameConst;
+import xyz.phanta.tconevo.integration.draconicevolution.DraconicHooks;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 
 public class ModifierDraconicAttackAoe extends ModifierDraconic {
+
+    private static final String CONFIG_KEY = TconEvoConsts.MOD_ID + ".bonusAttackAoe";
 
     private final Set<UUID> alreadyAttacked = new HashSet<>();
 
@@ -36,7 +43,7 @@ public class ModifierDraconicAttackAoe extends ModifierDraconic {
         if (TconEvoMod.PROXY.getPlayerStateHandler().isPlayerAttacking(event.player)) {
             int aoe = getDraconicTier(event.itemStack);
             if (aoe > 0) {
-                aoe = getAttackAoe(aoe);
+                aoe = getAttackAoe(event.itemStack, aoe);
                 event.width += aoe;
                 event.height += aoe;
                 event.depth += aoe;
@@ -59,11 +66,11 @@ public class ModifierDraconicAttackAoe extends ModifierDraconic {
         if (target.world.isRemote || !wasHit || !(playerEntity instanceof EntityPlayer) || !(tool.getItem() instanceof ToolCore)) {
             return;
         }
-        ToolCore toolItem = (ToolCore)tool.getItem();
+        ToolCore toolItem = (ToolCore) tool.getItem();
         if (toolItem instanceof Scythe) { // there should really be a more generic way to check for aoe weapons
             return;
         }
-        EntityPlayer player = (EntityPlayer)playerEntity;
+        EntityPlayer player = (EntityPlayer) playerEntity;
         if (alreadyAttacked.contains(player.getUniqueID()) || player.getCooledAttackStrength(0.5F) < 0.95F) {
             return;
         }
@@ -72,10 +79,10 @@ public class ModifierDraconicAttackAoe extends ModifierDraconic {
             return;
         }
         alreadyAttacked.add(player.getUniqueID());
-        aoe = getAttackAoe(aoe);
+        aoe = getAttackAoe(tool, aoe);
         for (Entity hit : player.world.getEntitiesInAABBexcluding(target, target.getEntityBoundingBox().grow(aoe, 0.25D, aoe), null)) {
             if (hit instanceof EntityLivingBase && hit != player && !player.isOnSameTeam(hit)) {
-                ((EntityLivingBase)hit).knockBack(player, 0.4F,
+                ((EntityLivingBase) hit).knockBack(player, 0.4F,
                         MathHelper.sin(player.rotationYaw * MathsHelper.D2R_F), -MathHelper.cos(player.rotationYaw * MathsHelper.D2R_F));
                 ToolHelper.attackEntity(tool, toolItem, player, hit, null, false);
             }
@@ -88,7 +95,14 @@ public class ModifierDraconicAttackAoe extends ModifierDraconic {
         }
     }
 
-    private static int getAttackAoe(int tier) {
+    @Override
+    public void getDraconicConfig(final int tier, final Consumer<IItemConfigField> registry) {
+        final int maxValue = getMaxAttackAoe(tier);
+        DraconicHooks.INSTANCE.addItemConfigInt(
+                registry, CONFIG_KEY, maxValue, 0, maxValue, Util.translate(LOC_CONFIG, getIdentifier()));
+    }
+
+    private static int getMaxAttackAoe(int tier) {
         switch (tier) {
             case 1:
                 return 1;
@@ -101,6 +115,10 @@ public class ModifierDraconicAttackAoe extends ModifierDraconic {
             default:
                 return 0;
         }
+    }
+
+    private static int getAttackAoe(final ItemStack stack, final int tier) {
+        return MathHelper.clamp(DraconicHooks.INSTANCE.getItemConfigInt(stack, CONFIG_KEY), 0, getMaxAttackAoe(tier));
     }
 
 }
