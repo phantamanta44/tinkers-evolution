@@ -33,7 +33,7 @@ public class ToolCraftingHandler {
                 draconicModTier = modData.level;
             }
         }
-        if (draconicModTier - 2 > evolvedTier) {
+        if (evolvedTier > 0 ? (draconicModTier - 2 > evolvedTier) : (draconicModTier > 0)) {
             event.setCanceled(Util.translate(NameConst.INFO_CANNOT_REPLACE));
         }
     }
