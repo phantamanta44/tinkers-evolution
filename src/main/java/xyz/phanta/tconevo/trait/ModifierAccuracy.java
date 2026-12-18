@@ -29,15 +29,14 @@ public class ModifierAccuracy extends ModifierTrait {
         }
     }
 
-    private float getAccuracy(int level) {
+    private float getAccuracy(final int level) {
         return level * (float) TconEvoConfig.general.modAccuracyChancePerLevel;
     }
 
     @Override
-    public void getAttributeModifiers(EntityEquipmentSlot slot, ItemStack stack, Multimap<String, AttributeModifier> attributeMap) {
-        if (slot != EntityEquipmentSlot.MAINHAND && slot != EntityEquipmentSlot.OFFHAND) {
-            return;
-        }
+    public void getAttributeModifiers(final EntityEquipmentSlot slot, final ItemStack stack,
+                                      final Multimap<String, AttributeModifier> attributeMap) {
+        if (slot != EntityEquipmentSlot.MAINHAND) return;
         attributeMap.put(OvertureAttributes.INSTANCE.getDefns().getAccuracy().getName(), new AttributeModifier(
                 ATTR_ACCURACY, "Accuracy Accuracy", // bit awkward
                 getAccuracy(ToolUtils.getTraitLevel(stack, identifier)),
@@ -45,7 +44,7 @@ public class ModifierAccuracy extends ModifierTrait {
     }
 
     @Override
-    public List<String> getExtraInfo(ItemStack tool, NBTTagCompound modifierTag) {
+    public List<String> getExtraInfo(final ItemStack tool, final NBTTagCompound modifierTag) {
         return ToolUtils.formatExtraInfoPercent(identifier, getAccuracy(ToolUtils.getTraitLevel(modifierTag)));
     }
 
