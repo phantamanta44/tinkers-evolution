@@ -91,4 +91,4 @@ In addition, Tinkers' Evolution also adds these features:
 
 The current plans for the future can be found [here](https://github.com/phantamanta44/tinkers-evolution/blob/1.12.2/TODO.md).
 
-This project is powered by [libnine](https://github.com/phantamanta44/libnine)!
+This mod is powered by [Prelude](https://github.com/phantamanta44/mc-prelude)!
